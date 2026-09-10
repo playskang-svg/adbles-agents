@@ -1,0 +1,64 @@
+{
+  "site": "isatips",
+  "generatedAt": "2026-09-07T07:27:13.399Z",
+  "results": [
+    {
+      "keyword": "방충망틀교체",
+      "grade": "직접지정",
+      "candidates": [
+        {
+          "title": "방충망틀교체, 틀 통째 교체 vs 망만 갈기 비용·수명 비교",
+          "type": "선택비교",
+          "hook": "틀 교체와 망 교체의 가격 차이와 내구성",
+          "desc": "굳이 틀까지 바꿔야 하는지 망설이는 독자 타깃",
+          "keyword": "방충망틀교체",
+          "siteKey": "isatips",
+          "frontIdx": 0,
+          "frontValid": true,
+          "length": 33,
+          "score": 100,
+          "badge": "★ BEST 추천"
+        },
+        {
+          "title": "방충망틀교체, 미세방충망 바람 안 통한다는 오해와 실측 통기성",
+          "type": "조건반전",
+          "hook": "미세망 설치 후 답답할까 걱정하는 마음 해소",
+          "desc": "소재별(알루미늄 vs 모노필라멘트) 장단점 실측 비교",
+          "keyword": "방충망틀교체",
+          "siteKey": "isatips",
+          "frontIdx": 0,
+          "frontValid": true,
+          "length": 34,
+          "score": 100,
+          "badge": "★ BEST 추천"
+        },
+        {
+          "title": "방충망틀교체, 24평 아파트 창문 개수별 시공 견적과 교체 시간",
+          "type": "구체조건",
+          "hook": "시간과 구체적 평수별 총 시공비",
+          "desc": "업체 견적 전 대략적인 예산 기준 수립",
+          "keyword": "방충망틀교체",
+          "siteKey": "isatips",
+          "frontIdx": 0,
+          "frontValid": true,
+          "length": 35,
+          "score": 100,
+          "badge": "★ BEST 추천"
+        },
+        {
+          "title": "방충망틀교체, 가스켓 헐거움과 틈새 벌레 유입 막는 점검법",
+          "type": "손실회피",
+          "hook": "교체 후에도 벌레가 들어오는 원인 차단",
+          "desc": "물구멍 스티커와 풍지판 점검 요령",
+          "keyword": "방충망틀교체",
+          "siteKey": "isatips",
+          "frontIdx": 0,
+          "frontValid": true,
+          "length": 32,
+          "score": 100,
+          "badge": "★ BEST 추천"
+        }
+      ]
+    }
+  ]
+}

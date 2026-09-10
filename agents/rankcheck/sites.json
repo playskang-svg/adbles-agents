@@ -1,0 +1,102 @@
+{
+  "_note": "약칭 → 도메인. 사용자는 사이트를 도메인이 아니라 한국어 약칭으로 부른다. 새 사이트를 추가할 때 aliases에 실제로 부르는 말을 넣는다.",
+  "sites": {
+    "isatips": {
+      "domain": "isatips.adbles.com",
+      "aliases": [
+        "이사팁스",
+        "이사준비백서",
+        "이사"
+      ],
+      "dir": "~/dev/isatipsadbles",
+      "primaryEngine": "naver"
+    },
+    "japan": {
+      "domain": "japan.noluga.com",
+      "aliases": [
+        "일본여행",
+        "일본"
+      ],
+      "dir": "~/dev/japantravelsite",
+      "primaryEngine": "naver"
+    },
+    "vpn": {
+      "domain": "vpn.adbles.com",
+      "aliases": [
+        "VPN",
+        "브이피엔"
+      ],
+      "dir": "~/dev/vpn",
+      "primaryEngine": "google"
+    },
+    "chonan": {
+      "domain": "chonan-dongnamgu.noluga.com",
+      "aliases": [
+        "천안놀러가 (천안동남구)",
+        "천안 동남구",
+        "동남구"
+      ],
+      "dir": "~/dev/chonan-dongnamgu",
+      "primaryEngine": "naver"
+    },
+    "choan": {
+      "domain": "cheonan.noluga.com",
+      "aliases": [
+        "천안놀러가",
+        "천안",
+        "놀러가",
+        "초안",
+        "choan",
+        "cheonan"
+      ],
+      "dir": "~/dev/cheonan-noluga",
+      "primaryEngine": "naver"
+    },
+    "batterycall": {
+      "domain": "batterycall.kr",
+      "aliases": [
+        "배터리콜",
+        "batterycall",
+        "바로배터리"
+      ],
+      "dir": "~/dev/batterycall",
+      "primaryEngine": "naver"
+    },
+    "nutrifit": {
+      "domain": "nutrifit.kr",
+      "aliases": [
+        "뉴트리핏",
+        "뉴트리",
+        "nutrifit"
+      ],
+      "dir": "~/dev/Nutrifit",
+      "primaryEngine": "google"
+    },
+    "gajun": {
+      "domain": "gajun.kr",
+      "aliases": [
+        "가전",
+        "가전비교연구소",
+        "가전사이트",
+        "gajun"
+      ],
+      "dir": "~/dev/Gajun",
+      "primaryEngine": "google"
+    },
+    "petpedia": {
+      "domain": "pet.tipspedia.kr",
+      "aliases": [
+        "펫피디아",
+        "펫",
+        "반려동물",
+        "강아지",
+        "고양이",
+        "petpedia"
+      ],
+      "dir": "~/dev/pet.tipspidia",
+      "primaryEngine": "naver"
+    }
+  },
+  "_delayMs": "네이버 요청 간격. 짧게 몰아치면 IP가 막힌다. 1500 아래로 내리지 않는다.",
+  "delayMs": 1800
+}

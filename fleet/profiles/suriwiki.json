@@ -1,0 +1,14 @@
+{
+  "key": "suriwiki", "label": "수리위키", "domain": "suriwiki.com",
+  "repo": "playskang-svg/rsuri",
+  "pipelineNote": "Supabase 기반 위키. 문서 간 상호 링크와 고아 문서를 본다.",
+  "linkfixOnly": true,
+  "search": { "primaryEngine": "google" },
+  "content": { "docs": ["README.md", "CLAUDE.md", "AGENTS.md"] },
+  "linkfix": {
+    "maxPages": 300,
+    "checkExternal": true,
+    "autoFix": ["dead-internal-anchor", "protocol-relative", "trailing-double-slash", "http-to-https", "self-referencing-canonical"],
+    "reportOnly": ["dead-external", "redirect-chain", "orphan-page"]
+  }
+}

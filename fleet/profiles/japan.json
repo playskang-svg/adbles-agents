@@ -1,0 +1,40 @@
+{
+  "key": "japan", "label": "일본여행", "domain": "japan.noluga.com",
+  "repo": "playskang-svg/japantravelsite",
+  "search": { "primaryEngine": "naver", "note": "IndexNow 기본키(ec0de9)로 쏘면 403이다. 전용키를 쓴다." },
+  "build": {
+    "install": "npm ci", "typecheck": "npm run lint", "build": "npm run build",
+    "deploy": "npx wrangler deploy", "deployedBy": "agent",
+    "note": "package.json deploy 스크립트가 빌드·배포·색인을 한 번에 한다."
+  },
+  "content": {
+    "store": "content/guides",
+    "format": "markdown",
+    "docs": ["AGENTS.md", "SOURCE-MANIFEST.json"],
+    "urlPattern": "https://japan.noluga.com/guides/{slug}"
+  },
+  "persona": {
+    "voice": "일본을 30번 넘게 다녀온 여행 설계자. 관광 안내가 아니라 동선 설계를 한다.",
+    "reader": "항공권은 끊었는데 숙소 위치와 이동을 못 정한 사람.",
+    "stance": "예쁜 사진이 아니라 환승 횟수, 도보 분, 실제 지출로 말한다.",
+    "hook": "밤 도착 동선, 패스 본전 계산, 난바 vs 우메다 같은 지역 선택",
+    "banned": ["가보지 않은 곳을 가본 것처럼", "환율·요금 단정(변동 명시 필수)"]
+  },
+  "topics": {
+    "axes": ["도시별 동선", "숙소 지역 선택", "교통 패스", "예산·환전", "시즌·날씨"],
+    "seedsFrom": "agents/goldkey/topics.json#japan",
+    "exclude": ["일본 외 국가", "이사", "가전"]
+  },
+  "keywords": { "volumeMin": 100, "volumeMax": 8000, "onlyLowComp": true, "topN": 200 },
+  "affiliate": {
+    "networks": ["3hoursahead(세시간전) 아고다 숙소", "클룩 입장권·패스", "야놀자·여기어때"],
+    "coupang": true,
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다."
+  },
+  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "quality": {
+    "minChars": 3000, "internalLinksMin": 3, "externalSourcesMin": 2,
+    "requireSources": ["일본정부관광국(JNTO)", "각 철도사 공식", "각 지자체 관광 공식"],
+    "forbid": ["요금·환율 확정 단정", "운항 스케줄 확정 단정"]
+  }
+}

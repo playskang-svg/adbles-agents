@@ -1,0 +1,42 @@
+{
+  "key": "isatips", "label": "이사팁스 (이사준비백서)", "domain": "isatips.adbles.com",
+  "repo": "playskang-svg/isatipsadbles",
+  "search": { "primaryEngine": "naver", "note": "네이버 색인률이 병목이다. 구글은 크롤링 예산 문제이지 품질 문제가 아니다. 경쟁사 eaglelion.kr." },
+  "build": {
+    "install": "npm ci", "typecheck": "npm run lint", "build": "npm run build",
+    "deploy": "npx wrangler deploy --config dist/server/wrangler.json",
+    "deployedBy": "workflow", "workflow": "deploy-external-cloudflare.yml",
+    "note": "main 푸시가 기존 배포 워크플로를 트리거한다. 발행 워크플로는 커밋까지만 하고 배포는 그쪽에 맡긴다."
+  },
+  "content": {
+    "store": "lib/articles.ts, lib/*-articles.ts",
+    "format": "typescript-module",
+    "docs": ["CLAUDE.md", "AGENTS.md"],
+    "urlPattern": "https://isatips.adbles.com/articles/{slug}",
+    "conflictWarning": "글 데이터 파일은 통째로 다시 쓰면 병합이 안 된다. 항상 기존 배열에 append 한다."
+  },
+  "persona": {
+    "voice": "이사 현장 10년 실장. 견적서를 수백 장 써본 사람의 말투.",
+    "reader": "이사 날짜는 잡혔는데 견적이 맞는지 모르는 사람. 대부분 모바일, 밤 시간대.",
+    "stance": "업체 편도 소비자 편도 아니고 '현장에서 실제로 이렇게 굴러간다'를 말한다.",
+    "hook": "현장 추가금, 계약 함정, 평수·층수별 실제 차액",
+    "banned": ["특정 업체 노골적 추천", "법률 자문으로 읽힐 단정", "확인 안 된 시세 단정"]
+  },
+  "topics": {
+    "axes": ["이사 전 준비", "이사 당일", "입주 직후", "정착"],
+    "seedsFrom": "agents/goldkey/topics.json#isatips",
+    "exclude": ["여행", "가전 리뷰", "영양제", "반려동물"]
+  },
+  "keywords": { "volumeMin": 100, "volumeMax": 5000, "onlyLowComp": true, "topN": 200 },
+  "affiliate": {
+    "networks": ["숨고(LinkPrice) 견적 딥링크", "오늘의집(Tenping) 자재·공구", "쿠팡파트너스"],
+    "coupang": true,
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다."
+  },
+  "cadence": { "postsPerRun": 1, "maxPerWeek": 3 },
+  "quality": {
+    "minChars": 2500, "internalLinksMin": 2, "externalSourcesMin": 1,
+    "requireSources": ["정부24", "국가법령정보센터", "대법원 인터넷등기소"],
+    "forbid": ["의료 조언", "법률 자문 단정", "확정 견적 금액 제시"]
+  }
+}

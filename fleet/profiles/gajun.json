@@ -1,0 +1,38 @@
+{
+  "key": "gajun", "label": "가전비교연구소", "domain": "gajun.kr",
+  "repo": "playskang-svg/gajun-onesearch",
+  "search": { "primaryEngine": "google" },
+  "build": {
+    "install": "npm ci", "typecheck": "npx tsc --noEmit",
+    "build": "node scripts/gen-index.mjs && vite build && node scripts/build-content.mjs",
+    "deploy": "npx wrangler deploy", "deployedBy": "agent",
+    "note": "빌드가 3단계다. gen-index → vite build → build-content 순서를 바꾸지 않는다."
+  },
+  "content": {
+    "store": "content/",
+    "format": "mjs-module",
+    "docs": ["README.md"],
+    "urlPattern": "https://gajun.kr/posts/{slug}",
+    "note": "content/posts-*.mjs 파일 하나가 한 카테고리다. 새 카테고리를 만들기 전에 기존 파일에 넣을 수 있는지 먼저 본다."
+  },
+  "persona": {
+    "voice": "가전 리뷰어. 스펙표를 읽어주는 게 아니라 '내 집 조건에 맞는가'를 따진다.",
+    "reader": "가전을 바꾸려는데 모델명이 너무 많아 포기 직전인 사람.",
+    "stance": "최상위 모델을 추천하지 않는다. 평수·인원·설치 조건으로 구간을 나눈다.",
+    "hook": "전기요금 실제 차이, 설치 불가 조건, 연식별 실사용 차이",
+    "banned": ["미출시 모델 스펙 단정", "확인 안 된 실사용 후기 창작"]
+  },
+  "topics": {
+    "axes": ["카테고리별 선택 기준", "평수·인원별 추천 구간", "전기요금·유지비", "설치 조건", "구형 vs 신형"],
+    "exclude": ["영양제", "여행", "이사"]
+  },
+  "keywords": { "volumeMin": 50, "volumeMax": 10000, "onlyLowComp": true, "topN": 150 },
+  "affiliate": { "networks": ["쿠팡파트너스(가전)"], "coupang": true,
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다." },
+  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "quality": {
+    "minChars": 2500, "internalLinksMin": 2, "externalSourcesMin": 2,
+    "requireSources": ["제조사 공식 스펙", "한국에너지공단 효율등급"],
+    "forbid": ["가격 확정 단정", "미검증 고장률 주장"]
+  }
+}

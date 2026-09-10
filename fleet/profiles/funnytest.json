@@ -1,0 +1,14 @@
+{
+  "key": "funnytest", "label": "퍼니테스트", "domain": "funnytest.noluga.com",
+  "repo": "playskang-svg/funnytest",
+  "pipelineNote": "심리테스트 앱. 결과 페이지 라우팅과 공유 링크가 핵심 점검 대상.",
+  "linkfixOnly": true,
+  "search": { "primaryEngine": "google" },
+  "content": { "docs": ["README.md", "CLAUDE.md", "AGENTS.md"] },
+  "linkfix": {
+    "maxPages": 300,
+    "checkExternal": true,
+    "autoFix": ["dead-internal-anchor", "protocol-relative", "trailing-double-slash", "http-to-https", "self-referencing-canonical"],
+    "reportOnly": ["dead-external", "redirect-chain", "orphan-page"]
+  }
+}

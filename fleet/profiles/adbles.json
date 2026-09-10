@@ -1,0 +1,14 @@
+{
+  "key": "adbles", "label": "애드블스 허브", "domain": "adbles.com",
+  "repo": "psaksg-debug/teogisa",
+  "pipelineNote": "허브. 각 전문 사이트로 링크를 분배하는 것이 본업이라 링크가 깨지면 피해가 가장 크다.",
+  "linkfixOnly": true,
+  "search": { "primaryEngine": "google" },
+  "content": { "docs": ["README.md", "CLAUDE.md", "AGENTS.md"] },
+  "linkfix": {
+    "maxPages": 300,
+    "checkExternal": true,
+    "autoFix": ["dead-internal-anchor", "protocol-relative", "trailing-double-slash", "http-to-https", "self-referencing-canonical"],
+    "reportOnly": ["dead-external", "redirect-chain", "orphan-page"]
+  }
+}

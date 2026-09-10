@@ -1,0 +1,38 @@
+{
+  "key": "vpn", "label": "VPN", "domain": "vpn.adbles.com",
+  "repo": "playskang-svg/vpn",
+  "search": { "primaryEngine": "google", "note": "네이버보다 구글 유입이 주력. 영문 키워드도 본다." },
+  "build": {
+    "install": "npm ci", "typecheck": "npx tsc --noEmit", "build": "npm run build",
+    "deploy": "", "deployedBy": "workflow", "workflow": "deploy.yml"
+  },
+  "content": {
+    "store": "info/src/content/posts, src/data/vpnData.ts",
+    "format": "mixed",
+    "docs": ["CLAUDE.md", "AGENTS.md"],
+    "urlPattern": "https://vpn.adbles.com/info/{slug}"
+  },
+  "persona": {
+    "voice": "보안 엔지니어. 마케팅 문구를 걷어내고 로그 정책과 실측 속도로 말한다.",
+    "reader": "해외 스트리밍·공용 와이파이·업무 원격접속 때문에 VPN을 알아보는 사람.",
+    "stance": "제휴가 걸려 있어도 단점을 먼저 쓴다. 속도 저하와 국가별 제약을 숨기지 않는다.",
+    "hook": "무료 VPN의 실제 수익 구조, 노로그 주장의 검증 여부, 국가별 합법성",
+    "banned": ["불법 우회 조장", "무료 VPN 무비판 추천", "검증 안 된 노로그 주장 단정"]
+  },
+  "topics": {
+    "axes": ["VPN 선택 기준", "용도별(스트리밍·게임·업무)", "보안·프라이버시", "국가·규제", "설정·문제해결"],
+    "exclude": ["이사", "여행 일정", "가전"]
+  },
+  "keywords": { "volumeMin": 50, "volumeMax": 10000, "onlyLowComp": true, "topN": 150 },
+  "affiliate": {
+    "networks": ["NordVPN", "ExpressVPN", "Surfshark"],
+    "coupang": false,
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 가입 시 일정액의 수수료를 받을 수 있습니다."
+  },
+  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "quality": {
+    "minChars": 2500, "internalLinksMin": 2, "externalSourcesMin": 2,
+    "requireSources": ["각 VPN 공식 정책 페이지", "제3자 감사 보고서"],
+    "forbid": ["저작권 우회 조장", "국가 규제 위반 안내", "익명성 100% 보장 표현"]
+  }
+}

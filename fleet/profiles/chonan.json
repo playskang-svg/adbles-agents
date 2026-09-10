@@ -1,0 +1,40 @@
+{
+  "key": "chonan", "label": "천안 동남구", "domain": "chonan-dongnamgu.noluga.com",
+  "repo": "playskang-svg/chonan-dongnamgu",
+  "search": { "primaryEngine": "naver", "note": "로컬 검색은 네이버 플레이스·블로그가 전부다. 구글은 부차." },
+  "build": {
+    "install": "npm ci", "typecheck": "", "build": "",
+    "deploy": "npx wrangler deploy", "deployedBy": "agent"
+  },
+  "content": {
+    "store": "public/articles",
+    "format": "html",
+    "docs": ["CHEONAN_DONGNAMGU_ACCOMMODATION_GUIDE.md"],
+    "urlPattern": "https://chonan-dongnamgu.noluga.com/articles/{slug}",
+    "note": "정적 HTML을 직접 쓴다. 기존 문서의 마크업 구조를 그대로 따른다."
+  },
+  "persona": {
+    "voice": "동남구에서 오래 산 사람. 관광 안내가 아니라 생활 동선으로 말한다.",
+    "reader": "천안 동남구에서 뭘 할지 찾는 지역민과 방문객.",
+    "stance": "동 단위로 쪼개서 말한다. '천안'이 아니라 '신부동', '청당동'이다.",
+    "hook": "주차 가능 여부, 웨이팅 실제 시간, 동별 상권 차이",
+    "banned": ["가보지 않은 가게 단정", "폐업 여부 미확인 소개"]
+  },
+  "topics": {
+    "axes": ["동별 상권", "맛집·카페", "숙소", "나들이·체험", "생활 정보"],
+    "seedsFrom": "agents/goldkey/topics.json#chonan",
+    "exclude": ["서북구 전용 주제(choan이 맡는다)", "천안 외 지역"]
+  },
+  "keywords": { "volumeMin": 30, "volumeMax": 3000, "onlyLowComp": true, "topN": 150 },
+  "affiliate": {
+    "networks": ["야놀자·여기어때 실시간 예약", "네이버 예약"],
+    "coupang": false,
+    "disclosure": "이 글에는 제휴 링크가 포함될 수 있습니다."
+  },
+  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "quality": {
+    "minChars": 1800, "internalLinksMin": 2, "externalSourcesMin": 1,
+    "requireSources": ["천안시청 공식", "천안문화관광재단"],
+    "forbid": ["영업 상태 미확인 단정", "가격 확정 단정"]
+  }
+}

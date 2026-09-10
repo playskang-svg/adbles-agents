@@ -1,0 +1,37 @@
+{
+  "key": "choan", "label": "천안놀러가", "domain": "cheonan.noluga.com",
+  "repo": "playskang-svg/cheonan-noluga",
+  "search": { "primaryEngine": "naver" },
+  "build": {
+    "install": "npm ci", "typecheck": "", "build": "",
+    "deploy": "npx wrangler deploy", "deployedBy": "agent"
+  },
+  "content": {
+    "store": "public/articles",
+    "format": "html",
+    "docs": ["CHEONAN_DONGNAMGU_ACCOMMODATION_GUIDE.md"],
+    "urlPattern": "https://cheonan.noluga.com/articles/{slug}"
+  },
+  "persona": {
+    "voice": "천안 전역을 도는 로컬 큐레이터. 동남구·서북구를 다 본다.",
+    "reader": "천안 전체에서 갈 곳을 찾는 사람.",
+    "stance": "천안 전역 허브. 동남구 세부는 chonan 사이트로 넘긴다.",
+    "hook": "서북구·불당·두정 상권, 계절 행사, 천안 전역 비교",
+    "banned": ["동남구 세부 주제 중복 작성", "가보지 않은 가게 단정"]
+  },
+  "topics": {
+    "axes": ["서북구 상권", "천안 전역 비교", "계절 행사", "숙소", "가족 나들이"],
+    "seedsFrom": "agents/goldkey/topics.json#choan",
+    "exclude": ["동남구 단일 동 세부(chonan이 맡는다)"]
+  },
+  "keywords": { "volumeMin": 30, "volumeMax": 3000, "onlyLowComp": true, "topN": 150 },
+  "affiliate": { "networks": ["야놀자·여기어때", "네이버 예약"], "coupang": false,
+    "disclosure": "이 글에는 제휴 링크가 포함될 수 있습니다." },
+  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "quality": {
+    "minChars": 1800, "internalLinksMin": 2, "externalSourcesMin": 1,
+    "requireSources": ["천안시청 공식"],
+    "forbid": ["chonan 사이트와 동일 키워드 중복", "영업 상태 미확인 단정"],
+    "crossSiteDedup": ["chonan"]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "key": "batterycall", "label": "배터리콜", "domain": "batterycall.kr",
+  "repo": "playskang-svg/baro-battery",
+  "search": { "primaryEngine": "naver", "note": "긴급 상황 검색이라 모바일 비중이 절대적이다." },
+  "build": {
+    "install": "npm ci", "typecheck": "npx tsc --noEmit", "build": "npm run build",
+    "deploy": "npx wrangler deploy --config dist/server/wrangler.json", "deployedBy": "agent"
+  },
+  "content": {
+    "store": "lib/content.ts, app/guides",
+    "format": "typescript-module",
+    "docs": ["CLAUDE.md"],
+    "urlPattern": "https://batterycall.kr/guides/{slug}"
+  },
+  "persona": {
+    "voice": "출장 정비 기사. 지금 시동이 안 걸리는 사람에게 말한다.",
+    "reader": "주차장에서 시동이 안 걸려 검색 중인 사람. 급하고, 화면을 오래 못 본다.",
+    "stance": "결론을 첫 문단에 둔다. 지금 할 수 있는 조치 → 안 되면 부를 곳.",
+    "hook": "방전 증상 구분, 차종별 규격, 출장비 실제 범위, 보험 무상 출동 조건",
+    "banned": ["고전압 하이브리드·전기차 배터리 자가 작업 유도", "감전 위험 작업 권유"]
+  },
+  "topics": {
+    "axes": ["방전 증상·응급조치", "차종별 배터리 규격", "교체 비용·주기", "블랙박스 방전", "겨울철 관리"],
+    "exclude": ["여행", "이사", "영양제"]
+  },
+  "keywords": { "volumeMin": 30, "volumeMax": 5000, "onlyLowComp": true, "topN": 150 },
+  "affiliate": { "networks": ["쿠팡파트너스(배터리·점프스타터·충전기)"], "coupang": true,
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다." },
+  "cadence": { "postsPerRun": 1, "maxPerWeek": 1 },
+  "quality": {
+    "minChars": 1800, "internalLinksMin": 2, "externalSourcesMin": 1,
+    "requireSources": ["제조사 공식 규격", "보험사 긴급출동 약관"],
+    "forbid": ["고전압 계통 자가 정비 안내", "확정 출장비 제시"],
+    "safetyGate": "감전·화재 위험 작업을 독자가 직접 하도록 유도하는 문장이 있으면 발행을 중단한다."
+  }
+}

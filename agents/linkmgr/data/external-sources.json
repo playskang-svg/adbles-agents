@@ -1,0 +1,151 @@
+{
+  "_note": "SEO E-E-A-T 신뢰도를 위한 주제별 공신력 있는 공식 외부 출처 레지스트리",
+  "categories": {
+    "moving_repair": {
+      "name": "이사 및 생활수리 (isatips)",
+      "sources": [
+        {
+          "name": "정부24 (전입신고·확정일자)",
+          "url": "https://www.gov.kr",
+          "authority": "행정안전부 공식 포털",
+          "keywords": ["전입신고", "확정일자", "주민등록", "이사", "행정"]
+        },
+        {
+          "name": "대법원 인터넷등기소",
+          "url": "http://www.iros.go.kr",
+          "authority": "대법원 사법등기 공식",
+          "keywords": ["등기부등본", "근저당", "임대차", "전세", "월세", "보증금", "확정일자"]
+        },
+        {
+          "name": "국가법령정보센터 (주택임대차보호법)",
+          "url": "https://www.law.go.kr/법령/주택임대차보호법",
+          "authority": "법제처 공식",
+          "keywords": ["원상복구", "임대차", "보증금", "계약갱신", "수리비용", "임대인", "임차인"]
+        },
+        {
+          "name": "전국화물자동차운송주선사업연합회",
+          "url": "http://www.kffa.or.kr",
+          "authority": "국토교통부 인가 관허 이사업체 확인",
+          "keywords": ["관허업체", "허가업체", "이사업체", "적재물배상", "화물운송"]
+        },
+        {
+          "name": "한국소비자원 피해구제정보 (이사화물 표준약관)",
+          "url": "https://www.kca.go.kr",
+          "authority": "공정거래위원회 산하 한국소비자원",
+          "keywords": ["이사파손", "분실", "피해구제", "위약금", "계약해제", "표준약관"]
+        },
+        {
+          "name": "한국전력공사 사이버지점",
+          "url": "https://online.kepco.co.kr",
+          "authority": "KEPCO 공식",
+          "keywords": ["전기요금", "이사정산", "명의변경", "한전"]
+        },
+        {
+          "name": "환경부 대형폐기물 배출 포털 (여기로/빼기)",
+          "url": "https://www.yeogiro24.co.kr",
+          "authority": "환경부·지자체 공식 폐기물 배출",
+          "keywords": ["가구버리기", "폐기물", "스티커", "가전수거", "대형폐기물"]
+        },
+        {
+          "name": "수원시청 공식 포털 (생활/민원)",
+          "url": "https://www.suwon.go.kr",
+          "authority": "수원시 공식 포털",
+          "keywords": ["수원", "영통구", "팔달구", "장안구", "권선구", "수원시"]
+        }
+      ]
+    },
+    "japan_travel": {
+      "name": "일본 여행 (japan.noluga.com)",
+      "sources": [
+        {
+          "name": "일본 정부관광국 (JNTO 한국어 공식)",
+          "url": "https://www.japan.travel/ko/kr/",
+          "authority": "일본 국토교통성 산하 관광청 공식",
+          "keywords": ["일본여행", "관광", "명소", "축제", "입장료", "운영시간"]
+        },
+        {
+          "name": "Visit Japan Web (디지털청 입국·세관)",
+          "url": "https://www.vjw.digital.go.kr",
+          "authority": "일본 디지털청 공식 온라인 입국수속",
+          "keywords": ["입국심사", "비짓재팬", "세관신고", "QR코드", "여권"]
+        },
+        {
+          "name": "외교부 해외안전여행 (일본 안전공지)",
+          "url": "https://overseas.mofa.go.kr/jp-ko/index.do",
+          "authority": "대한민국 외교부·주일대사관",
+          "keywords": ["안전", "여권분실", "비상연락망", "지진", "자연재해"]
+        },
+        {
+          "name": "JR 서일본 여객철도 (간사이/오사카/교토)",
+          "url": "https://www.westjr.co.jp/global/kr/",
+          "authority": "JR 서일본 공식",
+          "keywords": ["하루카", "신칸센", "오사카", "교토", "간사이공항", "JR패스"]
+        },
+        {
+          "name": "JR 동일본 여객철도 (도쿄/간토)",
+          "url": "https://www.jreast.co.jp/multi/ko/",
+          "authority": "JR 동일본 공식",
+          "keywords": ["나리타익스프레스", "NEX", "도쿄", "신주쿠", "시부야"]
+        },
+        {
+          "name": "간사이 국제공항 (KIX) 공식",
+          "url": "https://www.kansai-airport.or.kr/",
+          "authority": "간사이국제공항 공식 포털",
+          "keywords": ["간사이공항", "KIX", "공항철도", "공항리무진", "심야버스"]
+        },
+        {
+          "name": "일본 기상청 (날씨·지진·태풍)",
+          "url": "https://www.jma.go.jp/jma/indexe.html",
+          "authority": "일본 기상청 공식",
+          "keywords": ["날씨", "기온", "옷차림", "태풍", "지진", "강수량"]
+        }
+      ]
+    },
+    "cheonan_local": {
+      "name": "천안 로컬 및 여행 (chonan-dongnamgu / choan)",
+      "sources": [
+        {
+          "name": "천안시 문화관광 공식 포털",
+          "url": "https://www.cheonan.go.kr/tour.do",
+          "authority": "천안시청 공식 관광포털",
+          "keywords": ["천안", "천안여행", "천안8경", "관광명소", "축제", "동남구"]
+        },
+        {
+          "name": "독립기념관 공식 사이트",
+          "url": "https://i815.or.kr",
+          "authority": "독립기념관 공식",
+          "keywords": ["독립기념관", "목천", "동남구", "역사체험", "캠핑장", "단풍나무숲길"]
+        },
+        {
+          "name": "코레일 레츠코레일 (KTX/SRT 천안아산역·천안역)",
+          "url": "https://www.letskorail.com",
+          "authority": "한국철도공사",
+          "keywords": ["천안아산역", "천안역", "KTX", "SRT", "기차시간표", "교통"]
+        },
+        {
+          "name": "천안종합버스터미널 (신세계백화점 연계)",
+          "url": "https://www.cheonanterminal.co.kr",
+          "authority": "천안종합터미널 공식",
+          "keywords": ["신부동", "터미널", "고속버스", "시외버스", "야우리"]
+        }
+      ]
+    },
+    "vpn_security": {
+      "name": "VPN 및 인터넷 보안 (vpn.adbles.com)",
+      "sources": [
+        {
+          "name": "한국인터넷진흥원 (KISA 보호나라)",
+          "url": "https://www.boho.or.kr",
+          "authority": "한국인터넷진흥원 침해대응센터",
+          "keywords": ["보안", "피싱", "개인정보보호", "암호화", "공공와이파이"]
+        },
+        {
+          "name": "방송통신심의위원회",
+          "url": "https://www.kocsc.or.kr",
+          "authority": "방송통신심의위원회 공식",
+          "keywords": ["인터넷접속", "해외망", "IP차단", "검열", "스트리밍"]
+        }
+      ]
+    }
+  }
+}
