@@ -322,7 +322,9 @@ async function scan() {
       page: `${base} (전역)`,
       occurrences: list.length, pages: uniquePages,
       hrefs,
-      examples: list.slice(0, 3).map((f) => ({ page: f.page, href: f.href ?? null, text: f.text ?? null, nav: f.nav ?? false })),
+      // 같은 페이지·같은 링크가 예시로 세 번 나오면 읽는 사람이 규모를 오해한다. 서로 다른 것만 보인다.
+      examples: [...new Map(list.map((f) => [`${f.page}|${f.href ?? ""}`,
+        { page: f.page, href: f.href ?? null, text: f.text ?? null, nav: f.nav ?? false }])).values()].slice(0, 4),
       note: `${uniquePages}쪽 ${list.length}건에 같은 결함이 있다. 페이지마다 고칠 문제가 아니라 공통 컴포넌트·레이아웃 한 곳의 문제다.`,
     });
   }
