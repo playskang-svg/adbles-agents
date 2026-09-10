@@ -106,18 +106,20 @@ function cmdTitles() {
   const today = new Date().toISOString().slice(0, 10);
   const saved = join(A("titlegen"), "data", s.key, `titles-${today}.json`);
 
+  // titlegen 은 --save 할 때마다 같은 날짜 파일을 통째로 덮어쓴다.
+  // 루프가 끝난 뒤 한 번만 읽으면 마지막 키워드 것만 남는다 — 매번 읽어서 모은다.
+  const byKw = new Map();
   for (const p of picks) {
     console.log(`\n▶ titlegen — ${p.keyword}`);
     run(join(A("titlegen"), "scripts", "titlegen.mjs"), ["generate", "--site", s.key, "--kw", p.keyword, "--save"], { allowFail: true });
+    if (!existsSync(saved)) continue;
+    for (const r of JSON.parse(readFileSync(saved, "utf8")).results || []) byKw.set(r.keyword, r);
   }
-
-  if (!existsSync(saved)) {
-    warn(`titlegen 결과 파일이 없다 (${saved}). 제목 없이 진행할 수 없다.`);
+  if (!byKw.size) {
+    warn(`titlegen 결과가 없다 (${saved}). 제목 없이 진행할 수 없다.`);
     writeFileSync(out, "[]");
     return;
   }
-  const results = JSON.parse(readFileSync(saved, "utf8")).results || [];
-  const byKw = new Map(results.map((r) => [r.keyword, r]));
 
   // 후보 중 첫 번째를 쓴다. titlegen이 이미 CTR·SEO 순으로 정렬해 둔다 —
   // 무인 실행에서는 사람이 고를 수 없으니 그 순서를 신뢰한다.

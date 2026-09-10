@@ -343,26 +343,80 @@ function generateTitleCandidates(keyword, siteKey, meta = {}) {
       hook: "가격 대비 속도 및 조건 없는 전액 환불 요령",
       desc: "선택 고민 해결 및 무료 체험 팁"
     });
+  } else if (siteKey === "nutrifit") {
+    // 뉴트리핏 — 임상영양사 화자. 효능을 단정하지 않고 근거의 강도·조합·함량을 말한다.
+    // 금지: 질병 치료 효능, 의약품 대체 시사, 부작용 없음 단정 (프로필 quality.forbid)
+    if (/부작용|과다|중독|섭취량|용량|권장량|상한/.test(kw)) {
+    candidates.push({ title: `${kw}, 하루 권장량과 상한선 넘기면 생기는 일`, type: "구체조건", hook: "권장량·상한섭취량 수치 기준", desc: "과다 섭취가 걱정되는 독자" });
+    candidates.push({ title: `${kw}, 같이 먹으면 흡수 떨어지는 조합 정리`, type: "손실회피", hook: "흡수 방해 성분·약 조합", desc: "돈 내고 먹는데 흡수가 안 되는 경우" });
+    candidates.push({ title: `${kw}, 음식으로 채울 때 vs 영양제로 채울 때`, type: "선택비교", hook: "식품 함량과 보충제 함량 비교", desc: "굳이 사야 하는지 망설이는 독자" });
+    } else if (/추천|순위|비교|고르는|선택|브랜드|제품/.test(kw)) {
+    candidates.push({ title: `${kw}, 함량·원료 형태로 가려내는 기준 3가지`, type: "구체조건", hook: "원료 형태별 체내 이용률 차이", desc: "광고 말고 기준으로 고르고 싶은 독자" });
+    candidates.push({ title: `${kw}, 광고 문구 말고 성분표에서 볼 곳`, type: "손실회피", hook: "성분표 읽는 순서", desc: "마케팅 문구에 속지 않으려는 독자" });
+    candidates.push({ title: `${kw}, 1정당 함량 대비 가격 따져보니`, type: "선택비교", hook: "함량 대비 단가 계산", desc: "가성비를 따지는 독자" });
+    } else if (/어린이|아기|아이|신생아|유아|임산부|노인|어르신|갱년기|수유/.test(kw)) {
+    candidates.push({ title: `${kw}, 연령별 권장량과 먹이기 전 확인할 것`, type: "구체조건", hook: "생애주기별 권장량 차이", desc: "가족에게 먹이려는 보호자" });
+    candidates.push({ title: `${kw}, 성인 제품 나눠 먹이면 안 되는 이유`, type: "손실회피", hook: "대상별 함량 기준 차이", desc: "성인용으로 대체하려는 독자" });
+    candidates.push({ title: `${kw}, 전문가 상담이 먼저 필요한 경우 구분법`, type: "질문망설임", hook: "상담이 필요한 신호", desc: "스스로 판단해도 되는지 망설이는 독자" });
+    } else {
+    candidates.push({ title: `${kw}, 연구로 확인된 범위와 과장된 주장 구분`, type: "조건반전", hook: "근거 수준별 정리", desc: "효과가 진짜인지 의심하는 독자" });
+    candidates.push({ title: `${kw}, 언제 먹어야 흡수가 잘 되는지 시간대 정리`, type: "구체조건", hook: "공복·식후·취침 전 흡수 차이", desc: "먹는 타이밍을 고민하는 독자" });
+    candidates.push({ title: `${kw}, 함께 먹으면 안 되는 약·성분 조합`, type: "손실회피", hook: "상호작용 주의 조합", desc: "이미 다른 약을 먹는 독자" });
+    }
+  } else if (siteKey === "petpedia") {
+    // 펫피디아 — 수의테크니션 화자. 진단하지 않되, 병원에 가야 할 신호는 명확히 구분한다.
+    if (/구토|설사|기침|경련|혈변|피|식욕|절뚝|발작|헥헥|숨|토|열/.test(kw)) {
+    candidates.push({ title: `${kw}, 지켜봐도 되는 경우와 바로 병원 갈 신호`, type: "구체조건", hook: "응급 신호 구분", desc: "불안한 보호자" });
+    candidates.push({ title: `${kw}, 병원 가기 전 적어두면 진료가 빨라지는 것`, type: "손실회피", hook: "진료 전 기록 항목", desc: "병원에서 설명을 못 할까 걱정하는 보호자" });
+    candidates.push({ title: `${kw}, 나이·품종별로 의심해볼 원인 정리`, type: "질문망설임", hook: "연령·품종별 흔한 원인", desc: "원인을 알고 싶은 보호자" });
+    } else if (/사료|간식|영양제|습식|건식|화식|급여|밥/.test(kw)) {
+    candidates.push({ title: `${kw}, 성분표 앞 다섯 줄로 가려내는 기준`, type: "구체조건", hook: "원재료 표기 순서 읽는 법", desc: "사료를 고르는 보호자" });
+    candidates.push({ title: `${kw}, 바꿀 때 탈 안 나게 섞는 비율과 기간`, type: "손실회피", hook: "사료 전환 단계", desc: "사료 교체 후 설사가 걱정되는 보호자" });
+    candidates.push({ title: `${kw}, 나이·체중별 급여량 계산해보기`, type: "구체조건", hook: "체중별 급여량", desc: "얼마나 줘야 할지 모르는 보호자" });
+    } else if (/훈련|짖|분리불안|배변|물어|공격|산책|사회화|스크래치/.test(kw)) {
+    candidates.push({ title: `${kw}, 혼내면 더 심해지는 이유와 대신 할 것`, type: "조건반전", hook: "처벌이 역효과 나는 구조", desc: "훈련이 안 먹히는 보호자" });
+    candidates.push({ title: `${kw}, 하루 10분 단계별로 바꾸는 순서`, type: "구체조건", hook: "단계별 훈련 순서", desc: "시간이 없는 보호자" });
+    candidates.push({ title: `${kw}, 전문 훈련사가 필요한 경우 구분법`, type: "질문망설임", hook: "전문가 개입이 필요한 신호", desc: "혼자 해결이 될지 망설이는 보호자" });
+    } else {
+    candidates.push({ title: `${kw}, 잘 걸리는 질환과 미리 볼 검진 항목`, type: "구체조건", hook: "품종 호발 질환", desc: "입양했거나 입양을 고민하는 보호자" });
+    candidates.push({ title: `${kw}, 입양 전에 알아야 할 성격과 관리 비용`, type: "손실회피", hook: "연간 관리비·성향", desc: "입양 후 후회하지 않으려는 독자" });
+    candidates.push({ title: `${kw}, 오래 함께하려면 챙길 생활 관리 포인트`, type: "구체조건", hook: "생활 관리 체크리스트", desc: "건강하게 키우고 싶은 보호자" });
+    }
+  } else if (siteKey === "gajun") {
+    // 가전비교연구소 — 스펙이 아니라 '내 집 조건에 맞는가'를 따진다.
+    if (/설치|이전|청소|필터|렌탈|as|수리|교체|분해/i.test(kw)) {
+    candidates.push({ title: `${kw}, 비용 항목별로 쪼개본 실제 견적`, type: "구체조건", hook: "기본비·추가비 항목", desc: "견적이 맞는지 모르는 독자" });
+    candidates.push({ title: `${kw}, 렌탈 vs 구매 3년 총비용 비교`, type: "선택비교", hook: "총소유비용 비교", desc: "렌탈과 구매 사이에서 고민하는 독자" });
+    candidates.push({ title: `${kw}, 기사 부르기 전 직접 확인할 것`, type: "손실회피", hook: "출장비 아끼는 자가 점검", desc: "불필요한 출장비가 아까운 독자" });
+    } else {
+    candidates.push({ title: `${kw}, 평수·인원별로 딱 맞는 용량 고르는 법`, type: "구체조건", hook: "공간·인원 대비 용량", desc: "모델이 너무 많아 못 고르는 독자" });
+    candidates.push({ title: `${kw}, 한 달 전기요금 실제 차이 계산해보니`, type: "구체조건", hook: "소비전력·효율등급별 요금", desc: "유지비가 걱정되는 독자" });
+    candidates.push({ title: `${kw}, 설치 조건 모르고 사면 반품되는 경우`, type: "손실회피", hook: "설치 불가 조건", desc: "배송 후 설치 못 할까 걱정하는 독자" });
+    candidates.push({ title: `${kw}, 구형 vs 신형 체감 차이와 바꿀 시점`, type: "선택비교", hook: "연식별 실사용 차이", desc: "지금 바꿔야 하는지 망설이는 독자" });
+    }
+  } else if (siteKey === "batterycall") {
+    // 배터리콜 — 출장 정비 기사 화자. 지금 시동이 안 걸리는 사람에게 결론부터.
+    // 금지: 고전압(하이브리드·전기차) 자가 작업 유도
+    if (/규격|용량|agm|efb|mf|교체주기|수명|전압/i.test(kw)) {
+    candidates.push({ title: `${kw}, 차종별 맞는 규격과 잘못 사면 생기는 일`, type: "구체조건", hook: "차종별 규격표", desc: "배터리를 직접 사려는 운전자" });
+    candidates.push({ title: `${kw}, 교체 시기 판단하는 전압 기준`, type: "구체조건", hook: "전압 수치별 상태", desc: "아직 쓸 수 있는지 궁금한 운전자" });
+    candidates.push({ title: `${kw}, AGM vs 일반 배터리 가격 차이 값어치`, type: "선택비교", hook: "배터리 종류별 가격·수명", desc: "비싼 걸 사야 하는지 고민하는 운전자" });
+    } else {
+    candidates.push({ title: `${kw}, 지금 시동 안 걸릴 때 5분 안에 할 조치`, type: "구체조건", hook: "즉시 조치 순서", desc: "주차장에서 발이 묶인 운전자" });
+    candidates.push({ title: `${kw}, 방전인지 고장인지 소리로 구분하는 법`, type: "질문망설임", hook: "증상별 원인 구분", desc: "원인을 모르는 운전자" });
+    candidates.push({ title: `${kw}, 출장 교체비 범위와 보험 무상출동 조건`, type: "손실회피", hook: "출장비·보험 긴급출동", desc: "바가지가 걱정되는 운전자" });
+    }
+  } else if (siteKey === "choan") {
+    // 천안놀러가 — 천안 전역 로컬 큐레이터. 동남구 세부는 chonan 사이트 몫이다.
+    candidates.push({ title: `${kw}, 주차 되는 곳과 웨이팅 피하는 시간대`, type: "구체조건", hook: "주차·대기 시간", desc: "가기 전에 동선을 짜는 방문객" });
+    candidates.push({ title: `${kw}, 동남구 vs 서북구 동선별로 고르는 법`, type: "선택비교", hook: "권역별 비교", desc: "어느 쪽으로 갈지 고민하는 방문객" });
+    candidates.push({ title: `${kw}, 아이와 가기 좋은 곳과 비 오는 날 대안`, type: "구체조건", hook: "가족 동선·우천 대안", desc: "가족 나들이를 계획하는 독자" });
   } else {
-    // 기본 포털 및 범용
-    candidates.push({
-      title: `${kw}, 신청 조건과 기한 놓치면 감액되는 규정 정리`,
-      type: "손실회피",
-      hook: "지원금 감액 및 탈락 방지",
-      desc: "필수 자격 요건과 마감일 준수"
-    });
-    candidates.push({
-      title: `${kw}, 정기 vs 반기 신청 어느 쪽이 총액에서 유리할까?`,
-      type: "선택비교",
-      hook: "신청 방식에 따른 지급 시기와 실지급액 비교",
-      desc: "상황별 가장 유리한 신청 루트"
-    });
-    candidates.push({
-      title: `${kw}, 2026년 바뀐 기준과 소득 요건 모의계산`,
-      type: "구체조건",
-      hook: "최신 제도 변경사항과 자격 판정",
-      desc: "내가 대상자인지 즉시 확인"
-    });
+    // 범용 — 전용 화자가 없는 사이트. 특정 업종 문구를 쓰지 않는다.
+    // (예전에는 지원금 신청용 문구가 기본값이어서 영양제 글에 '신청 기한·감액'이 붙었다)
+    candidates.push({ title: `${kw}, 고르기 전에 알아야 할 기준 3가지`, type: "구체조건", hook: "선택 기준", desc: "처음 알아보는 독자" });
+    candidates.push({ title: `${kw}, 많이 하는 실수와 피하는 방법`, type: "손실회피", hook: "흔한 실수", desc: "실패하고 싶지 않은 독자" });
+    candidates.push({ title: `${kw}, 비용·조건별로 비교해 정리`, type: "선택비교", hook: "조건별 비교", desc: "여러 선택지 사이에서 고민하는 독자" });
   }
 
   // 생성된 후보 검증 및 점수 매기기
