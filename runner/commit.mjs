@@ -58,6 +58,14 @@ if (stage === "publish") {
 } else if (stage === "crosslink") {
   subject = `feat(links): ${s.label} 우리 사이트 간 연결`;
   body.push("crosslink 계획에 따라 본문 인라인·하단 임베딩·연관 사이트 섹션으로 연결했다.");
+} else if (stage === "crosslink-queue") {
+  // Actions가 만드는 것은 대기열뿐이다 — 본문은 아직 안 건드렸다.
+  // "연결했다"라고 쓰면 거짓이라 stage:"crosslink" 와 문구를 분리한다.
+  const q = join(WORKSPACE, ".fleet", "queue", "crosslink.json");
+  const j = existsSync(q) ? JSON.parse(readFileSync(q, "utf8")) : null;
+  subject = `chore(queue): ${s.label} 사이트 간 연결 대기열 적재`;
+  body.push(`중앙의 연결 계획을 대기열로 옮겼다${j ? ` — 짝 ${j.pairs}건, 방식 ${j.modes.join(", ")}` : ""}.`);
+  body.push("실제 반영은 Codespace·맥이 대기열을 읽어서 한다. 이 커밋은 본문을 고치지 않는다.");
 } else if (stage === "linkfix") {
   const lf = join(stateDir("linkfix", s.key), "latest.json");
   const r = existsSync(lf) ? JSON.parse(readFileSync(lf, "utf8")) : null;

@@ -18,10 +18,14 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stateDir } from "../../../runner/profile.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..", "..");
-const SIGNALS = join(ROOT, "signals", "affkey");
+// Actions에서 도는 signal 파일은 중앙 저장소가 아니라 사이트 저장소의 .fleet/state에 쌓인다 —
+// 9곳이 중앙 한 곳에 동시에 푸시하면 충돌만 난다(다른 에이전트와 같은 이유, profile.mjs 참고).
+// firstSeen/lastSeen 델타는 이 저장소가 실제로 왕복해야 의미가 있다.
+const dataDir = (key) => stateDir("affkey", key);
 
 const die = (m) => { console.error(`\n✖ ${m}\n`); process.exit(1); };
 const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
@@ -86,7 +90,7 @@ function existingText(dir) {
 }
 
 function loadSignal(key) {
-  const f = join(SIGNALS, `${key}.json`);
+  const f = join(dataDir(key), "latest.json");
   if (!existsSync(f)) return { site: key, needs: [], history: [] };
   return JSON.parse(readFileSync(f, "utf8"));
 }
@@ -175,8 +179,8 @@ function scan() {
     history: [...(prev.history || []).slice(-29), { at: now, by: where, open: needs.length, new: fresh.length, resolved: gone.length }],
   };
 
-  mkdirSync(SIGNALS, { recursive: true });
-  writeFileSync(join(SIGNALS, `${key}.json`), JSON.stringify(signal, null, 2));
+  mkdirSync(dataDir(key), { recursive: true });
+  writeFileSync(join(dataDir(key), "latest.json"), JSON.stringify(signal, null, 2));
 
   printSignal(signal, { showNew: true, newSet: new Set(fresh.map((x) => x.keyword)) });
   if (gone.length) console.log(`  해소됨 ${gone.length}건: ${gone.slice(0, 5).map((g) => g.keyword).join(", ")}${gone.length > 5 ? " …" : ""}\n`);
@@ -201,7 +205,7 @@ function report() {
   if (flag("all")) {
     const rows = [];
     for (const s of fleet().sites) {
-      const f = join(SIGNALS, `${s.key}.json`);
+      const f = join(dataDir(s.key), "latest.json");
       if (!existsSync(f)) continue;
       rows.push(JSON.parse(readFileSync(f, "utf8")));
     }
@@ -217,7 +221,7 @@ function report() {
     return;
   }
   const key = arg("site") || die("--site <key> 또는 --all 이 필요하다");
-  const f = join(SIGNALS, `${key}.json`);
+  const f = join(dataDir(key), "latest.json");
   if (!existsSync(f)) die(`아직 감지한 적이 없다. 먼저: node affkey.mjs scan --site ${key}`);
   printSignal(JSON.parse(readFileSync(f, "utf8")));
 }

@@ -33,16 +33,28 @@ jobs:
         with:
           node-version: "22"
 
+      # 사이트 저장소는 자기 자신 말고는 못 쓴다(쓰기 권한을 12곳에 뿌리지 않으려고) —
+      # 그래서 "어느 사이트끼리 연결할지"는 전체를 보는 여기서만 계산할 수 있다.
+      # 계산 결과(signals/crosslink/*.json)를 커밋해 두면, 각 사이트의 agents-daily가
+      # 오늘 밤 이 파일을 읽어 대기열로만 옮긴다 — 본문은 거기서도 안 건드린다.
+      - name: crosslink — 사이트 간 관계 조사·연결 계획
+        continue-on-error: true
+        run: |
+          node agents/crosslink/scripts/crosslink.mjs discover
+          for key in $(jq -r '.sites[].key' fleet/fleet.json); do
+            node agents/crosslink/scripts/crosslink.mjs plan --site "$key" || echo "::warning::crosslink plan 실패 — $key"
+          done
+
       - name: 함대 점검
         run: node agents/sitemgr/scripts/sitemgr.mjs fleet --issue
 
       - name: 롤업 기록 커밋
         if: always()
         run: |
-          if [ -n "$(git status --porcelain agents/sitemgr/data)" ]; then
+          if [ -n "$(git status --porcelain agents/sitemgr/data agents/crosslink/data signals)" ]; then
             git config user.name "adbles-agents[bot]"
             git config user.email "adbles-agents@users.noreply.github.com"
-            git add agents/sitemgr/data
+            git add agents/sitemgr/data agents/crosslink/data signals
             git commit -m "chore(fleet): 함대 상태 롤업 $(date +%F)"
             git push
           fi

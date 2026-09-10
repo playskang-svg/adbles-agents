@@ -13,7 +13,8 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { ROOT, WORKSPACE, site, arg, flag } from "./profile.mjs";
 
-const AGENTS = ["rankcheck", "goldkey", "linkmgr", "linkfix", "autoindex", "sitemgr"];
+// affkey: 히스토리(firstSeen/lastSeen)를 신호에 담는다 — 저장소를 오가며 유지돼야 델타가 의미있다.
+const AGENTS = ["rankcheck", "goldkey", "linkmgr", "linkfix", "autoindex", "sitemgr", "affkey"];
 const s = site();
 const STATE = process.env.AGENT_STATE_DIR || join(WORKSPACE, ".fleet", "state");
 

@@ -87,6 +87,20 @@ jobs:
           node "$AGENTS_DIR/runner/pipeline.mjs" pick --site "$SITE_KEY" --n 3 --out "$RUNNER_TEMP/picks.json"
           node "$AGENTS_DIR/runner/pipeline.mjs" links --site "$SITE_KEY" --from "$RUNNER_TEMP/picks.json" --out "$RUNNER_TEMP/links.json"
 
+      # goldkey 결과가 원재료다 — 반드시 goldkey 다음에 둔다.
+      - name: affkey — 제휴 필요 키워드 감지
+        continue-on-error: true
+        run: node "$AGENTS_DIR/agents/affkey/scripts/affkey.mjs" scan --site "$SITE_KEY"
+
+      # 중앙(fleet-report)이 매일 10:00 KST에 세워 둔 연결 계획을 읽어 대기열로만 옮긴다.
+      # 본문은 여기서 고치지 않는다 — 실제 반영은 Codespace·맥 몫이다.
+      - name: crosslink — 사이트 간 연결 대기열
+        continue-on-error: true
+        run: node "$AGENTS_DIR/agents/crosslink/scripts/crosslink.mjs" queue --site "$SITE_KEY"
+
+      - name: crosslink 대기열 커밋
+        run: node "$AGENTS_DIR/runner/commit.mjs" --site "$SITE_KEY" --stage crosslink-queue
+
       - name: 상태 저장
         if: always()
         run: node "$AGENTS_DIR/runner/state.mjs" save --site "$SITE_KEY" --commit
