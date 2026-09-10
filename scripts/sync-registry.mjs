@@ -100,8 +100,14 @@ for (const [blk, allow] of Object.entries(CREDENTIAL_BLOCKS)) {
 sanitized.note =
   "중앙 저장소 사본. 원본은 맥의 ~/dev/A-factory/affiliate-links.json 이며 " +
   "scripts/sync-registry.mjs 로만 갱신한다. 여기서 직접 고치면 다음 동기화에 덮어써진다.";
-sanitized.synced_at = new Date().toISOString();
 sanitized.link_count = (source.links ?? []).length;
+
+// 링크가 그대로면 synced_at 도 그대로 둔다. 매번 시각만 바뀌면 내용 없는 커밋이 쌓인다.
+const regJson = join(REGISTRY, "affiliate-links.json");
+const previous = existsSync(regJson) ? JSON.parse(readFileSync(regJson, "utf8")) : null;
+const { synced_at: prevSynced, ...prevBody } = previous ?? {};
+const unchanged = previous && JSON.stringify(prevBody) === JSON.stringify(sanitized);
+sanitized.synced_at = unchanged ? prevSynced : new Date().toISOString();
 
 const outputs = [[join(REGISTRY, "affiliate-links.json"), JSON.stringify(sanitized, null, 2) + "\n"]];
 for (const [from, to] of COPY) {

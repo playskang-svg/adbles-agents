@@ -401,6 +401,21 @@ PRD에서 수동 운영 대상으로 정의된 채널. 링크 확보 시 1장 �
 
 모든 링크는 `affiliate-links.json` 하나에 있다. 각 사이트가 URL을 직접 하드코딩하지 않고 `link_key`로 조회한다.
 
+### 에이전트는 중앙 저장소에서 꺼낸다 (2026-09-10~)
+
+12개 사이트 에이전트(새벽 GitHub Actions 포함)는 이 파일이 아니라 중앙 저장소
+`adbles-agents/registry/affiliate-links.json` 을 읽는다. 이 폴더는 맥에만 있어서 CI에서는
+안 보이기 때문이다. 레지스트리는 이 파일에서 **쿠팡·스레드 키를 뺀 사본**이다.
+
+```bash
+cd ~/dev/adbles-agents
+node scripts/sync-registry.mjs            # 이 파일 → registry/ (키 제거·유출 검사 후 기록)
+git add registry/ && git commit -m "chore(registry): 제휴링크 동기화" && git push
+```
+
+에이전트 코드에서는 `registry/index.mjs` 의 `findLinks` / `getLink` / `getLinkForSlug` 를 쓴다.
+사용법은 `adbles-agents/registry/README.md`.
+
 ### JSON 구조
 
 ```
@@ -538,6 +553,7 @@ isatipsadbles/lib/services.ts           ← linkUrl("move-packing") 형태
 **이 문서는 상시 갱신 대상이다.** 새 제휴링크가 생기면 대화 중 바로 이 파일에 반영한다.
 
 1. 링크를 확보하면 **`affiliate-links.json` + 1장 빠른 참조표 + 해당 카테고리 절** 세 곳을 함께 수정한다.
+   고친 뒤 **중앙 레지스트리로 동기화**한다(9장). 안 하면 에이전트는 옛 링크를 계속 쓴다.
 2. `link_key`는 `{카테고리}-{서비스}` 소문자 하이픈 형식으로 고정. 한 번 부여하면 변경하지 않는다.
 3. 링크 교체 시 키는 유지하고 URL만 바꾼다. 콘텐츠 본문은 수정하지 않는다.
 4. 원본 열에 출처와 교체일을 남긴다. 예: `직접 지정 (2026-09-04 교체)`.
