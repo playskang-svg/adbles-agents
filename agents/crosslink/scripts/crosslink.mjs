@@ -299,7 +299,8 @@ function queue() {
   const sig = join(SIGNALS, `${s.key}.json`);
   if (!existsSync(sig)) { console.log(`\n연결 신호가 아직 없습니다 — 중앙에서 plan 이 먼저 돌아야 합니다.\n`); return; }
   const g = JSON.parse(readFileSync(sig, "utf8"));
-  if (!g.pairs.length) { console.log(`\n연결할 짝이 없습니다.\n`); return; }
+  // 짝이 하나도 없어도 연관 사이트 섹션은 필요하다 — 제목만으로 짝이 안 나오는 사이트일수록 그렇다.
+  if (!g.pairs.length && !g.modes.includes("section")) { console.log(`\n연결할 짝이 없습니다.\n`); return; }
 
   const qdir = join(process.env.GITHUB_WORKSPACE || process.cwd(), ".fleet", "queue");
   mkdirSync(qdir, { recursive: true });
@@ -341,8 +342,7 @@ function queue() {
     for (const p of g.partners) L.push(`- ${p.label} — https://${p.domain}  (${p.when})`);
     L.push("");
   }
-  L.push("## 연결할 짝");
-  L.push("");
+  if (g.pairs.length) { L.push("## 연결할 짝"); L.push(""); }
   for (const p of g.pairs.slice(0, 60)) {
     L.push(`### ${p.from}`);
     for (const t of p.to) L.push(`- ${t.label} → ${t.url}`);
