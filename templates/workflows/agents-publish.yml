@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 60
     env:
       SITE_KEY: {{SITE_KEY}}
-      AGENTS_DIR: ${{ runner.temp }}/agents
+      AGENTS_DIR: ${{ github.workspace }}/_agents
       AGENT_STATE_DIR: ${{ github.workspace }}/.fleet/state
       GH_TOKEN: ${{ github.token }}
       DRY_RUN: ${{ inputs.dry_run || 'false' }}
@@ -38,11 +38,16 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
 
+      # _agents 는 중앙 저장소 체크아웃이다. 커밋 대상이 아니다 —
+      # .gitignore 가 아니라 .git/info/exclude 에 넣어 사이트 저장소를 더럽히지 않는다.
+      - name: 체크아웃 경로 제외
+        run: echo "_agents/" >> .git/info/exclude
+
       - name: 에이전트 원본 가져오기
         uses: actions/checkout@v4
         with:
           repository: {{AGENTS_REPO}}
-          path: ${{ runner.temp }}/agents
+          path: _agents
           ssh-key: ${{ secrets.AGENTS_DEPLOY_KEY }}
 
       - uses: actions/setup-node@v4
