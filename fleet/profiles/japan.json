@@ -22,7 +22,7 @@
       "AGENTS.md",
       "SOURCE-MANIFEST.json"
     ],
-    "urlPattern": "https://japan.noluga.com/guides/{slug}"
+    "urlPattern": "https://japan.noluga.com/guide/{slug}"
   },
   "persona": {
     "voice": "일본을 30번 넘게 다녀온 여행 설계자. 관광 안내가 아니라 동선 설계를 한다.",

@@ -20,7 +20,7 @@
     "docs": [
       "README.md"
     ],
-    "urlPattern": "https://gajun.kr/posts/{slug}",
+    "urlPattern": "https://gajun.kr/guide/{slug}/",
     "note": "content/posts-*.mjs 파일 하나가 한 카테고리다. 새 카테고리를 만들기 전에 기존 파일에 넣을 수 있는지 먼저 본다."
   },
   "persona": {
