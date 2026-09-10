@@ -1,0 +1,36 @@
+# 제휴 레지스트리 키 유출 가드 — registry/ 가 바뀔 때마다 키가 섞였는지 본다.
+#
+# registry/ 는 12개 사이트 CI 러너에 그대로 복제된다. 동기화 스크립트가 키를 빼지만,
+# 누가 registry/ 를 손으로 고치다 키를 붙여넣으면 거기서는 막을 수 없다. 여기가 마지막 선이다.
+# 걸리면 커밋을 되돌리는 것으로는 부족하다 — 이미 히스토리에 남았으니 해당 키를 재발급한다.
+name: registry-guard
+
+on:
+  push:
+    paths: ["registry/**", "scripts/sync-registry.mjs"]
+  pull_request:
+    paths: ["registry/**", "scripts/sync-registry.mjs"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 키 모양 문자열 검사
+        run: node scripts/sync-registry.mjs --check
+      - name: 로더가 레지스트리를 읽는지
+        run: |
+          node -e '
+            import("./registry/index.mjs").then(({ registryInfo, findLinks }) => {
+              const info = registryInfo();
+              if (!info.linkCount) throw new Error("레지스트리에 링크가 0건");
+              console.log("링크", info.linkCount, "건 · 카테고리", info.categories.join(", "));
+              console.log("vpn 후보", findLinks({ category: "vpn" }).length, "건");
+            });
+          '

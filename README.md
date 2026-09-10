@@ -18,6 +18,8 @@ agents/
   titlegen/   고CTR 제목            postgen/    본문 집필
   linkmgr/    링크 수집·제휴 연결   linkfix/    링크·구조 무결성 점검·수정
   autoindex/  색인 제출             sitemgr/    관리 에이전트 (파견)
+registry/               제휴링크 중앙 레지스트리 — 모든 에이전트가 링크를 여기서만 꺼낸다
+                        (원본은 맥 ~/dev/A-factory, scripts/sync-registry.mjs 로 키를 빼고 반영)
 runner/                 워크플로가 부르는 접착제 — 프로필 로드, 자격증명 주입,
                         품질 게이트, 커밋, 라이브 검증, 롤백
 templates/workflows/    사이트 저장소에 심는 워크플로 3종

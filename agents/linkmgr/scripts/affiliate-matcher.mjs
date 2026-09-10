@@ -2,8 +2,8 @@
 /**
  * affiliate-matcher.mjs — 제휴링크(Affiliate Links) 검색, 매핑, 추천
  * 
- * 중앙 제휴 레지스트리(~/dev/A-factory/affiliate-links.json)와
- * 여행/숙소 실측 링크(japan-noluga, cheonan-links)를 조회하여:
+ * 중앙 제휴 레지스트리(registry/affiliate-links.json)와
+ * 여행/숙소 실측 링크(registry/sites/)를 조회하여:
  * 1. 키워드 및 사이트 카테고리에 최적화된 제휴 링크 추출
  * 2. 이사/수리: 숨고(LinkPrice) 견적 링크, 오늘의집(Tenping) 자재 링크
  * 3. 여행: 3hoursahead(세시간전) 아고다 숙소, 클룩 입장권/패스, 야놀자/여기어때
@@ -13,71 +13,71 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const A_FACTORY_FILE = "/Users/sgk/dev/A-factory/affiliate-links.json";
-const JAPAN_LINKS_FILE = "/Users/sgk/dev/A-factory/japan-noluga-links-result.txt";
-const CHEONAN_LINKS_FILE = "/Users/sgk/dev/A-factory/cheonan-links-result.txt";
+/*
+ * 제휴링크는 중앙 저장소(adbles-agents)의 registry/ 에서 읽는다.
+ * 예전엔 /Users/sgk/dev/A-factory/... 맥 절대경로를 박아 둬서 GitHub Actions 에서는
+ * 파일이 없어 매칭이 조용히 0건이었다.
+ *
+ * registry/index.mjs 를 import 하지 않고 여기서 직접 찾는 이유: 이 파일은 두 곳에서 돈다.
+ *   - adbles-agents/agents/linkmgr/scripts/  (CI)    → ../../../registry 가 저장소 루트
+ *   - ~/dev/Agent/linkmgr/scripts/            (맥 스킬) → 같은 상대경로가 ~/dev/registry 라 없다
+ * 정적 import 는 둘 중 한쪽에서 모듈 로드 자체가 깨지므로 후보를 차례로 확인한다.
+ */
+const HERE = dirname(fileURLToPath(import.meta.url));
+// 맥 원본(A-factory)은 마지막 후보다. 중앙 저장소에 registry/ 가 아직 없는 맥에서
+// 로컬 스킬이 깨지지 않게 남겨 둔 것이고, 쓰일 때마다 경고를 낸다 — 거기서 읽고 있다는 건
+// CI(새벽 배치)가 보는 데이터와 다를 수 있다는 뜻이다.
+const LOCAL_MASTER = join(homedir(), "dev", "A-factory", "affiliate-links.json");
+const REGISTRY_CANDIDATES = [
+  process.env.AFFILIATE_REGISTRY,
+  join(HERE, "..", "..", "..", "registry", "affiliate-links.json"),
+  join(homedir(), "dev", "adbles-agents", "registry", "affiliate-links.json"),
+  LOCAL_MASTER,
+].filter(Boolean);
+
+let resolved = null;
+function resolveRegistryFile() {
+  if (resolved) return resolved;
+  resolved = REGISTRY_CANDIDATES.find((p) => existsSync(p));
+  if (!resolved) {
+    // 빈 결과로 넘어가면 "링크가 없는 글"이 조용히 발행된다. 멈추는 편이 낫다.
+    throw new Error(`제휴 레지스트리가 없습니다. 찾아본 경로:\n  ${REGISTRY_CANDIDATES.join("\n  ")}`);
+  }
+  if (resolved === LOCAL_MASTER) {
+    console.error(
+      "⚠ 중앙 레지스트리를 못 찾아 맥 원본(A-factory)을 읽습니다. CI와 데이터가 다를 수 있습니다.\n" +
+        "  ~/dev/adbles-agents 에서 git pull 하거나 node scripts/sync-registry.mjs 로 맞추세요.",
+    );
+  }
+  return resolved;
+}
+
+function loadRegistry() {
+  return JSON.parse(readFileSync(resolveRegistryFile(), "utf8"));
+}
+
+/** registry/sites/ 의 `키 | 플랫폼 | URL` 목록 (A-factory 원본이면 같은 폴더에 있다) */
+function loadSiteList(fileName) {
+  const base = dirname(resolveRegistryFile());
+  const p = [join(base, "sites", fileName), join(base, fileName)].find((x) => existsSync(x));
+  if (!p) return [];
+  return readFileSync(p, "utf8")
+    .split("\n")
+    .map((line) => line.split("|").map((x) => x.trim()))
+    .filter((parts) => parts.length >= 3 && /^https?:\/\//.test(parts[2]))
+    .map(([key, platform, url]) => ({ key, platform, url }));
+}
 
 export function loadAffiliateDatabase() {
-  const db = {
-    links: [],
-    topicMap: {},
-    japanLinks: [],
-    cheonanLinks: []
+  const registry = loadRegistry();
+  return {
+    links: registry.links || [],
+    topicMap: registry.topic_map || {},
+    japanLinks: loadSiteList("japan-noluga-links-result.txt").map((l) => ({ ...l, category: "travel_japan" })),
+    cheonanLinks: loadSiteList("cheonan-links-result.txt").map((l) => ({ ...l, category: "accommodation_cheonan" })),
   };
-
-  if (existsSync(A_FACTORY_FILE)) {
-    try {
-      const data = JSON.parse(readFileSync(A_FACTORY_FILE, "utf8"));
-      db.links = data.links || [];
-      db.topicMap = data.topic_map || {};
-    } catch (e) {
-      console.error("A-factory affiliate-links.json 읽기 오류:", e.message);
-    }
-  }
-
-  // 일본여행 링크 로드
-  if (existsSync(JAPAN_LINKS_FILE)) {
-    try {
-      const lines = readFileSync(JAPAN_LINKS_FILE, "utf8").split("\n");
-      for (const line of lines) {
-        const parts = line.split("|").map(s => s.trim());
-        if (parts.length >= 3) {
-          db.japanLinks.push({
-            key: parts[0],
-            platform: parts[1],
-            url: parts[2],
-            category: "travel_japan"
-          });
-        }
-      }
-    } catch (e) {
-      // ignore
-    }
-  }
-
-  // 천안 숙소 링크 로드
-  if (existsSync(CHEONAN_LINKS_FILE)) {
-    try {
-      const lines = readFileSync(CHEONAN_LINKS_FILE, "utf8").split("\n");
-      for (const line of lines) {
-        const parts = line.split("|").map(s => s.trim());
-        if (parts.length >= 3) {
-          db.cheonanLinks.push({
-            key: parts[0],
-            platform: parts[1],
-            url: parts[2],
-            category: "accommodation_cheonan"
-          });
-        }
-      }
-    } catch (e) {
-      // ignore
-    }
-  }
-
-  return db;
 }
 
 /**
@@ -94,7 +94,7 @@ export function matchAffiliateLinks(siteKey, keyword, limit = 5) {
     }
   };
 
-  // 1. A-factory 중앙 links 키워드 매칭
+  // 1. 중앙 레지스트리 links 키워드 매칭
   for (const l of db.links) {
     let score = 0;
     const lKeywords = (l.keywords || []).map(k => k.toLowerCase());
@@ -126,7 +126,7 @@ export function matchAffiliateLinks(siteKey, keyword, limit = 5) {
         category: l.category,
         cta: l.cta || `${l.label} 확인하기`,
         url: l.url,
-        network: l.network || "A-factory",
+        network: l.network || "registry",
       }, "keyword_match", score);
     }
   }
