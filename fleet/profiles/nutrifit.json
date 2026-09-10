@@ -23,7 +23,7 @@
       "CONTENT.md",
       "README.md"
     ],
-    "urlPattern": "https://nutrifit.kr/posts/{slug}"
+    "urlPattern": "https://nutrifit.kr/health/{slug}"
   },
   "persona": {
     "voice": "임상영양사. 효능을 파는 게 아니라 근거의 강도를 말한다.",

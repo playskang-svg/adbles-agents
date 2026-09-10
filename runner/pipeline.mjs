@@ -145,7 +145,7 @@ function cmdLinks() {
   if (!titles.length) { writeFileSync(out, "[]"); console.log("\n제목이 없어 링크 수집을 건너뜁니다.\n"); return; }
 
   const histFile = join(A("linkmgr"), "data", "collected-links.json");
-  const before = existsSync(histFile) ? JSON.parse(readFileSync(histFile, "utf8")).length ?? 0 : 0;
+  const startedAt = new Date().toISOString();
 
   const wantCoupang = s.profile.affiliate?.coupang;
   for (const t of titles) {
@@ -158,10 +158,17 @@ function cmdLinks() {
   let collected = [];
   if (existsSync(histFile)) {
     const hist = JSON.parse(readFileSync(histFile, "utf8"));
-    const list = Array.isArray(hist) ? hist : hist.entries || [];
-    // 이번 실행에서 새로 쌓인 것만 가져온다.
-    collected = list.slice(before).filter((e) => titles.some((t) => t.keyword === e.keyword));
-    if (!collected.length) collected = list.filter((e) => titles.some((t) => t.keyword === e.keyword)).slice(-titles.length);
+    // linkmgr 는 { history: [...] } 에 최신순(unshift)으로 쌓는다. 예전엔 여기서 entries 를 읽어
+    // 모든 사이트에서 링크가 항상 0건으로 넘어갔다 — 게이트의 내부링크·출처 요건에 막히는 원인.
+    const list = Array.isArray(hist) ? hist : hist.history || [];
+    const mine = list.filter((e) => (!e.site || e.site === s.key) && titles.some((t) => t.keyword === e.keyword));
+    // 키워드마다 이번 실행에서 모은 것 하나. 이번 수집이 실패했으면 가장 최근 것으로 대신한다.
+    collected = titles
+      .map((t) => {
+        const hits = mine.filter((e) => e.keyword === t.keyword);
+        return hits.find((e) => (e.collected_at || "") >= startedAt) || hits[0];
+      })
+      .filter(Boolean);
   }
 
   const total = collected.reduce((a, e) => a + (e.internal?.length || 0) + (e.external?.length || 0) + (e.affiliate?.length || 0) + (e.coupang?.length || 0), 0);
