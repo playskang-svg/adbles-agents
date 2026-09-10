@@ -1,0 +1,63 @@
+{
+  "site": "batterycall",
+  "label": "배터리콜",
+  "domain": "batterycall.kr",
+  "repo": "playskang-svg/baro-battery",
+  "at": "2026-09-10T14:05:27.082Z",
+  "myPages": 20,
+  "matched": 0,
+  "coverage": 0,
+  "modes": [
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "gajun",
+      "label": "가전비교연구소",
+      "domain": "gajun.kr",
+      "when": "차량용 가전·충전기 얘기가 나올 때",
+      "pages": 45
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    },
+    {
+      "key": "petpedia",
+      "label": "펫피디아",
+      "domain": "pet.tipspedia.kr",
+      "when": "차량에 반려동물을 태우는 얘기가 나올 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "종별",
+        "비용",
+        "관리",
+        "쿠팡",
+        "팡파",
+        "파트"
+      ],
+      "pages": 38
+    },
+    {
+      "key": "isatips",
+      "label": "이사팁스",
+      "domain": "isatips.adbles.com",
+      "when": "이사 당일 차량 문제(방전·견인)가 나올 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "dong",
+        "쿠팡",
+        "팡파",
+        "파트",
+        "트너",
+        "너스"
+      ],
+      "pages": 666
+    }
+  ],
+  "pairs": []
+}

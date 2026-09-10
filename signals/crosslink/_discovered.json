@@ -1,5 +1,5 @@
 {
-  "at": "2026-09-10T07:02:50.096Z",
+  "at": "2026-09-10T14:05:23.566Z",
   "pages": {
     "isatips": 666,
     "japan": 50,
@@ -57,7 +57,7 @@
         "실제",
         "보험"
       ],
-      "declared": false
+      "declared": true
     },
     {
       "a": "batterycall",
@@ -96,7 +96,7 @@
         "기어",
         "어때"
       ],
-      "declared": false
+      "declared": true
     },
     {
       "a": "isatips",
@@ -138,7 +138,7 @@
         "기어",
         "어때"
       ],
-      "declared": false
+      "declared": true
     },
     {
       "a": "japan",
@@ -199,7 +199,7 @@
         "pass",
         "battery"
       ],
-      "declared": false
+      "declared": true
     },
     {
       "a": "isatips",
@@ -218,7 +218,7 @@
         "실제",
         "service"
       ],
-      "declared": false
+      "declared": true
     },
     {
       "a": "isatips",
@@ -237,7 +237,7 @@
         "rental",
         "with"
       ],
-      "declared": false
+      "declared": true
     },
     {
       "a": "isatips",
