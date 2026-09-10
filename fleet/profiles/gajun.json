@@ -1,17 +1,25 @@
 {
-  "key": "gajun", "label": "가전비교연구소", "domain": "gajun.kr",
+  "key": "gajun",
+  "label": "가전비교연구소",
+  "domain": "gajun.kr",
   "repo": "playskang-svg/gajun-onesearch",
-  "search": { "primaryEngine": "google" },
+  "search": {
+    "primaryEngine": "google"
+  },
   "build": {
-    "install": "npm ci", "typecheck": "npx tsc --noEmit",
+    "install": "npm ci",
+    "typecheck": "npx tsc --noEmit",
     "build": "node scripts/gen-index.mjs && vite build && node scripts/build-content.mjs",
-    "deploy": "npx wrangler deploy", "deployedBy": "agent",
+    "deploy": "npx wrangler deploy",
+    "deployedBy": "agent",
     "note": "빌드가 3단계다. gen-index → vite build → build-content 순서를 바꾸지 않는다."
   },
   "content": {
     "store": "content/",
     "format": "mjs-module",
-    "docs": ["README.md"],
+    "docs": [
+      "README.md"
+    ],
     "urlPattern": "https://gajun.kr/posts/{slug}",
     "note": "content/posts-*.mjs 파일 하나가 한 카테고리다. 새 카테고리를 만들기 전에 기존 파일에 넣을 수 있는지 먼저 본다."
   },
@@ -20,19 +28,96 @@
     "reader": "가전을 바꾸려는데 모델명이 너무 많아 포기 직전인 사람.",
     "stance": "최상위 모델을 추천하지 않는다. 평수·인원·설치 조건으로 구간을 나눈다.",
     "hook": "전기요금 실제 차이, 설치 불가 조건, 연식별 실사용 차이",
-    "banned": ["미출시 모델 스펙 단정", "확인 안 된 실사용 후기 창작"]
+    "banned": [
+      "미출시 모델 스펙 단정",
+      "확인 안 된 실사용 후기 창작"
+    ]
   },
   "topics": {
-    "axes": ["카테고리별 선택 기준", "평수·인원별 추천 구간", "전기요금·유지비", "설치 조건", "구형 vs 신형"],
-    "exclude": ["영양제", "여행", "이사"]
+    "axes": [
+      "카테고리별 선택 기준",
+      "평수·인원별 추천 구간",
+      "전기요금·유지비",
+      "설치 조건",
+      "구형 vs 신형"
+    ],
+    "exclude": [
+      "영양제",
+      "여행",
+      "이사"
+    ]
   },
-  "keywords": { "volumeMin": 50, "volumeMax": 10000, "onlyLowComp": true, "topN": 150 },
-  "affiliate": { "networks": ["쿠팡파트너스(가전)"], "coupang": true,
-    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다." },
-  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "keywords": {
+    "volumeMin": 50,
+    "volumeMax": 10000,
+    "onlyLowComp": true,
+    "topN": 150
+  },
+  "affiliate": {
+    "networks": [
+      "쿠팡파트너스(가전)"
+    ],
+    "coupang": true,
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다.",
+    "maxPerPost": 4,
+    "minCharsPerLink": 700,
+    "_cap": "한 글에 제휴링크 4개까지. 링크 하나당 본문 700자 이상 — 둘 중 더 빡빡한 쪽이 적용된다.",
+    "_why": "링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다. 애드센스 정책에서도 과도한 제휴 배치는 위험 신호다."
+  },
+  "cadence": {
+    "perDay": 3,
+    "postsPerRun": 1,
+    "_note": "perDay 만큼 매일 방출한다. 방출은 하루 perDay 번에 나눠 — 한 번에 몰면 발행이 뭉친다.",
+    "categoryRotation": true,
+    "_rotation": "같은 날 같은 카테고리로 몰리지 않게 주제축을 돌아가며 뽑는다.",
+    "bufferDays": 7,
+    "_buffer": "재고 목표. 요금제 한도 때문에 매일 쓸 수 없으니 며칠치를 미리 쌓는다.",
+    "reserveAlarmDays": 2,
+    "_alarm": "재고가 이 일수 아래로 떨어지면 sitemgr가 이슈로 알린다. 여기가 끊기면 발행이 멈춘다."
+  },
   "quality": {
-    "minChars": 2500, "internalLinksMin": 2, "externalSourcesMin": 2,
-    "requireSources": ["제조사 공식 스펙", "한국에너지공단 효율등급"],
-    "forbid": ["가격 확정 단정", "미검증 고장률 주장"]
+    "minChars": 2500,
+    "internalLinksMin": 2,
+    "externalSourcesMin": 2,
+    "requireSources": [
+      "제조사 공식 스펙",
+      "한국에너지공단 효율등급"
+    ],
+    "forbid": [
+      "가격 확정 단정",
+      "미검증 고장률 주장"
+    ]
+  },
+  "crossSite": {
+    "_why": "같은 운영자의 다른 사이트다. 독자 동선이 이어지는 곳끼리 연결하면 체류가 늘고 주제 권위가 쌓인다. 다만 억지로 걸면 스팸으로 읽힌다.",
+    "maxPerPost": 2,
+    "_cap": "한 글에 타사이트 링크 2개까지. 내부링크·제휴링크와 별도로 센다.",
+    "rule": "실제로 존재하는 페이지만 건다. 주소를 지어내면 다음 날 linkfix가 잡아낸다.",
+    "partners": [
+      {
+        "key": "isatips",
+        "label": "이사팁스",
+        "domain": "isatips.adbles.com",
+        "when": "가전을 이사하며 옮기거나 이전설치하는 얘기가 나올 때"
+      },
+      {
+        "key": "suriwiki",
+        "label": "수리위키",
+        "domain": "suriwiki.com",
+        "when": "설치·고장·수리 얘기가 나올 때"
+      },
+      {
+        "key": "batterycall",
+        "label": "배터리콜",
+        "domain": "batterycall.kr",
+        "when": "차량 전장·배터리로 넘어갈 때"
+      },
+      {
+        "key": "adbles",
+        "label": "애드블스 허브",
+        "domain": "adbles.com",
+        "when": "다른 생활 주제로 넘어갈 때"
+      }
+    ]
   }
 }

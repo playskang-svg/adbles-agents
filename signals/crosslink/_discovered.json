@@ -1,0 +1,263 @@
+{
+  "at": "2026-09-10T07:02:50.096Z",
+  "pages": {
+    "isatips": 666,
+    "japan": 50,
+    "vpn": 72,
+    "chonan": 13,
+    "choan": 52,
+    "batterycall": 21,
+    "nutrifit": 28,
+    "gajun": 45,
+    "petpedia": 38,
+    "adbles": 69,
+    "funnytest": 0,
+    "suriwiki": 415
+  },
+  "edges": [
+    {
+      "a": "chonan",
+      "b": "choan",
+      "aLabel": "천안 동남구",
+      "bLabel": "천안놀러가",
+      "shared": 24,
+      "similarity": 0.1875,
+      "evidence": [
+        "상권",
+        "예약",
+        "food",
+        "cheonan",
+        "숙소",
+        "나들",
+        "들이",
+        "야놀",
+        "놀자",
+        "여기",
+        "기어",
+        "어때"
+      ],
+      "declared": true
+    },
+    {
+      "a": "batterycall",
+      "b": "petpedia",
+      "aLabel": "배터리콜",
+      "bLabel": "펫피디아",
+      "shared": 10,
+      "similarity": 0.082,
+      "evidence": [
+        "종별",
+        "비용",
+        "관리",
+        "쿠팡",
+        "팡파",
+        "파트",
+        "트너",
+        "너스",
+        "실제",
+        "보험"
+      ],
+      "declared": false
+    },
+    {
+      "a": "batterycall",
+      "b": "gajun",
+      "aLabel": "배터리콜",
+      "bLabel": "가전비교연구소",
+      "shared": 9,
+      "similarity": 0.0647,
+      "evidence": [
+        "쿠팡",
+        "팡파",
+        "파트",
+        "트너",
+        "너스",
+        "전기",
+        "실제",
+        "조건",
+        "battery"
+      ],
+      "declared": true
+    },
+    {
+      "a": "japan",
+      "b": "chonan",
+      "aLabel": "일본여행",
+      "bLabel": "천안 동남구",
+      "shared": 8,
+      "similarity": 0.0548,
+      "evidence": [
+        "숙소",
+        "stay",
+        "시간",
+        "야놀",
+        "놀자",
+        "여기",
+        "기어",
+        "어때"
+      ],
+      "declared": false
+    },
+    {
+      "a": "isatips",
+      "b": "gajun",
+      "aLabel": "이사팁스",
+      "bLabel": "가전비교연구소",
+      "shared": 15,
+      "similarity": 0.0401,
+      "evidence": [
+        "install",
+        "aircon",
+        "cost",
+        "wall",
+        "쿠팡",
+        "팡파",
+        "파트",
+        "트너",
+        "너스",
+        "평수",
+        "실제",
+        "care"
+      ],
+      "declared": true
+    },
+    {
+      "a": "japan",
+      "b": "choan",
+      "aLabel": "일본여행",
+      "bLabel": "천안놀러가",
+      "shared": 8,
+      "similarity": 0.0364,
+      "evidence": [
+        "숙소",
+        "stay",
+        "입장",
+        "야놀",
+        "놀자",
+        "여기",
+        "기어",
+        "어때"
+      ],
+      "declared": false
+    },
+    {
+      "a": "japan",
+      "b": "adbles",
+      "aLabel": "일본여행",
+      "bLabel": "애드블스 허브",
+      "shared": 8,
+      "similarity": 0.0343,
+      "evidence": [
+        "affiliate",
+        "policy",
+        "studio",
+        "official",
+        "day",
+        "first",
+        "seven",
+        "withdrawal"
+      ],
+      "declared": true
+    },
+    {
+      "a": "isatips",
+      "b": "suriwiki",
+      "aLabel": "이사팁스",
+      "bLabel": "수리위키",
+      "shared": 19,
+      "similarity": 0.0327,
+      "evidence": [
+        "repair",
+        "door",
+        "incheon",
+        "dong",
+        "gyeonggi",
+        "suwon",
+        "bathroom",
+        "apartment",
+        "gyeyang",
+        "sink",
+        "faucet",
+        "installation"
+      ],
+      "declared": true
+    },
+    {
+      "a": "japan",
+      "b": "vpn",
+      "aLabel": "일본여행",
+      "bLabel": "VPN",
+      "shared": 8,
+      "similarity": 0.0302,
+      "evidence": [
+        "trip",
+        "japan",
+        "선택",
+        "policy",
+        "iphone",
+        "setup",
+        "pass",
+        "battery"
+      ],
+      "declared": false
+    },
+    {
+      "a": "isatips",
+      "b": "batterycall",
+      "aLabel": "이사팁스",
+      "bLabel": "배터리콜",
+      "shared": 8,
+      "similarity": 0.0228,
+      "evidence": [
+        "dong",
+        "쿠팡",
+        "팡파",
+        "파트",
+        "트너",
+        "너스",
+        "실제",
+        "service"
+      ],
+      "declared": false
+    },
+    {
+      "a": "isatips",
+      "b": "japan",
+      "aLabel": "이사팁스",
+      "bLabel": "일본여행",
+      "shared": 8,
+      "similarity": 0.0197,
+      "evidence": [
+        "studio",
+        "day",
+        "first",
+        "city",
+        "policy",
+        "essentials",
+        "rental",
+        "with"
+      ],
+      "declared": false
+    },
+    {
+      "a": "isatips",
+      "b": "adbles",
+      "aLabel": "이사팁스",
+      "bLabel": "애드블스 허브",
+      "shared": 8,
+      "similarity": 0.0191,
+      "evidence": [
+        "cheonan",
+        "studio",
+        "day",
+        "first",
+        "editorial",
+        "policy",
+        "conditions",
+        "deposit"
+      ],
+      "declared": true
+    }
+  ],
+  "missing": []
+}

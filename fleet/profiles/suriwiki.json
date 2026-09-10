@@ -1,14 +1,60 @@
 {
-  "key": "suriwiki", "label": "수리위키", "domain": "suriwiki.com",
+  "key": "suriwiki",
+  "label": "수리위키",
+  "domain": "suriwiki.com",
   "repo": "playskang-svg/rsuri",
   "pipelineNote": "Supabase 기반 위키. 문서 간 상호 링크와 고아 문서를 본다.",
   "linkfixOnly": true,
-  "search": { "primaryEngine": "google" },
-  "content": { "docs": ["README.md", "CLAUDE.md", "AGENTS.md"] },
+  "search": {
+    "primaryEngine": "google"
+  },
+  "content": {
+    "docs": [
+      "README.md",
+      "CLAUDE.md",
+      "AGENTS.md"
+    ]
+  },
   "linkfix": {
     "maxPages": 300,
     "checkExternal": true,
-    "autoFix": ["dead-internal-anchor", "protocol-relative", "trailing-double-slash", "http-to-https", "self-referencing-canonical"],
-    "reportOnly": ["dead-external", "redirect-chain", "orphan-page"]
+    "autoFix": [
+      "dead-internal-anchor",
+      "protocol-relative",
+      "trailing-double-slash",
+      "http-to-https",
+      "self-referencing-canonical"
+    ],
+    "reportOnly": [
+      "dead-external",
+      "redirect-chain",
+      "orphan-page"
+    ]
+  },
+  "crossSite": {
+    "_why": "같은 운영자의 다른 사이트다. 독자 동선이 이어지는 곳끼리 연결하면 체류가 늘고 주제 권위가 쌓인다. 다만 억지로 걸면 스팸으로 읽힌다.",
+    "maxPerPost": 2,
+    "_cap": "한 글에 타사이트 링크 2개까지. 내부링크·제휴링크와 별도로 센다.",
+    "rule": "실제로 존재하는 페이지만 건다. 주소를 지어내면 다음 날 linkfix가 잡아낸다.",
+    "partners": [
+      {
+        "key": "isatips",
+        "label": "이사팁스",
+        "domain": "isatips.adbles.com",
+        "when": "수리가 이사·입주와 겹칠 때(입주청소, 원상복구, 보증금 공제)"
+      },
+      {
+        "key": "gajun",
+        "label": "가전비교연구소",
+        "domain": "gajun.kr",
+        "when": "가전 설치·고장이 수리와 겹칠 때"
+      },
+      {
+        "key": "adbles",
+        "label": "애드블스 허브",
+        "domain": "adbles.com",
+        "when": "다른 생활 주제로 넘어갈 때"
+      }
+    ]
   }
 }

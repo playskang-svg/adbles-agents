@@ -1,15 +1,25 @@
 {
-  "key": "batterycall", "label": "배터리콜", "domain": "batterycall.kr",
+  "key": "batterycall",
+  "label": "배터리콜",
+  "domain": "batterycall.kr",
   "repo": "playskang-svg/baro-battery",
-  "search": { "primaryEngine": "naver", "note": "긴급 상황 검색이라 모바일 비중이 절대적이다." },
+  "search": {
+    "primaryEngine": "naver",
+    "note": "긴급 상황 검색이라 모바일 비중이 절대적이다."
+  },
   "build": {
-    "install": "npm ci", "typecheck": "npx tsc --noEmit", "build": "npm run build",
-    "deploy": "npx wrangler deploy --config dist/server/wrangler.json", "deployedBy": "agent"
+    "install": "npm ci",
+    "typecheck": "npx tsc --noEmit",
+    "build": "npm run build",
+    "deploy": "npx wrangler deploy --config dist/server/wrangler.json",
+    "deployedBy": "agent"
   },
   "content": {
     "store": "lib/content.ts, app/guides",
     "format": "typescript-module",
-    "docs": ["CLAUDE.md"],
+    "docs": [
+      "CLAUDE.md"
+    ],
     "urlPattern": "https://batterycall.kr/guides/{slug}"
   },
   "persona": {
@@ -17,20 +27,115 @@
     "reader": "주차장에서 시동이 안 걸려 검색 중인 사람. 급하고, 화면을 오래 못 본다.",
     "stance": "결론을 첫 문단에 둔다. 지금 할 수 있는 조치 → 안 되면 부를 곳.",
     "hook": "방전 증상 구분, 차종별 규격, 출장비 실제 범위, 보험 무상 출동 조건",
-    "banned": ["고전압 하이브리드·전기차 배터리 자가 작업 유도", "감전 위험 작업 권유"]
+    "banned": [
+      "고전압 하이브리드·전기차 배터리 자가 작업 유도",
+      "감전 위험 작업 권유"
+    ]
   },
   "topics": {
-    "axes": ["방전 증상·응급조치", "차종별 배터리 규격", "교체 비용·주기", "블랙박스 방전", "겨울철 관리"],
-    "exclude": ["여행", "이사", "영양제"]
+    "axes": [
+      "방전 증상·응급조치",
+      "차종별 배터리 규격",
+      "교체 비용·주기",
+      "블랙박스 방전",
+      "겨울철 관리"
+    ],
+    "exclude": [
+      "여행",
+      "이사",
+      "영양제"
+    ]
   },
-  "keywords": { "volumeMin": 30, "volumeMax": 5000, "onlyLowComp": true, "topN": 150 },
-  "affiliate": { "networks": ["쿠팡파트너스(배터리·점프스타터·충전기)"], "coupang": true,
-    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다." },
-  "cadence": { "postsPerRun": 1, "maxPerWeek": 1 },
+  "keywords": {
+    "volumeMin": 30,
+    "volumeMax": 5000,
+    "onlyLowComp": true,
+    "topN": 150
+  },
+  "affiliate": {
+    "networks": [
+      "쿠팡파트너스(배터리·점프스타터·충전기)"
+    ],
+    "coupang": true,
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다.",
+    "maxPerPost": 2,
+    "minCharsPerLink": 700,
+    "_cap": "한 글에 제휴링크 2개까지. 링크 하나당 본문 700자 이상 — 둘 중 더 빡빡한 쪽이 적용된다.",
+    "_why": "링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다. 애드센스 정책에서도 과도한 제휴 배치는 위험 신호다."
+  },
+  "cadence": {
+    "perDay": 2,
+    "postsPerRun": 1,
+    "_note": "perDay 만큼 매일 방출한다. 방출은 하루 perDay 번에 나눠 — 한 번에 몰면 발행이 뭉친다.",
+    "categoryRotation": true,
+    "_rotation": "같은 날 같은 카테고리로 몰리지 않게 주제축을 돌아가며 뽑는다.",
+    "bufferDays": 7,
+    "_buffer": "재고 목표. 요금제 한도 때문에 매일 쓸 수 없으니 며칠치를 미리 쌓는다.",
+    "reserveAlarmDays": 2,
+    "_alarm": "재고가 이 일수 아래로 떨어지면 sitemgr가 이슈로 알린다. 여기가 끊기면 발행이 멈춘다."
+  },
   "quality": {
-    "minChars": 1800, "internalLinksMin": 2, "externalSourcesMin": 1,
-    "requireSources": ["제조사 공식 규격", "보험사 긴급출동 약관"],
-    "forbid": ["고전압 계통 자가 정비 안내", "확정 출장비 제시"],
+    "minChars": 1800,
+    "internalLinksMin": 2,
+    "externalSourcesMin": 1,
+    "requireSources": [
+      "제조사 공식 규격",
+      "보험사 긴급출동 약관"
+    ],
+    "forbid": [
+      "고전압 계통 자가 정비 안내",
+      "확정 출장비 제시"
+    ],
     "safetyGate": "감전·화재 위험 작업을 독자가 직접 하도록 유도하는 문장이 있으면 발행을 중단한다."
+  },
+  "crossSite": {
+    "_why": "같은 운영자의 다른 사이트다. 독자 동선이 이어지는 곳끼리 연결하면 체류가 늘고 주제 권위가 쌓인다. 다만 억지로 걸면 스팸으로 읽힌다.",
+    "maxPerPost": 2,
+    "_cap": "한 글에 타사이트 링크 2개까지. 내부링크·제휴링크와 별도로 센다.",
+    "rule": "실제로 존재하는 페이지만 건다. 주소를 지어내면 다음 날 linkfix가 잡아낸다.",
+    "partners": [
+      {
+        "key": "gajun",
+        "label": "가전비교연구소",
+        "domain": "gajun.kr",
+        "when": "차량용 가전·충전기 얘기가 나올 때"
+      },
+      {
+        "key": "adbles",
+        "label": "애드블스 허브",
+        "domain": "adbles.com",
+        "when": "다른 생활 주제로 넘어갈 때"
+      },
+      {
+        "key": "petpedia",
+        "label": "펫피디아",
+        "domain": "pet.tipspedia.kr",
+        "when": "차량에 반려동물을 태우는 얘기가 나올 때",
+        "discoveredBy": "crosslink discover",
+        "evidence": [
+          "종별",
+          "비용",
+          "관리",
+          "쿠팡",
+          "팡파",
+          "파트"
+        ]
+      },
+      {
+        "key": "isatips",
+        "label": "이사팁스",
+        "domain": "isatips.adbles.com",
+        "when": "이사 당일 차량 문제(방전·견인)가 나올 때",
+        "discoveredBy": "crosslink discover",
+        "evidence": [
+          "dong",
+          "쿠팡",
+          "팡파",
+          "파트",
+          "트너",
+          "너스"
+        ]
+      }
+    ]
   }
 }

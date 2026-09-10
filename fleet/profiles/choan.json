@@ -1,15 +1,24 @@
 {
-  "key": "choan", "label": "천안놀러가", "domain": "cheonan.noluga.com",
+  "key": "choan",
+  "label": "천안놀러가",
+  "domain": "cheonan.noluga.com",
   "repo": "playskang-svg/cheonan-noluga",
-  "search": { "primaryEngine": "naver" },
+  "search": {
+    "primaryEngine": "naver"
+  },
   "build": {
-    "install": "npm ci", "typecheck": "", "build": "",
-    "deploy": "npx wrangler deploy", "deployedBy": "agent"
+    "install": "npm ci",
+    "typecheck": "",
+    "build": "",
+    "deploy": "npx wrangler deploy",
+    "deployedBy": "agent"
   },
   "content": {
     "store": "public/articles",
     "format": "html",
-    "docs": ["CHEONAN_DONGNAMGU_ACCOMMODATION_GUIDE.md"],
+    "docs": [
+      "CHEONAN_DONGNAMGU_ACCOMMODATION_GUIDE.md"
+    ],
     "urlPattern": "https://cheonan.noluga.com/articles/{slug}"
   },
   "persona": {
@@ -17,21 +26,101 @@
     "reader": "천안 전체에서 갈 곳을 찾는 사람.",
     "stance": "천안 전역 허브. 동남구 세부는 chonan 사이트로 넘긴다.",
     "hook": "서북구·불당·두정 상권, 계절 행사, 천안 전역 비교",
-    "banned": ["동남구 세부 주제 중복 작성", "가보지 않은 가게 단정"]
+    "banned": [
+      "동남구 세부 주제 중복 작성",
+      "가보지 않은 가게 단정"
+    ]
   },
   "topics": {
-    "axes": ["서북구 상권", "천안 전역 비교", "계절 행사", "숙소", "가족 나들이"],
+    "axes": [
+      "서북구 상권",
+      "천안 전역 비교",
+      "계절 행사",
+      "숙소",
+      "가족 나들이"
+    ],
     "seedsFrom": "agents/goldkey/topics.json#choan",
-    "exclude": ["동남구 단일 동 세부(chonan이 맡는다)"]
+    "exclude": [
+      "동남구 단일 동 세부(chonan이 맡는다)"
+    ]
   },
-  "keywords": { "volumeMin": 30, "volumeMax": 3000, "onlyLowComp": true, "topN": 150 },
-  "affiliate": { "networks": ["야놀자·여기어때", "네이버 예약"], "coupang": false,
-    "disclosure": "이 글에는 제휴 링크가 포함될 수 있습니다." },
-  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "keywords": {
+    "volumeMin": 30,
+    "volumeMax": 3000,
+    "onlyLowComp": true,
+    "topN": 150
+  },
+  "affiliate": {
+    "networks": [
+      "야놀자·여기어때",
+      "네이버 예약"
+    ],
+    "coupang": false,
+    "disclosure": "이 글에는 제휴 링크가 포함될 수 있습니다.",
+    "maxPerPost": 3,
+    "minCharsPerLink": 700,
+    "_cap": "한 글에 제휴링크 3개까지. 링크 하나당 본문 700자 이상 — 둘 중 더 빡빡한 쪽이 적용된다.",
+    "_why": "링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다. 애드센스 정책에서도 과도한 제휴 배치는 위험 신호다."
+  },
+  "cadence": {
+    "perDay": 2,
+    "postsPerRun": 1,
+    "_note": "perDay 만큼 매일 방출한다. 방출은 하루 perDay 번에 나눠 — 한 번에 몰면 발행이 뭉친다.",
+    "categoryRotation": true,
+    "_rotation": "같은 날 같은 카테고리로 몰리지 않게 주제축을 돌아가며 뽑는다.",
+    "bufferDays": 7,
+    "_buffer": "재고 목표. 요금제 한도 때문에 매일 쓸 수 없으니 며칠치를 미리 쌓는다.",
+    "reserveAlarmDays": 2,
+    "_alarm": "재고가 이 일수 아래로 떨어지면 sitemgr가 이슈로 알린다. 여기가 끊기면 발행이 멈춘다."
+  },
   "quality": {
-    "minChars": 1800, "internalLinksMin": 2, "externalSourcesMin": 1,
-    "requireSources": ["천안시청 공식"],
-    "forbid": ["chonan 사이트와 동일 키워드 중복", "영업 상태 미확인 단정"],
-    "crossSiteDedup": ["chonan"]
+    "minChars": 1800,
+    "internalLinksMin": 2,
+    "externalSourcesMin": 1,
+    "requireSources": [
+      "천안시청 공식"
+    ],
+    "forbid": [
+      "chonan 사이트와 동일 키워드 중복",
+      "영업 상태 미확인 단정"
+    ],
+    "crossSiteDedup": [
+      "chonan"
+    ]
+  },
+  "crossSite": {
+    "_why": "같은 운영자의 다른 사이트다. 독자 동선이 이어지는 곳끼리 연결하면 체류가 늘고 주제 권위가 쌓인다. 다만 억지로 걸면 스팸으로 읽힌다.",
+    "maxPerPost": 2,
+    "_cap": "한 글에 타사이트 링크 2개까지. 내부링크·제휴링크와 별도로 센다.",
+    "rule": "실제로 존재하는 페이지만 건다. 주소를 지어내면 다음 날 linkfix가 잡아낸다.",
+    "partners": [
+      {
+        "key": "chonan",
+        "label": "천안 동남구",
+        "domain": "chonan-dongnamgu.noluga.com",
+        "when": "동남구 세부 정보가 필요할 때"
+      },
+      {
+        "key": "adbles",
+        "label": "애드블스 허브",
+        "domain": "adbles.com",
+        "when": "다른 생활 주제로 넘어갈 때"
+      },
+      {
+        "key": "japan",
+        "label": "일본여행",
+        "domain": "japan.noluga.com",
+        "when": "국내 여행지와 비교하거나 출국 전 국내 동선을 다룰 때",
+        "discoveredBy": "crosslink discover",
+        "evidence": [
+          "숙소",
+          "stay",
+          "입장",
+          "야놀",
+          "놀자",
+          "여기"
+        ]
+      }
+    ]
   }
 }

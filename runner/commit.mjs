@@ -7,7 +7,7 @@
  *
  *   node commit.mjs --site <key> --stage publish|linkfix
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { WORKSPACE, site, arg, stateDir, setOutput } from "./profile.mjs";
@@ -23,8 +23,9 @@ const sh = (args, allowFail = false) => {
 sh(["config", "user.name", "adbles-agents[bot]"]);
 sh(["config", "user.email", "adbles-agents@users.noreply.github.com"]);
 
-// 상태 디렉터리는 별도 커밋으로 나간다. 글 커밋에 섞이면 diff가 지저분해진다.
-sh(["add", "-A", "--", ".", ":!.fleet"]);
+// 에이전트 산출물(.fleet/state)만 뺀다 — 그건 state.mjs 가 따로 커밋한다.
+// 재고(.fleet/inventory)와 대기열(.fleet/queue)은 여기서 같이 나가야 한다.
+sh(["add", "-A", "--", ".", ":!.fleet/state"]);
 const staged = sh(["diff", "--cached", "--name-only"]).split("\n").filter(Boolean);
 
 if (!staged.length) {
@@ -44,6 +45,16 @@ if (stage === "publish") {
   subject = `feat(content): ${s.label} 신규 글 발행`;
   if (g?.metrics) body.push(`분량 ${g.metrics.chars}자 · 내부링크 ${g.metrics.internal}개 · 외부출처 ${g.metrics.external}개`);
   body.push("품질 게이트 통과. postgen 자동 집필.");
+} else if (stage === "inventory") {
+  const inv = join(WORKSPACE, ".fleet", "inventory");
+  const n = existsSync(inv) ? readdirSync(inv).filter((f) => f.endsWith(".json")).length : 0;
+  subject = `chore(inventory): ${s.label} 발행 재고 적재`;
+  body.push(`맥에서 미리 써둔 글을 재고에 넣었다. 현재 재고 ${n}건.`);
+  body.push("발행은 agents-release 워크플로가 하루치씩 꺼내서 한다.");
+} else if (stage === "affiliate") {
+  subject = `chore(affiliate): ${s.label} 제휴링크 갱신`;
+  body.push("품절·단종 상품 교체, 제휴링크 없던 글에 매핑 추가.");
+  body.push("가격·재고 단정 표현은 조건 표현으로 바꾼다 — 다음 주에 거짓이 되는 문장을 남기지 않는다.");
 } else if (stage === "linkfix") {
   const lf = join(stateDir("linkfix", s.key), "latest.json");
   const r = existsSync(lf) ? JSON.parse(readFileSync(lf, "utf8")) : null;

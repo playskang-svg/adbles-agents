@@ -80,11 +80,29 @@ else notes.push(`외부 출처 ${uniqueExternal.size}개`);
 
 // 제휴 고지 — 공정거래위원회 표기 의무. 제휴 링크가 있는데 고지가 없으면 발행하지 않는다.
 const aff = s.profile.affiliate;
+const AFF_RE = /https?:\/\/[^\s"'`)]*?(coupang\.com|linkprice|click\.linkprice|tenping|agoda|3hoursahead|klook|yanolja|goodchoice|ygy|nordvpn|expressvpn|surfshark|soomgo|ohou)[^\s"'`)]*/gi;
+const affLinks = [...new Set([...all.matchAll(AFF_RE)].map((m) => m[0].replace(/[.,;)]+$/, "")))];
+
 if (aff?.disclosure) {
-  const hasAffLink = /coupang|link(price)?|tenping|agoda|klook|yanolja|goodchoice|nordvpn|expressvpn|surfshark|soomgo|ohou/i.test(all);
   const gist = aff.disclosure.slice(0, 12);
-  if (hasAffLink && !all.includes(gist) && !/제휴|수수료/.test(all)) {
+  if (affLinks.length && !all.includes(gist) && !/제휴|수수료/.test(all)) {
     failures.push("제휴 링크가 있는데 고지 문구가 없다 — 공정위 표기 의무 위반");
+  }
+}
+
+// 제휴링크 상한. 지시문으로만 두면 지켜지지 않는다 — 여기서 기계적으로 막는다.
+// 링크가 촘촘하면 독자는 광고글로 읽고 되돌아가고, 애드센스 정책에서도 위험 신호다.
+if (aff?.maxPerPost != null) {
+  if (affLinks.length > aff.maxPerPost) {
+    failures.push(`제휴링크 과다 — ${affLinks.length}개 (한 글에 ${aff.maxPerPost}개까지)`);
+  } else if (affLinks.length) {
+    notes.push(`제휴링크 ${affLinks.length}/${aff.maxPerPost}개`);
+  }
+}
+if (aff?.minCharsPerLink && affLinks.length > 1) {
+  const need = affLinks.length * aff.minCharsPerLink;
+  if (chars < need) {
+    failures.push(`제휴링크 밀도 과다 — ${chars}자에 ${affLinks.length}개 (링크당 ${aff.minCharsPerLink}자 필요, ${need}자 이상이어야 한다)`);
   }
 }
 
@@ -163,7 +181,7 @@ VERDICT: FAIL | <위반한 항목> | <문제 문장을 그대로 인용>`;
 const verdict = failures.length ? "fail" : "pass";
 writeFileSync(reportPath, JSON.stringify({
   site: s.key, label: s.label, verdict, checkedAt: new Date().toISOString(),
-  changed, metrics: { chars, internal, external: uniqueExternal.size }, notes, failures, judge,
+  changed, metrics: { chars, internal, external: uniqueExternal.size, affiliate: affLinks.length }, notes, failures, judge,
 }, null, 2));
 
 if (failures.length) {

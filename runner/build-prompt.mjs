@@ -90,6 +90,11 @@ L.push(`- 최소 분량 **${p.quality?.minChars}자** (공백 제외, 마크업 
 L.push(`- 내부링크 최소 **${p.quality?.internalLinksMin}개** — 같은 사이트의 기존 글로 연결한다. 실제로 존재하는 글만.`);
 L.push(`- 외부 출처 최소 **${p.quality?.externalSourcesMin}개**`);
 if (p.quality?.requireSources?.length) L.push(`  - 우선 출처: ${p.quality.requireSources.join(", ")}`);
+if (p.affiliate?.maxPerPost != null) {
+  L.push(`- **제휴링크는 최대 ${p.affiliate.maxPerPost}개.** 넘으면 발행이 자동 반려된다.`);
+  if (p.affiliate.minCharsPerLink) L.push(`  - 링크 하나당 본문 ${p.affiliate.minCharsPerLink}자 이상이어야 한다. 짧은 글에 여러 개 넣지 않는다.`);
+  L.push(`  - 독자가 그 상품을 실제로 필요로 하는 문단에만 넣는다. 링크를 채우려고 문단을 만들지 않는다.`);
+}
 if (p.affiliate?.disclosure) L.push(`- 제휴 링크를 넣었다면 반드시 고지: "${p.affiliate.disclosure}"`);
 if (p.quality?.requireDisclaimer) L.push(`- 면책 문구 필수: "${p.quality.requireDisclaimer}"`);
 L.push("");

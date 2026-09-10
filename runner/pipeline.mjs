@@ -42,23 +42,53 @@ function goldRows() {
   return new Map(rows.map((r) => [r.keyword, r]));
 }
 
+/** 축별로 한 개씩 번갈아 가져간다. 한 축이 마르면 남은 축에서 계속 채운다. */
+function roundRobin(rows, n) {
+  const buckets = new Map();
+  for (const r of rows) {
+    if (!buckets.has(r.axis)) buckets.set(r.axis, []);
+    buckets.get(r.axis).push(r);
+  }
+  const keys = [...buckets.keys()];
+  const out = [];
+  for (let round = 0; out.length < n && round < rows.length; round++) {
+    let moved = false;
+    for (const k of keys) {
+      if (out.length >= n) break;
+      const b = buckets.get(k);
+      if (round < b.length) { out.push(b[round]); moved = true; }
+    }
+    if (!moved) break;
+  }
+  return out;
+}
+
 function cmdPick() {
   const n = Number(arg("n", 1));
   const out = arg("out") || die("--out 이 필요하다");
 
   // 선정 로직은 plan.mjs 것을 그대로 쓴다 — 중복 검사·유사도 판정이 거기 있다.
   // 여기서 다시 구현하면 두 곳이 서로 다르게 고르기 시작한다.
-  const stdout = run(join(A("postgen"), "scripts", "plan.mjs"), ["pick", "--site", s.key, "--n", String(n)]);
+  // 넉넉히 받아서 카테고리를 돌려가며 고른다. 위에서 n개만 자르면 같은 축으로 몰린다.
+  const pool = Math.max(n * 4, n + 12);
+  const stdout = run(join(A("postgen"), "scripts", "plan.mjs"), ["pick", "--site", s.key, "--n", String(pool)]);
   const gold = goldRows();
 
-  const picks = [...stdout.matchAll(/^■\s+(.+?)\s+\[(.+?)\]\s*$/gm)].map((m) => {
+  const all = [...stdout.matchAll(/^■\s+(.+?)\s+\[(.+?)\]\s*$/gm)].map((m) => {
     const keyword = m[1].trim();
     const g = gold.get(keyword) || {};
-    return { keyword, grade: m[2].trim(), volume: g.volume ?? null, why: g.why ?? null, incumbent: g.incumbent ?? null };
+    return { keyword, grade: m[2].trim(), volume: g.volume ?? null, why: g.why ?? null,
+             incumbent: g.incumbent ?? null, axis: g.from ?? "기타" };
   });
 
-  console.log(`\n▶ 집필 후보 ${picks.length}건 — ${s.label}`);
-  for (const p of picks) console.log(`  ■ ${p.keyword}  [${p.grade}]${p.volume ? `  월 ${p.volume}회` : ""}`);
+  // 주제축을 라운드로빈으로 돈다. 같은 날 같은 카테고리로 몰리면
+  // 독자에게도 검색엔진에게도 한쪽만 파는 사이트로 보인다.
+  const picks = s.profile.cadence?.categoryRotation === false ? all.slice(0, n) : roundRobin(all, n);
+
+  console.log(`\n▶ 집필 후보 ${picks.length}건 — ${s.label} (후보군 ${all.length}건에서)`);
+  for (const p of picks) console.log(`  ■ ${p.keyword}  [${p.grade}]${p.volume ? `  월 ${p.volume}회` : ""}  《${p.axis}》`);
+  const axes = [...new Set(picks.map((p) => p.axis))];
+  if (picks.length > 1) console.log(`  주제축 ${axes.length}종: ${axes.join(", ")}`);
   if (!picks.length) {
     console.log("\n  후보가 없습니다. goldkey 결과가 비었거나 전부 기존 글과 중복입니다.");
     console.log("  발행할 것이 없다는 뜻이므로 오류가 아닙니다.\n");

@@ -1,16 +1,27 @@
 {
-  "key": "japan", "label": "일본여행", "domain": "japan.noluga.com",
+  "key": "japan",
+  "label": "일본여행",
+  "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "search": { "primaryEngine": "naver", "note": "IndexNow 기본키(ec0de9)로 쏘면 403이다. 전용키를 쓴다." },
+  "search": {
+    "primaryEngine": "naver",
+    "note": "IndexNow 기본키(ec0de9)로 쏘면 403이다. 전용키를 쓴다."
+  },
   "build": {
-    "install": "npm ci", "typecheck": "npm run lint", "build": "npm run build",
-    "deploy": "npx wrangler deploy", "deployedBy": "agent",
+    "install": "npm ci",
+    "typecheck": "npm run lint",
+    "build": "npm run build",
+    "deploy": "npx wrangler deploy",
+    "deployedBy": "agent",
     "note": "package.json deploy 스크립트가 빌드·배포·색인을 한 번에 한다."
   },
   "content": {
     "store": "content/guides",
     "format": "markdown",
-    "docs": ["AGENTS.md", "SOURCE-MANIFEST.json"],
+    "docs": [
+      "AGENTS.md",
+      "SOURCE-MANIFEST.json"
+    ],
     "urlPattern": "https://japan.noluga.com/guides/{slug}"
   },
   "persona": {
@@ -18,23 +29,142 @@
     "reader": "항공권은 끊었는데 숙소 위치와 이동을 못 정한 사람.",
     "stance": "예쁜 사진이 아니라 환승 횟수, 도보 분, 실제 지출로 말한다.",
     "hook": "밤 도착 동선, 패스 본전 계산, 난바 vs 우메다 같은 지역 선택",
-    "banned": ["가보지 않은 곳을 가본 것처럼", "환율·요금 단정(변동 명시 필수)"]
+    "banned": [
+      "가보지 않은 곳을 가본 것처럼",
+      "환율·요금 단정(변동 명시 필수)"
+    ]
   },
   "topics": {
-    "axes": ["도시별 동선", "숙소 지역 선택", "교통 패스", "예산·환전", "시즌·날씨"],
+    "axes": [
+      "도시별 동선",
+      "숙소 지역 선택",
+      "교통 패스",
+      "예산·환전",
+      "시즌·날씨"
+    ],
     "seedsFrom": "agents/goldkey/topics.json#japan",
-    "exclude": ["일본 외 국가", "이사", "가전"]
+    "exclude": [
+      "일본 외 국가",
+      "이사",
+      "가전"
+    ]
   },
-  "keywords": { "volumeMin": 100, "volumeMax": 8000, "onlyLowComp": true, "topN": 200 },
+  "keywords": {
+    "volumeMin": 100,
+    "volumeMax": 8000,
+    "onlyLowComp": true,
+    "topN": 200
+  },
   "affiliate": {
-    "networks": ["3hoursahead(세시간전) 아고다 숙소", "클룩 입장권·패스", "야놀자·여기어때"],
+    "networks": [
+      "3hoursahead(세시간전) 아고다 숙소",
+      "클룩 입장권·패스",
+      "야놀자·여기어때"
+    ],
     "coupang": true,
-    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다."
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다.",
+    "maxPerPost": 4,
+    "minCharsPerLink": 700,
+    "_cap": "한 글에 제휴링크 4개까지. 링크 하나당 본문 700자 이상 — 둘 중 더 빡빡한 쪽이 적용된다.",
+    "_why": "링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다. 애드센스 정책에서도 과도한 제휴 배치는 위험 신호다."
   },
-  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "cadence": {
+    "perDay": 3,
+    "postsPerRun": 1,
+    "_note": "perDay 만큼 매일 방출한다. 방출은 하루 perDay 번에 나눠 — 한 번에 몰면 발행이 뭉친다.",
+    "categoryRotation": true,
+    "_rotation": "같은 날 같은 카테고리로 몰리지 않게 주제축을 돌아가며 뽑는다.",
+    "bufferDays": 7,
+    "_buffer": "재고 목표. 요금제 한도 때문에 매일 쓸 수 없으니 며칠치를 미리 쌓는다.",
+    "reserveAlarmDays": 2,
+    "_alarm": "재고가 이 일수 아래로 떨어지면 sitemgr가 이슈로 알린다. 여기가 끊기면 발행이 멈춘다."
+  },
   "quality": {
-    "minChars": 3000, "internalLinksMin": 3, "externalSourcesMin": 2,
-    "requireSources": ["일본정부관광국(JNTO)", "각 철도사 공식", "각 지자체 관광 공식"],
-    "forbid": ["요금·환율 확정 단정", "운항 스케줄 확정 단정"]
+    "minChars": 3000,
+    "internalLinksMin": 3,
+    "externalSourcesMin": 2,
+    "requireSources": [
+      "일본정부관광국(JNTO)",
+      "각 철도사 공식",
+      "각 지자체 관광 공식"
+    ],
+    "forbid": [
+      "요금·환율 확정 단정",
+      "운항 스케줄 확정 단정"
+    ]
+  },
+  "crossSite": {
+    "_why": "같은 운영자의 다른 사이트다. 독자 동선이 이어지는 곳끼리 연결하면 체류가 늘고 주제 권위가 쌓인다. 다만 억지로 걸면 스팸으로 읽힌다.",
+    "maxPerPost": 2,
+    "_cap": "한 글에 타사이트 링크 2개까지. 내부링크·제휴링크와 별도로 센다.",
+    "rule": "실제로 존재하는 페이지만 건다. 주소를 지어내면 다음 날 linkfix가 잡아낸다.",
+    "partners": [
+      {
+        "key": "adbles",
+        "label": "애드블스 허브",
+        "domain": "adbles.com",
+        "when": "다른 생활 주제로 넘어갈 때"
+      },
+      {
+        "key": "chonan",
+        "label": "천안 동남구",
+        "domain": "chonan-dongnamgu.noluga.com",
+        "when": "국내 여행지와 비교하거나 출국 전 국내 동선을 다룰 때",
+        "discoveredBy": "crosslink discover",
+        "evidence": [
+          "숙소",
+          "stay",
+          "시간",
+          "야놀",
+          "놀자",
+          "여기"
+        ]
+      },
+      {
+        "key": "choan",
+        "label": "천안놀러가",
+        "domain": "cheonan.noluga.com",
+        "when": "국내 여행지와 비교하거나 출국 전 국내 동선을 다룰 때",
+        "discoveredBy": "crosslink discover",
+        "evidence": [
+          "숙소",
+          "stay",
+          "입장",
+          "야놀",
+          "놀자",
+          "여기"
+        ]
+      },
+      {
+        "key": "vpn",
+        "label": "VPN",
+        "domain": "vpn.adbles.com",
+        "when": "해외에서 한국 서비스를 쓰거나 현지 공용 와이파이를 쓰는 얘기가 나올 때",
+        "discoveredBy": "crosslink discover",
+        "evidence": [
+          "trip",
+          "japan",
+          "선택",
+          "policy",
+          "iphone",
+          "setup"
+        ]
+      },
+      {
+        "key": "isatips",
+        "label": "이사팁스",
+        "domain": "isatips.adbles.com",
+        "when": "이사·입주 뒤 여행 계획으로 넘어갈 때",
+        "discoveredBy": "crosslink discover",
+        "evidence": [
+          "studio",
+          "day",
+          "first",
+          "city",
+          "policy",
+          "essentials"
+        ]
+      }
+    ]
   }
 }

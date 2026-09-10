@@ -1,16 +1,27 @@
 {
-  "key": "nutrifit", "label": "뉴트리핏", "domain": "nutrifit.kr",
+  "key": "nutrifit",
+  "label": "뉴트리핏",
+  "domain": "nutrifit.kr",
   "repo": "playskang-svg/nutrifit",
-  "search": { "primaryEngine": "google", "note": "건강 주제는 구글 YMYL 심사가 빡빡하다. 출처 없는 문장을 쓰지 않는다." },
+  "search": {
+    "primaryEngine": "google",
+    "note": "건강 주제는 구글 YMYL 심사가 빡빡하다. 출처 없는 문장을 쓰지 않는다."
+  },
   "build": {
-    "install": "npm ci", "typecheck": "npx tsc --noEmit", "build": "npm run build",
-    "deploy": "npx wrangler deploy", "deployedBy": "agent",
+    "install": "npm ci",
+    "typecheck": "npx tsc --noEmit",
+    "build": "npm run build",
+    "deploy": "npx wrangler deploy",
+    "deployedBy": "agent",
     "note": "assets가 dist라 배포 전 vite build가 반드시 필요하다. 매주 월 05:00 가격 재수집 자동화가 별도로 돈다."
   },
   "content": {
     "store": "src/content/posts",
     "format": "typescript-module",
-    "docs": ["CONTENT.md", "README.md"],
+    "docs": [
+      "CONTENT.md",
+      "README.md"
+    ],
     "urlPattern": "https://nutrifit.kr/posts/{slug}"
   },
   "persona": {
@@ -18,21 +29,89 @@
     "reader": "영양제를 사려는데 성분표를 못 읽는 사람.",
     "stance": "'효과 있다'가 아니라 '어느 정도 연구에서, 어떤 조건에서'로 말한다.",
     "hook": "성분 간 상호작용, 흡수 방해 조합, 함량 대비 가격",
-    "banned": ["질병 치료·예방 효능 표현", "의약품 대체 시사", "진단·처방으로 읽힐 문장"]
+    "banned": [
+      "질병 치료·예방 효능 표현",
+      "의약품 대체 시사",
+      "진단·처방으로 읽힐 문장"
+    ]
   },
   "topics": {
-    "axes": ["성분별 근거", "증상·상황별 조합", "흡수·복용 타이밍", "성분 함량 대비 가격", "주의·상호작용"],
-    "exclude": ["처방 의약품", "다이어트 극단 요법", "이사·여행"]
+    "axes": [
+      "성분별 근거",
+      "증상·상황별 조합",
+      "흡수·복용 타이밍",
+      "성분 함량 대비 가격",
+      "주의·상호작용"
+    ],
+    "exclude": [
+      "처방 의약품",
+      "다이어트 극단 요법",
+      "이사·여행"
+    ]
   },
-  "keywords": { "volumeMin": 50, "volumeMax": 8000, "onlyLowComp": true, "topN": 150 },
-  "affiliate": { "networks": ["쿠팡파트너스(건강기능식품)"], "coupang": true,
-    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다." },
-  "cadence": { "postsPerRun": 1, "maxPerWeek": 2 },
+  "keywords": {
+    "volumeMin": 50,
+    "volumeMax": 8000,
+    "onlyLowComp": true,
+    "topN": 150
+  },
+  "affiliate": {
+    "networks": [
+      "쿠팡파트너스(건강기능식품)"
+    ],
+    "coupang": true,
+    "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다.",
+    "maxPerPost": 3,
+    "minCharsPerLink": 700,
+    "_cap": "한 글에 제휴링크 3개까지. 링크 하나당 본문 700자 이상 — 둘 중 더 빡빡한 쪽이 적용된다.",
+    "_why": "링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다. 애드센스 정책에서도 과도한 제휴 배치는 위험 신호다."
+  },
+  "cadence": {
+    "perDay": 3,
+    "postsPerRun": 1,
+    "_note": "perDay 만큼 매일 방출한다. 방출은 하루 perDay 번에 나눠 — 한 번에 몰면 발행이 뭉친다.",
+    "categoryRotation": true,
+    "_rotation": "같은 날 같은 카테고리로 몰리지 않게 주제축을 돌아가며 뽑는다.",
+    "bufferDays": 7,
+    "_buffer": "재고 목표. 요금제 한도 때문에 매일 쓸 수 없으니 며칠치를 미리 쌓는다.",
+    "reserveAlarmDays": 2,
+    "_alarm": "재고가 이 일수 아래로 떨어지면 sitemgr가 이슈로 알린다. 여기가 끊기면 발행이 멈춘다."
+  },
   "quality": {
-    "minChars": 2500, "internalLinksMin": 2, "externalSourcesMin": 3,
-    "requireSources": ["식품의약품안전처", "한국영양학회", "PubMed 등재 연구"],
-    "forbid": ["질병 치료 효능 주장", "의약품 대체 시사", "부작용 없음 단정"],
+    "minChars": 2500,
+    "internalLinksMin": 2,
+    "externalSourcesMin": 3,
+    "requireSources": [
+      "식품의약품안전처",
+      "한국영양학회",
+      "PubMed 등재 연구"
+    ],
+    "forbid": [
+      "질병 치료 효능 주장",
+      "의약품 대체 시사",
+      "부작용 없음 단정"
+    ],
     "safetyGate": "건강기능식품 표시·광고 심의 기준을 벗어나는 효능 표현이 하나라도 있으면 발행을 중단한다.",
     "requireDisclaimer": "본 글은 정보 제공 목적이며 의학적 진단·치료를 대체하지 않습니다. 복용 전 전문가와 상담하세요."
+  },
+  "crossSite": {
+    "_why": "같은 운영자의 다른 사이트다. 독자 동선이 이어지는 곳끼리 연결하면 체류가 늘고 주제 권위가 쌓인다. 다만 억지로 걸면 스팸으로 읽힌다.",
+    "maxPerPost": 2,
+    "_cap": "한 글에 타사이트 링크 2개까지. 내부링크·제휴링크와 별도로 센다.",
+    "rule": "실제로 존재하는 페이지만 건다. 주소를 지어내면 다음 날 linkfix가 잡아낸다.",
+    "partners": [
+      {
+        "key": "petpedia",
+        "label": "펫피디아",
+        "domain": "pet.tipspedia.kr",
+        "when": "반려동물 영양제·사료 성분 얘기가 나올 때"
+      },
+      {
+        "key": "adbles",
+        "label": "애드블스 허브",
+        "domain": "adbles.com",
+        "when": "다른 생활 주제로 넘어갈 때"
+      }
+    ]
   }
 }
