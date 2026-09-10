@@ -119,6 +119,25 @@ node agents/sitemgr/scripts/sitemgr.mjs fleet
 
 ---
 
+## 에이전트 원본은 어디인가
+
+원본이 두 곳으로 갈라지면 어느 쪽이 진짜인지 아무도 모르게 된다. 규칙을 하나로 둔다.
+
+| 에이전트 | 원본 | 반영 방법 |
+|---|---|---|
+| goldkey · rankcheck · autoindex · linkmgr · postgen · titlegen | `~/dev/Agent/<이름>` | 거기서 고치고 `node scripts/deploy-fleet.mjs pull-agents` |
+| **linkfix · sitemgr** | **이 저장소** `agents/<이름>` | 여기서 고친다. `~/dev/Agent/` 에 심볼릭 링크가 걸려 있어 로컬 스킬 탐색도 된다 |
+
+```bash
+node scripts/deploy-fleet.mjs pull-agents            # ~/dev/Agent → 이 저장소
+node scripts/deploy-fleet.mjs pull-agents --dry-run  # 미리보기
+```
+
+`pull-agents` 는 `.env`·`.secrets`·`node_modules`·대용량 덤프를 걸러낸다.
+자격증명은 절대 이 저장소로 넘어오지 않는다.
+
+---
+
 ## 사이트를 추가할 때
 
 1. `fleet/fleet.json` 에 항목 추가 (저장소·도메인·크론·파이프라인)

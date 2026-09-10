@@ -8,6 +8,7 @@
  *   node deploy-fleet.mjs render --site <key> [--out <dir>]   # 파일만 생성 (미리보기)
  *   node deploy-fleet.mjs sync   [--site <key>] [--dry-run]   # 로컬 저장소에 반영
  *   node deploy-fleet.mjs push   [--site <key>] [--dry-run]   # 각 저장소에 커밋·푸시
+ *   node deploy-fleet.mjs pull-agents [--dry-run]             # ~/dev/Agent 원본 동기화
  *   node deploy-fleet.mjs status                              # 어느 저장소에 무엇이 깔렸는지
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
@@ -205,7 +206,48 @@ Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>`;
   console.log(`\n푸시 ${pushed} · 건너뜀 ${skipped} · 실패 ${failed}\n`);
 }
 
-const table = { render: cmdRender, sync: cmdSync, status: cmdStatus, push: cmdPush };
+/**
+ * ~/dev/Agent 의 기존 에이전트 원본을 이 저장소로 다시 끌어온다.
+ *
+ * 원본이 두 곳으로 갈라지는 것을 막는 장치다.
+ *   기존 6종(goldkey·rankcheck·autoindex·linkmgr·postgen·titlegen) → 원본은 ~/dev/Agent
+ *   신규 2종(linkfix·sitemgr)                                    → 원본은 이 저장소
+ * 신규 2종은 ~/dev/Agent 에 심볼릭 링크로 걸어 로컬 스킬 탐색이 되게 한다.
+ */
+function cmdPullAgents() {
+  const VENDORED = ["goldkey", "rankcheck", "autoindex", "linkmgr", "postgen", "titlegen"];
+  const OWNED = ["linkfix", "sitemgr"];
+  const SRC = join(homedir(), "dev", "Agent");
+  const dry = flag("dry-run");
+  console.log(`\n▶ 에이전트 원본 동기화${dry ? " (미리보기)" : ""}\n`);
+
+  for (const a of VENDORED) {
+    const from = join(SRC, a);
+    if (!existsSync(from)) { console.log(`  ⚠ ${a.padEnd(11)} ~/dev/Agent 에 없음 — 건너뜀`); continue; }
+    if (!dry) {
+      execFileSync("rsync", ["-a", "--delete",
+        "--exclude=.env", "--exclude=.env.*", "--exclude=.secrets", "--exclude=node_modules",
+        "--exclude=.DS_Store", "--exclude=*.bak",
+        "--exclude=data/**/candidates-*.json", "--exclude=data/**/expanded-*raw*.json",
+        `${from}/`, join(ROOT, "agents", a) + "/"], { stdio: "inherit" });
+    }
+    console.log(`  ← ${a.padEnd(11)} ~/dev/Agent/${a} 에서 가져옴`);
+  }
+
+  for (const a of OWNED) {
+    const link = join(SRC, a);
+    const target = join(ROOT, "agents", a);
+    const already = existsSync(link);
+    if (!dry && !already) {
+      execFileSync("ln", ["-sfn", target, link]);
+    }
+    console.log(`  → ${a.padEnd(11)} ~/dev/Agent/${a} ${already ? "이미 연결됨" : "링크 생성"} (원본은 이 저장소)`);
+  }
+  console.log(`\n기존 6종은 ~/dev/Agent 가 원본이다. 거기서 고치고 이 명령으로 끌어온다.`);
+  console.log(`신규 2종은 이 저장소가 원본이다. 여기서 고치면 링크를 통해 로컬에도 반영된다.\n`);
+}
+
+const table = { render: cmdRender, sync: cmdSync, status: cmdStatus, push: cmdPush, "pull-agents": cmdPullAgents };
 (table[process.argv[2]] || (() => {
   console.error(`사용법:
   node deploy-fleet.mjs render --site <key> [--out <dir>]
