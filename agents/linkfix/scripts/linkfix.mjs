@@ -302,15 +302,41 @@ async function scan() {
   }
 
   const rank = { critical: 0, high: 1, medium: 2, low: 3 };
-  findings.sort((a, b) => rank[a.severity] - rank[b.severity]);
-  const summary = findings.reduce((acc, f) => ((acc[f.severity] = (acc[f.severity] || 0) + 1), acc), {});
+
+  // 같은 결함이 수백 쪽에 퍼져 있으면 그건 페이지 수백 개의 문제가 아니라
+  // 공통 컴포넌트 하나의 문제다. 근본 원인 단위로 묶는다 —
+  // 수리위키 실측에서 nav의 상대 앵커 하나가 1983건으로 부풀려 보고됐다.
+  const detail = {};
+  const rolled = [];
+  const grouped = {};
+  for (const f of findings) (grouped[f.kind] ||= []).push(f);
+
+  for (const [kind, list] of Object.entries(grouped)) {
+    const uniquePages = new Set(list.map((f) => f.page)).size;
+    const siteWide = list.length >= 20 && uniquePages >= Math.max(5, pages * 0.25);
+    if (!siteWide) { rolled.push(...list); continue; }
+    detail[kind] = list;
+    const hrefs = [...new Set(list.map((f) => f.href).filter(Boolean))].slice(0, 10);
+    rolled.push({
+      severity: list[0].severity, kind, scope: "site-wide",
+      page: `${base} (전역)`,
+      occurrences: list.length, pages: uniquePages,
+      hrefs,
+      examples: list.slice(0, 3).map((f) => ({ page: f.page, href: f.href ?? null, text: f.text ?? null, nav: f.nav ?? false })),
+      note: `${uniquePages}쪽 ${list.length}건에 같은 결함이 있다. 페이지마다 고칠 문제가 아니라 공통 컴포넌트·레이아웃 한 곳의 문제다.`,
+    });
+  }
+
+  const findingsOut = rolled.sort((a, b) => rank[a.severity] - rank[b.severity]);
+  const summary = findingsOut.reduce((acc, f) => ((acc[f.severity] = (acc[f.severity] || 0) + 1), acc), {});
+  const occurrences = findingsOut.reduce((n, f) => n + (f.occurrences || 1), 0);
 
   const result = {
     site: key, label: prof.label, domain: prof.domain, repo: prof.repo,
     scannedAt: new Date().toISOString(),
     pagesCrawled: pages, sitemapUrls: sitemapUrls.size,
     externalChecked: checkExternal ? externalToCheck.size : 0,
-    summary, findings,
+    summary, occurrences, findings: findingsOut, detail,
     autoFixable: prof.linkfix?.autoFix ?? ["dead-anchor", "empty-href", "javascript-void", "placeholder-url", "http-to-https", "double-slash"],
     reportOnly: prof.linkfix?.reportOnly ?? ["dead-external-link", "external-unreachable", "orphan-page", "redirect-chain", "noindex"],
   };
@@ -329,13 +355,19 @@ function printSummary(r) {
   const s = r.summary;
   console.log(`\n━━ ${r.label} (${r.domain}) ━━`);
   console.log(`  ${r.pagesCrawled}쪽 크롤 · 사이트맵 ${r.sitemapUrls}건 · 외부링크 ${r.externalChecked}건`);
-  console.log(`  치명 ${s.critical || 0} · 높음 ${s.high || 0} · 보통 ${s.medium || 0} · 낮음 ${s.low || 0}\n`);
+  console.log(`  치명 ${s.critical || 0} · 높음 ${s.high || 0} · 보통 ${s.medium || 0} · 낮음 ${s.low || 0}${r.occurrences && r.occurrences !== r.findings.length ? `  (실제 발생 ${r.occurrences}건을 원인별로 묶음)` : ""}\n`);
   const byKind = {};
   for (const f of r.findings) (byKind[f.kind] ||= []).push(f);
-  for (const [kind, list] of Object.entries(byKind).sort((a, b) => b[1].length - a[1].length)) {
-    console.log(`  ${String(list.length).padStart(4)}  ${kind}`);
-    for (const f of list.slice(0, 3)) console.log(`        ${f.page}${f.href ? `  →  ${f.href}` : ""}`);
-    if (list.length > 3) console.log(`        … 외 ${list.length - 3}건`);
+  for (const [kind, list] of Object.entries(byKind).sort((a, b) => (b[1][0].occurrences || b[1].length) - (a[1][0].occurrences || a[1].length))) {
+    const f0 = list[0];
+    if (f0.scope === "site-wide") {
+      console.log(`  전역  ${kind}  — ${f0.pages}쪽 ${f0.occurrences}건 (공통 컴포넌트 하나의 문제)`);
+      for (const e of f0.examples) console.log(`        ${e.page}${e.href ? `  →  ${e.href}` : ""}`);
+    } else {
+      console.log(`  ${String(list.length).padStart(4)}  ${kind}`);
+      for (const f of list.slice(0, 3)) console.log(`        ${f.page}${f.href ? `  →  ${f.href}` : ""}`);
+      if (list.length > 3) console.log(`        … 외 ${list.length - 3}건`);
+    }
   }
   console.log();
 }

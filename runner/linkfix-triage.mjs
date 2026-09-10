@@ -32,7 +32,12 @@ console.log(`  수정 대상 ${fixable.length}건 · 보고만 ${reportOnly.leng
 
 const byKind = {};
 for (const f of fixable) (byKind[f.kind] ||= []).push(f);
-for (const [k, v] of Object.entries(byKind)) console.log(`  수정  ${String(v.length).padStart(3)}  ${k}`);
+for (const [k, v] of Object.entries(byKind)) {
+  const f0 = v[0];
+  console.log(f0.scope === "site-wide"
+    ? `  수정  전역  ${k}  (${f0.pages}쪽 ${f0.occurrences}건 — 공통 컴포넌트)`
+    : `  수정  ${String(v.length).padStart(3)}  ${k}`);
+}
 const roKind = {};
 for (const f of reportOnly) (roKind[f.kind] ||= []).push(f);
 for (const [k, v] of Object.entries(roKind)) console.log(`  보고  ${String(v.length).padStart(3)}  ${k}`);
@@ -44,7 +49,7 @@ setOutput("reportonly", String(reportOnly.length));
 if (!fixable.length) { writeFileSync(out, ""); process.exit(0); }
 
 const HOWTO = {
-  "dead-anchor": "본문 안 `#앵커` 링크가 가리키는 id가 그 문서에 없다. 해당 제목에 id를 달거나, id가 이미 다른 이름이면 링크 쪽을 그 이름으로 맞춘다.",
+  "dead-anchor": "`#앵커` 링크가 가리키는 id가 그 문서에 없다. 하위 페이지 메뉴가 `#services` 처럼 상대 앵커를 쓰면 홈에만 있는 섹션을 가리켜 아무 데도 못 간다 — 이 경우 `/#services` 로 고친다. 같은 문서 안 앵커라면 해당 제목에 id를 단다.",
   "empty-href": "`href=\"#\"` 또는 빈 href다. 실제 목적지를 찾아 넣는다. 목적지가 없으면 `<a>` 를 걷어내고 텍스트만 남긴다.",
   "javascript-void": "동작 없는 자바스크립트 링크다. 실제 목적지를 넣거나 `<button>` 으로 바꾼다.",
   "placeholder-url": "example.com 같은 예시 주소가 남았다. 실제 주소를 모르면 링크를 걷어낸다. **주소를 지어내지 않는다.**",
@@ -81,7 +86,30 @@ L.push("");
 L.push(`## 고칠 것 (${fixable.length}건)`);
 L.push("");
 
-for (const [kind, list] of Object.entries(byKind).sort((a, b) => b[1].length - a[1].length)) {
+for (const [kind, list] of Object.entries(byKind).sort((a, b) => (b[1][0].occurrences || b[1].length) - (a[1][0].occurrences || a[1].length))) {
+  const f0 = list[0];
+
+  if (f0.scope === "site-wide") {
+    // 페이지마다 고치라고 하면 300쪽을 하나씩 편집하려 든다. 공통 원인을 먼저 지목한다.
+    L.push(`### ${kind} — 전역 (${f0.pages}쪽 ${f0.occurrences}건)`);
+    L.push("");
+    L.push(`> **페이지를 하나씩 고치지 마라.** 같은 결함이 ${f0.pages}쪽에 퍼져 있다는 것은`);
+    L.push(`> 레이아웃·헤더·푸터·공통 컴포넌트 **한 곳**이 원인이라는 뜻이다.`);
+    L.push(`> 그 한 곳을 찾아 고치면 ${f0.occurrences}건이 한 번에 사라진다.`);
+    L.push("");
+    if (HOWTO[kind]) L.push(`${HOWTO[kind]}`);
+    L.push("");
+    if (f0.hrefs?.length) {
+      L.push(`문제가 되는 값 (\`Grep\` 으로 이걸 찾으면 공통 컴포넌트가 나온다):`);
+      for (const h of f0.hrefs) L.push(`- \`${h}\``);
+      L.push("");
+    }
+    L.push("나타나는 곳 예시:");
+    for (const e of f0.examples) L.push(`- ${e.page}${e.href ? ` → \`${e.href}\`` : ""}${e.nav ? "  **[메뉴]**" : ""}`);
+    L.push("");
+    continue;
+  }
+
   L.push(`### ${kind} — ${list.length}건`);
   L.push("");
   if (HOWTO[kind]) L.push(`> ${HOWTO[kind]}`);
