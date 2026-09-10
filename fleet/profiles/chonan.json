@@ -8,10 +8,10 @@
     "note": "로컬 검색은 네이버 플레이스·블로그가 전부다. 구글은 부차."
   },
   "build": {
-    "install": "npm ci",
+    "install": "corepack enable && pnpm install --frozen-lockfile",
     "typecheck": "",
     "build": "",
-    "deploy": "npx wrangler deploy",
+    "deploy": "pnpm exec wrangler deploy",
     "deployedBy": "agent"
   },
   "content": {

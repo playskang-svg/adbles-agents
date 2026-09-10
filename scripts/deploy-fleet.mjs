@@ -18,6 +18,7 @@ import { execFileSync } from "node:child_process";
 import { ROOT, fleet, arg, flag, die } from "../runner/profile.mjs";
 
 const TEMPLATES = join(ROOT, "templates", "workflows");
+const RETIRED = ["agents-publish.yml"];
 const AGENTS_REPO = process.env.AGENTS_REPO || "playskang-svg/adbles-agents";
 const expand = (p) => p.replace(/^~/, homedir());
 
@@ -28,6 +29,18 @@ const gh = (args) => {
 
 /** 프로필의 빌드 명령을 워크플로에 넣을 수 있는 한 줄로 바꾼다. 비어 있으면 no-op. */
 const cmd = (v, fallback = 'echo "이 사이트는 이 단계를 쓰지 않습니다"') => (v && v.trim() ? v.trim() : fallback);
+
+/**
+ * 하루 perDay 번에 나눠 방출할 크론. 사람이 많이 보는 시간대에 고르게 둔다(KST 08·12·19시 부근).
+ * 사이트마다 몇 분씩 어긋나게 해 12개가 같은 분에 몰리지 않게 한다.
+ */
+function releaseCrons(f, p) {
+  const perDay = p.cadence?.perDay ?? 1;
+  const slotsKst = { 1: [9], 2: [9, 19], 3: [8, 12, 19], 4: [8, 11, 15, 20] }[Math.min(perDay, 4)] || [9];
+  const idx = fleet().sites.findIndex((s) => s.key === f.key);
+  const minute = (idx * 7) % 60;
+  return slotsKst.map((h) => `    - cron: "${minute} ${(h + 24 - 9) % 24} * * *"  # ${h}:${String(minute).padStart(2, "0")} KST`).join("\n");
+}
 
 function render(key) {
   const f = fleet().sites.find((s) => s.key === key) || die(`함대에 없는 사이트: ${key}`);
@@ -48,11 +61,14 @@ function render(key) {
     BUILD_CMD: cmd(b.build, 'echo "빌드 없음 — 건너뜁니다"'),
     DEPLOY_CMD: cmd(b.deploy, 'echo "배포는 다른 워크플로가 합니다"'),
     DEPLOYED_BY: b.deployedBy || "workflow",
+    DEPLOY_WORKFLOW: b.workflow || "deploy.yml",
+    PER_DAY: String(p.cadence?.perDay ?? 1),
+    RELEASE_CRONS: releaseCrons(f, p),
   };
 
   const wanted = [
     f.pipeline.seo && "agents-daily.yml",
-    f.pipeline.publish && "agents-publish.yml",
+    f.pipeline.publish && "agents-release.yml",
     f.pipeline.linkfix && "agents-linkfix.yml",
   ].filter(Boolean);
 
@@ -104,6 +120,14 @@ function cmdSync() {
       changed.push(`${name}${before ? " (갱신)" : " (신규)"}`);
       if (!dry) writeFileSync(target, body);
     }
+    // 폐기된 워크플로를 지운다. API 키 기반 발행(agents-publish)은 재고 방출(agents-release)로 바뀌었다.
+    for (const old of RETIRED) {
+      const t = join(wf, old);
+      if (existsSync(t) && readFileSync(t, "utf8").includes("중앙 저장소 템플릿에서 생성")) {
+        changed.push(`${old} (폐기)`);
+        if (!dry) execFileSync("git", ["rm", "-q", "--", `.github/workflows/${old}`], { cwd: dir });
+      }
+    }
     // .fleet/state 를 커밋 대상으로 둔다 — 에이전트 산출물이 여기 쌓인다.
     const keep = join(dir, ".fleet", "state", ".gitkeep");
     if (!dry && !existsSync(keep)) { mkdirSync(join(dir, ".fleet", "state"), { recursive: true }); writeFileSync(keep, ""); }
@@ -121,7 +145,7 @@ function cmdStatus() {
     const dir = expand(s.localDir);
     const wf = join(dir, ".github", "workflows");
     const ours = existsSync(wf) ? readdirSync(wf).filter((f) => f.startsWith("agents-")) : [];
-    const want = [s.pipeline.seo && "daily", s.pipeline.publish && "publish", s.pipeline.linkfix && "linkfix"].filter(Boolean).length;
+    const want = [s.pipeline.seo && "daily", s.pipeline.publish && "release", s.pipeline.linkfix && "linkfix"].filter(Boolean).length;
     const secrets = (gh(["secret", "list", "-R", s.repo]) || "").split("\n").filter(Boolean).length;
     const vars = gh(["variable", "list", "-R", s.repo]) || "";
     const off = /AGENTS_ENABLED\s+false/.test(vars) ? "🛑 꺼짐" : "가동";
@@ -153,12 +177,18 @@ function cmdPush() {
     const tag = s.label.padEnd(14);
     if (!existsSync(join(dir, ".git"))) { console.log(`  · ${tag} git 저장소 아님 — 건너뜀`); skipped++; continue; }
 
-    const ours = [".github/workflows/agents-daily.yml", ".github/workflows/agents-publish.yml",
-                  ".github/workflows/agents-linkfix.yml", ".fleet/state/.gitkeep"]
+    const ours = [".github/workflows/agents-daily.yml", ".github/workflows/agents-release.yml",
+                  ".github/workflows/agents-linkfix.yml", ".fleet/state/.gitkeep",
+                  ".github/agents/fleet.agent.md", ".github/agents/fleet-reviewer.agent.md",
+                  ".devcontainer/devcontainer.json", ".devcontainer/setup-fleet.sh"]
       .filter((f) => existsSync(join(dir, f)));
+    // 폐기된 워크플로 삭제도 우리 변경이다
+    const retired = RETIRED.map((f) => `.github/workflows/${f}`)
+      .filter((f) => (git(dir, ["status", "--porcelain", "--", f]) || "").startsWith("D"));
+    ours.push(...retired);
 
     // 우리 파일 중 실제로 변경된 것만 본다.
-    const status = git(dir, ["status", "--porcelain", "--", ...ours]) || "";
+    const status = ours.length ? (git(dir, ["status", "--porcelain", "--", ...ours]) || "") : "";
     if (!status) { console.log(`  · ${tag} 변경 없음`); skipped++; continue; }
 
     // 남의 미커밋 변경이 있으면 알리되, 우리 파일만 스테이징하므로 함께 올라가지 않는다.
@@ -183,7 +213,7 @@ function cmdPush() {
       const [ahead, behind] = (git(dir, ["rev-list", "--left-right", "--count", `${branch}...${upstream}`]) || "0\t0").split(/\s+/);
       if (Number(behind) > 0) git(dir, ["pull", "--rebase", "--autostash", "origin", branch]);
     }
-    git(dir, ["add", "--", ...ours]);
+    git(dir, ["add", "-A", "--", ...ours]);
     if (!git(dir, ["diff", "--cached", "--name-only"])) { console.log(`  · ${tag} 스테이징된 변경 없음`); skipped++; continue; }
 
     const msg = `ci(agents): 함대 자동화 워크플로 배치

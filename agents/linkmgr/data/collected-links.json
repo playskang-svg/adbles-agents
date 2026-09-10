@@ -1,7 +1,199 @@
 {
   "_note": "linkmgr가 수집·제안·저장한 내부/외부/제휴/쿠팡 링크 기록 아카이브",
-  "updated_at": "2026-09-07T08:36:51.201Z",
+  "updated_at": "2026-09-10T09:03:40.595Z",
   "history": [
+    {
+      "collected_at": "2026-09-10T09:03:40.594Z",
+      "site": "nutrifit",
+      "domain": "nutrifit.kr",
+      "keyword": "비타민B추천",
+      "slug": null,
+      "internal": [],
+      "external": [],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "8289158533",
+          "name": "메가도스 B 비타민 컴플렉스 51g",
+          "price": 16970,
+          "priceFormatted": "16,970원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/OpspexS-iGvOZIwaOqpvRiU8higDx-wMITu5xS4EECLeJp6AfXt-7Ex9mVD-KryQLCZdP2cH_vZ8iyL_IUt2Hh-8bbTU1nSLaHqh3yW3ANGvUqWLi94epokZ5xyj_zClVPECDvM-RFj-QEx3of6SJdTGW1s42KB83jHXbT2pSLiYbOZ7MrFEzKEZgXtHxZKN7DbpUtvlzCRnNwMyjJFOrA2CwJcBAK_nzcMUP2d3UCtt6u8ZhMVAKsn9BrvYTIPyvXR6APwf73RFQ73LP47PwT-0zsrpGmKy5VET0LwPWCyYSlIKfVmP73Vb5CfOg7gRkAStXds9Lcg7ABb-wUusCiCqfKjXe8urhqKDDeKedjjqpHoVkvX_JaopK-46WRvt5DyMHVcP4Wpw0uWsUnGGiEBkxGmnKnZKmYYDnbIQjbYZWpdd2wTBmuuiAIcabzV35T8wLusd0phC9zsUPXPasyWANm_mEftGGrhfrQrDQeD-kENPatAZ6CsrA3RHVepyG1yEi7_s-1reXEOm8GPLFxqJ6gqnvBfsV5KJ2kGMmU5l1PwqvLs=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=8289158533&itemId=18169956995&vendorItemId=84910700916&traceid=V0-153-f9740a75ee92bb75&requestid=20260910180119881233760571&token=31850C%7CGM&pt=0&slot=1",
+          "isRocket": false,
+          "isFreeShipping": true
+        },
+        {
+          "id": "7771987825",
+          "name": "종근당 정품 활력 비타민B 플러스",
+          "price": 14210,
+          "priceFormatted": "14,210원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/PnhvekIZEwNuGuPWPgep_Dr1INga1Gn9AQ4ZAJKV9GjA5Jn9bcj51W4sk_ypWV2J1dmCG1gWRcLowBYsxZ3RacoY8AZ5VhBxaZrFTaYYeYRpACga3h92mMr2f5jLB5vomn4SyebWYr3Nmh0EArJy9UtrszBeJfGYoYdiNLHdFYGdD9qffYyt0VUWml9QFHmqhqvFKD6sb32Lgi0azOh6ficC2MUdVvq5BVWvfbkq9ZAn-NiXPSGVwD92bYP4pCIfo9f2-0ldH4c5otMI2nAkiQjfnuhsPK-2ABfcqMmsHTIoQIrUMt_jWI3wrCyVrwCYKbLR8aNN5wtEtoVqYaK3qgt0Q7etdMi7bXnfLwwKS-SMfp1fSA_nhv1oxVPw3E4o9_WIRfZJE-dfcQ0aaSEqWREIlPtTxs2c49FEr7zhBbTu90n03j5UgWzQ8qj-1c-_iWQbYbuDNJvE-0bjmjnCnjecxDtyqKG5IGNcP0TDHWVYGAuxXGoyH7K1bOyXOhz2P6FehqdCoGhspcxWmHTaPTOHzMdcZA==",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=7771987825&itemId=20984331533&vendorItemId=4102497417&traceid=V0-153-6003a1eb913a8f14&requestid=20260910180119881233760571&token=31850C%7CGM&pt=0&slot=2",
+          "isRocket": true,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-09-10T09:03:40.544Z",
+      "site": "nutrifit",
+      "domain": "nutrifit.kr",
+      "keyword": "면역영양제",
+      "slug": null,
+      "internal": [],
+      "external": [],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "9455233247",
+          "name": "이알하나 면역 LF300 온가족 면역력 영양제, 6박스, 28정",
+          "price": 245000,
+          "priceFormatted": "245,000원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/p98yZKlyNF3Dqzoap7NUbUYihGcrgdl2Yt4-vVW5VUkWcJL7lgPCGQ6CQwvebCRwSZFM7eIm_jX4eaSthJNaRtCNL6pOurx-rBnDb6SANhoOkH84lrNTlirnq-s4a_70GfzuGwyYjnHz-LT1FMc3Us8AoLiK1ME77EbNi4pfWot5JqhU3DZ5JfWGWIMn7QH1XM8XK80BSxCH_aesBNMPv6muK-cDzzi5xyGx2bKjYDsqTZp95GT4s1U_l3kXteSaMxoOqTibAmt2j3VIwQoq5Z9PSjmgqM8fKEAkHlBUMJSSPBzhj8UXdwrAbn_-Iva4t_HjQY4JAoo85gdeL22WZkkmUXzRjVt83Lh_DXGBjiFmXrf2yazhRthZtsQSV84UwYx36a-zLnviV5_B_E62cV4aHENAlweqR4PZEPnTlRaCBwgut3tEVwwcTADsBMxxINKb4qXkhJ-xRXBovrnd7L2PXzW68L7OB0zHlimwtoTVxPnJrk9qTIpIvLPLezQOtPcF_k4VhD1ufJJlN5TArmOmuPi_hup0QyG1ugg=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=9455233247&itemId=28147390582&vendorItemId=95102768592&traceid=V0-153-23d8196b83c7c226&clickBeacon=30405210-acf6-11f1-94e7-88e7ea4ecea2%7E3&requestid=20260910180119549115175495&token=31850C%7CMIXED&pt=1&slot=1",
+          "isRocket": true,
+          "isFreeShipping": false
+        },
+        {
+          "id": "20894936",
+          "name": "내츄럴플러스 프로폴리스 1000",
+          "price": 22360,
+          "priceFormatted": "22,360원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/bU1KtwUdOwTan46hbTP-v8cPeJoyYQTPo0jX8s9Ha5OQHYqddkWt09lYZXQ3AVrCosimuJY-8aU-GLNp6DoV-I-n9OqLNE7rYEpDqV_T9dVaKyPAel1V2ax5A4L7zSuONXgXLcdj7lHPP-Rny_wJBITar0VLvVpcDrT4E0753AvftMTOwuSxI8F0M-EzIIxswtZ207e9bnDQiZTQQIeomEReGOiVgNYq_CxvHonBqjrfyiHhoK69SHFLtsH-Tyad-Jh699ChiDXwc81MkFSHrh3S6jlDNjBy4it3p26ue-_W2AtxZlGLItMgxCw-yyuLGvbMnaprIxQTJTnB9IF2RfUz8RNA_Cso9KRXBtjR24mP6S0ZA2lhazp27xslBmujYqllN0zchAdrp1jCnUQR_7opsQbXmPXs9u_8EjH74aywVl8N4qiJxdIVSFncYEfhONFmNDVJX5Hi-Qy0YBtCDfXX2KNC9KyKhS9OGP6kgEPewWdhpRT9E0P9BHcYYev4DHMSXDxigi3QYXIQReplduBmnRhRUw==",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=20894936&itemId=81578249&vendorItemId=92000349279&traceid=V0-153-19091fba8d1dfc8d&requestid=20260910180119549115175495&token=31850C%7CMIXED&pt=0&slot=2",
+          "isRocket": true,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-09-10T09:01:25.804Z",
+      "site": "nutrifit",
+      "domain": "nutrifit.kr",
+      "keyword": "단백질프로틴",
+      "slug": null,
+      "internal": [],
+      "external": [],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "8288998026",
+          "name": "뉴욕웨이 라이트 단백질 보충제, 2kg, 1개",
+          "price": 37900,
+          "priceFormatted": "37,900원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/Q_6vGHZlNcKYJVkNQ1tyeOQeXKvjnGWmcsXmrDvwENhBuRiaxswUZctvBMilwDn7PiWHK-CbesFLPy5HYCJCp32acnXw_C23H0EUuOZiszgP2L-EH-RZG72jIquokMP1T7p80fGQLuS2zmKd-k68dGlMEN_1cRHKHNC_KSM5mzKyGPfL5y3I6MxRLJ53eLbnYgvhf6N3WQpeGTI6Av7fOMj4KfhDPlHjQSwtK1eqU833TTYdPrJD6NrwtUEtji7O01cEhaRgo9dd11HtJWHNWjE4Fc6FyKWvGJx5rtY424cM-awWiRuJMEfWml3O_mTPpx9nJlTnrbfV8kNOjozBBkBEgQoo6wI6GvYC_DwIWH47X-3wYnOPyFpBKpcBcL0A5J5EagUYwQ51ve9HDIH4YkJ79PGE1Si5utPKLLNjrTwcATgP3k7xXm_kvQaI9AKBoo0Y_JjvajClrTdcSlbOiF0MaZotKTR5mOrkftmP5AQr1SW1BlupWm9edOhghX1rwYYaCtb9TSh_nTyOfCk=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=8288998026&itemId=27863137394&vendorItemId=86624554388&traceid=V0-153-313dbe27c3161d86&clickBeacon=300a26e0-acf6-11f1-9c09-eb6d1590719e%7E3&requestid=20260910180119224027003309&token=31850C%7CMIXED&pt=1&slot=1",
+          "isRocket": false,
+          "isFreeShipping": true
+        },
+        {
+          "id": "5603559414",
+          "name": "뉴욕웨이 WPI 초코맛 단백질 보충제",
+          "price": 69900,
+          "priceFormatted": "69,900원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/RGB4HZ-i0rTy1GR7RMoHqvUN3FVFOx4HaI_ZQEYDH24XLE1AQdG6nJcwpkXra2f1oe2rArYzJWeQuiW_hhdKsfBOzegOSwKh2jYeCOrZzEIcywJLXHpTly-5bg1yJYp_ogB05CUMMQAix8kc2CZzWaVWu8V0-BsdXGqHFZ6zGpCK6yXV6RjbwZSspFMAkUIT_PZNbfuiYfRIeCPa1ALah_eo4tIcBYdeADeRzqBaIXy81T4IQANblJzcr6yLbqcm0TYQm1e4evVCBQvh2082Nwg72Weiiz9UQgJ2zDf5tPVMxckG4P2zpYgkItPyRAJQLm2wgMxpMRPfUJSXi0uj7TZLXL_C1s6sUrgO4usTGxepcb5SHnVldMSZ2M9LT9dp42_Tk_lOMDB7TJ3icSFu1zN29DJNQJS1v6Q76vZN8gPKCxRw_PHJ117Apx5tgAD9OZTjIbUTCn4G9IhU0oVTlVFN1WzMjwvEfGanUa1VjnARwLMr-dBxrVZQ6PlmVQ_42VKzBXGmO_lI9Bx4_7hirjj-56KtY5G1gxlhGlYUJHGuIDDj69bhGJI=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=5603559414&itemId=9033134749&vendorItemId=71620787392&traceid=V0-153-d1482ff71f9c43f3&requestid=20260910180119224027003309&token=31850C%7CMIXED&pt=0&slot=2",
+          "isRocket": false,
+          "isFreeShipping": true
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-09-10T09:01:20.081Z",
+      "site": "nutrifit",
+      "domain": "nutrifit.kr",
+      "keyword": "비타민B추천",
+      "slug": null,
+      "internal": [],
+      "external": [],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "8289158533",
+          "name": "메가도스 B 비타민 컴플렉스 51g",
+          "price": 16970,
+          "priceFormatted": "16,970원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/OpspexS-iGvOZIwaOqpvRiU8higDx-wMITu5xS4EECLeJp6AfXt-7Ex9mVD-KryQLCZdP2cH_vZ8iyL_IUt2Hh-8bbTU1nSLaHqh3yW3ANGvUqWLi94epokZ5xyj_zClVPECDvM-RFj-QEx3of6SJdTGW1s42KB83jHXbT2pSLiYbOZ7MrFEzKEZgXtHxZKN7DbpUtvlzCRnNwMyjJFOrA2CwJcBAK_nzcMUP2d3UCtt6u8ZhMVAKsn9BrvYTIPyvXR6APwf73RFQ73LP47PwT-0zsrpGmKy5VET0LwPWCyYSlIKfVmP73Vb5CfOg7gRkAStXds9Lcg7ABb-wUusCiCqfKjXe8urhqKDDeKedjjqpHoVkvX_JaopK-46WRvt5DyMHVcP4Wpw0uWsUnGGiEBkxGmnKnZKmYYDnbIQjbYZWpdd2wTBmuuiAIcabzV35T8wLusd0phC9zsUPXPasyWANm_mEftGGrhfrQrDQeD-kENPatAZ6CsrA3RHVepyG1yEi7_s-1reXEOm8GPLFxqJ6gqnvBfsV5KJ2kGMmU5l1PwqvLs=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=8289158533&itemId=18169956995&vendorItemId=84910700916&traceid=V0-153-f9740a75ee92bb75&requestid=20260910180119881233760571&token=31850C%7CGM&pt=0&slot=1",
+          "isRocket": false,
+          "isFreeShipping": true
+        },
+        {
+          "id": "7771987825",
+          "name": "종근당 정품 활력 비타민B 플러스",
+          "price": 14210,
+          "priceFormatted": "14,210원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/PnhvekIZEwNuGuPWPgep_Dr1INga1Gn9AQ4ZAJKV9GjA5Jn9bcj51W4sk_ypWV2J1dmCG1gWRcLowBYsxZ3RacoY8AZ5VhBxaZrFTaYYeYRpACga3h92mMr2f5jLB5vomn4SyebWYr3Nmh0EArJy9UtrszBeJfGYoYdiNLHdFYGdD9qffYyt0VUWml9QFHmqhqvFKD6sb32Lgi0azOh6ficC2MUdVvq5BVWvfbkq9ZAn-NiXPSGVwD92bYP4pCIfo9f2-0ldH4c5otMI2nAkiQjfnuhsPK-2ABfcqMmsHTIoQIrUMt_jWI3wrCyVrwCYKbLR8aNN5wtEtoVqYaK3qgt0Q7etdMi7bXnfLwwKS-SMfp1fSA_nhv1oxVPw3E4o9_WIRfZJE-dfcQ0aaSEqWREIlPtTxs2c49FEr7zhBbTu90n03j5UgWzQ8qj-1c-_iWQbYbuDNJvE-0bjmjnCnjecxDtyqKG5IGNcP0TDHWVYGAuxXGoyH7K1bOyXOhz2P6FehqdCoGhspcxWmHTaPTOHzMdcZA==",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=7771987825&itemId=20984331533&vendorItemId=4102497417&traceid=V0-153-6003a1eb913a8f14&requestid=20260910180119881233760571&token=31850C%7CGM&pt=0&slot=2",
+          "isRocket": true,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-09-10T09:01:19.648Z",
+      "site": "nutrifit",
+      "domain": "nutrifit.kr",
+      "keyword": "면역영양제",
+      "slug": null,
+      "internal": [],
+      "external": [],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "9455233247",
+          "name": "이알하나 면역 LF300 온가족 면역력 영양제, 6박스, 28정",
+          "price": 245000,
+          "priceFormatted": "245,000원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/p98yZKlyNF3Dqzoap7NUbUYihGcrgdl2Yt4-vVW5VUkWcJL7lgPCGQ6CQwvebCRwSZFM7eIm_jX4eaSthJNaRtCNL6pOurx-rBnDb6SANhoOkH84lrNTlirnq-s4a_70GfzuGwyYjnHz-LT1FMc3Us8AoLiK1ME77EbNi4pfWot5JqhU3DZ5JfWGWIMn7QH1XM8XK80BSxCH_aesBNMPv6muK-cDzzi5xyGx2bKjYDsqTZp95GT4s1U_l3kXteSaMxoOqTibAmt2j3VIwQoq5Z9PSjmgqM8fKEAkHlBUMJSSPBzhj8UXdwrAbn_-Iva4t_HjQY4JAoo85gdeL22WZkkmUXzRjVt83Lh_DXGBjiFmXrf2yazhRthZtsQSV84UwYx36a-zLnviV5_B_E62cV4aHENAlweqR4PZEPnTlRaCBwgut3tEVwwcTADsBMxxINKb4qXkhJ-xRXBovrnd7L2PXzW68L7OB0zHlimwtoTVxPnJrk9qTIpIvLPLezQOtPcF_k4VhD1ufJJlN5TArmOmuPi_hup0QyG1ugg=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=9455233247&itemId=28147390582&vendorItemId=95102768592&traceid=V0-153-23d8196b83c7c226&clickBeacon=30405210-acf6-11f1-94e7-88e7ea4ecea2%7E3&requestid=20260910180119549115175495&token=31850C%7CMIXED&pt=1&slot=1",
+          "isRocket": true,
+          "isFreeShipping": false
+        },
+        {
+          "id": "20894936",
+          "name": "내츄럴플러스 프로폴리스 1000",
+          "price": 22360,
+          "priceFormatted": "22,360원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/bU1KtwUdOwTan46hbTP-v8cPeJoyYQTPo0jX8s9Ha5OQHYqddkWt09lYZXQ3AVrCosimuJY-8aU-GLNp6DoV-I-n9OqLNE7rYEpDqV_T9dVaKyPAel1V2ax5A4L7zSuONXgXLcdj7lHPP-Rny_wJBITar0VLvVpcDrT4E0753AvftMTOwuSxI8F0M-EzIIxswtZ207e9bnDQiZTQQIeomEReGOiVgNYq_CxvHonBqjrfyiHhoK69SHFLtsH-Tyad-Jh699ChiDXwc81MkFSHrh3S6jlDNjBy4it3p26ue-_W2AtxZlGLItMgxCw-yyuLGvbMnaprIxQTJTnB9IF2RfUz8RNA_Cso9KRXBtjR24mP6S0ZA2lhazp27xslBmujYqllN0zchAdrp1jCnUQR_7opsQbXmPXs9u_8EjH74aywVl8N4qiJxdIVSFncYEfhONFmNDVJX5Hi-Qy0YBtCDfXX2KNC9KyKhS9OGP6kgEPewWdhpRT9E0P9BHcYYev4DHMSXDxigi3QYXIQReplduBmnRhRUw==",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=20894936&itemId=81578249&vendorItemId=92000349279&traceid=V0-153-19091fba8d1dfc8d&requestid=20260910180119549115175495&token=31850C%7CMIXED&pt=0&slot=2",
+          "isRocket": true,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-09-10T09:01:19.326Z",
+      "site": "nutrifit",
+      "domain": "nutrifit.kr",
+      "keyword": "단백질프로틴",
+      "slug": null,
+      "internal": [],
+      "external": [],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "8288998026",
+          "name": "뉴욕웨이 라이트 단백질 보충제, 2kg, 1개",
+          "price": 37900,
+          "priceFormatted": "37,900원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/Q_6vGHZlNcKYJVkNQ1tyeOQeXKvjnGWmcsXmrDvwENhBuRiaxswUZctvBMilwDn7PiWHK-CbesFLPy5HYCJCp32acnXw_C23H0EUuOZiszgP2L-EH-RZG72jIquokMP1T7p80fGQLuS2zmKd-k68dGlMEN_1cRHKHNC_KSM5mzKyGPfL5y3I6MxRLJ53eLbnYgvhf6N3WQpeGTI6Av7fOMj4KfhDPlHjQSwtK1eqU833TTYdPrJD6NrwtUEtji7O01cEhaRgo9dd11HtJWHNWjE4Fc6FyKWvGJx5rtY424cM-awWiRuJMEfWml3O_mTPpx9nJlTnrbfV8kNOjozBBkBEgQoo6wI6GvYC_DwIWH47X-3wYnOPyFpBKpcBcL0A5J5EagUYwQ51ve9HDIH4YkJ79PGE1Si5utPKLLNjrTwcATgP3k7xXm_kvQaI9AKBoo0Y_JjvajClrTdcSlbOiF0MaZotKTR5mOrkftmP5AQr1SW1BlupWm9edOhghX1rwYYaCtb9TSh_nTyOfCk=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=8288998026&itemId=27863137394&vendorItemId=86624554388&traceid=V0-153-313dbe27c3161d86&clickBeacon=300a26e0-acf6-11f1-9c09-eb6d1590719e%7E3&requestid=20260910180119224027003309&token=31850C%7CMIXED&pt=1&slot=1",
+          "isRocket": false,
+          "isFreeShipping": true
+        },
+        {
+          "id": "5603559414",
+          "name": "뉴욕웨이 WPI 초코맛 단백질 보충제",
+          "price": 69900,
+          "priceFormatted": "69,900원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/RGB4HZ-i0rTy1GR7RMoHqvUN3FVFOx4HaI_ZQEYDH24XLE1AQdG6nJcwpkXra2f1oe2rArYzJWeQuiW_hhdKsfBOzegOSwKh2jYeCOrZzEIcywJLXHpTly-5bg1yJYp_ogB05CUMMQAix8kc2CZzWaVWu8V0-BsdXGqHFZ6zGpCK6yXV6RjbwZSspFMAkUIT_PZNbfuiYfRIeCPa1ALah_eo4tIcBYdeADeRzqBaIXy81T4IQANblJzcr6yLbqcm0TYQm1e4evVCBQvh2082Nwg72Weiiz9UQgJ2zDf5tPVMxckG4P2zpYgkItPyRAJQLm2wgMxpMRPfUJSXi0uj7TZLXL_C1s6sUrgO4usTGxepcb5SHnVldMSZ2M9LT9dp42_Tk_lOMDB7TJ3icSFu1zN29DJNQJS1v6Q76vZN8gPKCxRw_PHJ117Apx5tgAD9OZTjIbUTCn4G9IhU0oVTlVFN1WzMjwvEfGanUa1VjnARwLMr-dBxrVZQ6PlmVQ_42VKzBXGmO_lI9Bx4_7hirjj-56KtY5G1gxlhGlYUJHGuIDDj69bhGJI=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=5603559414&itemId=9033134749&vendorItemId=71620787392&traceid=V0-153-d1482ff71f9c43f3&requestid=20260910180119224027003309&token=31850C%7CMIXED&pt=0&slot=2",
+          "isRocket": false,
+          "isFreeShipping": true
+        }
+      ]
+    },
     {
       "collected_at": "2026-09-07T08:36:51.200Z",
       "site": "isatips",

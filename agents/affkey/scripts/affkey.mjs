@@ -21,7 +21,9 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..", "..");
-const SIGNALS = join(ROOT, "signals", "affkey");
+// 사이트 저장소(Actions·Codespace)에서는 .fleet/state 에 남겨 그 저장소에 커밋되게 한다.
+// 중앙이나 로컬에서 돌면 중앙 signals/ 에 쓴다 — 양쪽이 서로의 결과를 읽는다.
+const SIGNALS = process.env.AGENT_STATE_DIR ? join(process.env.AGENT_STATE_DIR, "affkey") : join(ROOT, "signals", "affkey");
 
 const die = (m) => { console.error(`\n✖ ${m}\n`); process.exit(1); };
 const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };

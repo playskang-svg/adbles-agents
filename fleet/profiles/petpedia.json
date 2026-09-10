@@ -7,10 +7,10 @@
     "primaryEngine": "naver"
   },
   "build": {
-    "install": "npm ci",
+    "install": "corepack enable && pnpm install --frozen-lockfile",
     "typecheck": "npx tsc --noEmit",
-    "build": "npm run build",
-    "deploy": "npx wrangler deploy",
+    "build": "pnpm run build",
+    "deploy": "pnpm exec wrangler deploy",
     "deployedBy": "agent",
     "note": "폴더명은 pet.tipspidia(오타)지만 도메인은 pet.tipspedia.kr이다."
   },

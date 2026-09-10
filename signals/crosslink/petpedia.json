@@ -1,0 +1,54 @@
+{
+  "site": "petpedia",
+  "label": "펫피디아",
+  "domain": "pet.tipspedia.kr",
+  "repo": "playskang-svg/pet-tipspedia",
+  "at": "2026-09-10T13:52:32.513Z",
+  "myPages": 34,
+  "matched": 0,
+  "coverage": 0,
+  "modes": [
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "nutrifit",
+      "label": "뉴트리핏",
+      "domain": "nutrifit.kr",
+      "when": "사람용 영양 성분과 비교되는 얘기가 나올 때",
+      "pages": 28
+    },
+    {
+      "key": "isatips",
+      "label": "이사팁스",
+      "domain": "isatips.adbles.com",
+      "when": "반려동물과 함께 이사하는 얘기가 나올 때",
+      "pages": 666
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    },
+    {
+      "key": "batterycall",
+      "label": "배터리콜",
+      "domain": "batterycall.kr",
+      "when": "차량에 반려동물을 태우는 얘기가 나올 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "종별",
+        "비용",
+        "관리",
+        "쿠팡",
+        "팡파",
+        "파트"
+      ],
+      "pages": 21
+    }
+  ],
+  "pairs": []
+}

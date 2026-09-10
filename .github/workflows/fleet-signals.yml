@@ -1,0 +1,61 @@
+# 함대 신호 — 3시간마다 사이트 간 관계를 조사하고 연결 계획을 세운다.
+#
+# crosslink 는 12개 사이트의 사이트맵을 한꺼번에 봐야 한다. 한 사이트 저장소 안에서는
+# 이웃의 전모를 알 수 없어 중앙에서 돈다. 결과는 signals/crosslink/ 에 남고,
+# 각 사이트의 agents-daily 가 그걸 읽어 자기 대기열을 만든다.
+#
+# 맥 로컬 생존신호도 여기서 본다. 맥이 멈추면 맥은 알릴 수 없다 — 중앙이 침묵을 감지한다.
+name: fleet-signals
+
+on:
+  schedule:
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fleet-signals
+  cancel-in-progress: true
+
+jobs:
+  signals:
+    if: vars.AGENTS_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: crosslink — 사이트 간 관계 조사
+        continue-on-error: true
+        run: node agents/crosslink/scripts/crosslink.mjs discover
+
+      - name: crosslink — 사이트별 연결 계획
+        continue-on-error: true
+        run: |
+          for k in $(node -e "const f=require('./fleet/fleet.json');console.log(f.sites.filter(s=>s.pipeline.publish).map(s=>s.key).join(' '))"); do
+            node agents/crosslink/scripts/crosslink.mjs plan --site "$k" || echo "::warning::$k 연결 계획 실패"
+          done
+
+      - name: 맥 로컬 침묵 감시
+        continue-on-error: true
+        run: node runner/notify.mjs watch --hours 12
+
+      - name: 신호 커밋
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain signals agents/crosslink/data)" ]; then
+            git config user.name "adbles-agents[bot]"
+            git config user.email "adbles-agents@users.noreply.github.com"
+            git add signals agents/crosslink/data
+            git commit -m "chore(signals): 함대 신호 갱신 $(date -u +%FT%H:%MZ)"
+            git pull --rebase --autostash || true
+            git push
+          fi

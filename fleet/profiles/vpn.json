@@ -9,11 +9,12 @@
   },
   "build": {
     "install": "npm ci",
-    "typecheck": "npx tsc --noEmit",
+    "typecheck": "npm run lint",
     "build": "npm run build",
     "deploy": "",
     "deployedBy": "workflow",
-    "workflow": "deploy.yml"
+    "workflow": "deploy.yml",
+    "note": "GitHub Pages 배포(deploy.yml). info/ 하위 빌드 포함."
   },
   "content": {
     "store": "info/src/content/posts, src/data/vpnData.ts",

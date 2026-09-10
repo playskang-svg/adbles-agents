@@ -1,0 +1,102 @@
+{
+  "site": "japan",
+  "label": "일본여행",
+  "domain": "japan.noluga.com",
+  "repo": "playskang-svg/japantravelsite",
+  "at": "2026-09-10T13:52:32.137Z",
+  "myPages": 49,
+  "matched": 1,
+  "coverage": 0.02,
+  "modes": [
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    },
+    {
+      "key": "chonan",
+      "label": "천안 동남구",
+      "domain": "chonan-dongnamgu.noluga.com",
+      "when": "국내 여행지와 비교하거나 출국 전 국내 동선을 다룰 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "숙소",
+        "stay",
+        "시간",
+        "야놀",
+        "놀자",
+        "여기"
+      ],
+      "pages": 13
+    },
+    {
+      "key": "choan",
+      "label": "천안놀러가",
+      "domain": "cheonan.noluga.com",
+      "when": "국내 여행지와 비교하거나 출국 전 국내 동선을 다룰 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "숙소",
+        "stay",
+        "입장",
+        "야놀",
+        "놀자",
+        "여기"
+      ],
+      "pages": 52
+    },
+    {
+      "key": "vpn",
+      "label": "VPN",
+      "domain": "vpn.adbles.com",
+      "when": "해외에서 한국 서비스를 쓰거나 현지 공용 와이파이를 쓰는 얘기가 나올 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "trip",
+        "japan",
+        "선택",
+        "policy",
+        "iphone",
+        "setup"
+      ],
+      "pages": 72
+    },
+    {
+      "key": "isatips",
+      "label": "이사팁스",
+      "domain": "isatips.adbles.com",
+      "when": "이사·입주 뒤 여행 계획으로 넘어갈 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "studio",
+        "day",
+        "first",
+        "city",
+        "policy",
+        "essentials"
+      ],
+      "pages": 666
+    }
+  ],
+  "pairs": [
+    {
+      "from": "https://japan.noluga.com/guide/iphone-japan-esim-setup",
+      "slug": "iphone-japan-esim-setup",
+      "to": [
+        {
+          "partner": "vpn",
+          "label": "VPN",
+          "when": "해외에서 한국 서비스를 쓰거나 현지 공용 와이파이를 쓰는 얘기가 나올 때",
+          "url": "https://vpn.adbles.com/info/china-iphone-vpn-setup-guide/",
+          "score": 10
+        }
+      ]
+    }
+  ]
+}

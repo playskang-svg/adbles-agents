@@ -1,0 +1,31 @@
+{
+  "site": "nutrifit",
+  "label": "뉴트리핏",
+  "domain": "nutrifit.kr",
+  "repo": "playskang-svg/nutrifit",
+  "at": "2026-09-10T13:52:32.326Z",
+  "myPages": 23,
+  "matched": 0,
+  "coverage": 0,
+  "modes": [
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "petpedia",
+      "label": "펫피디아",
+      "domain": "pet.tipspedia.kr",
+      "when": "반려동물 영양제·사료 성분 얘기가 나올 때",
+      "pages": 38
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    }
+  ],
+  "pairs": []
+}

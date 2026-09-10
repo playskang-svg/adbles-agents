@@ -133,7 +133,11 @@ for (const f of failures) console.log(`    ✖ ${f}`);
 // 금지 항목은 문자열로 못 잡는다. "부작용이 전혀 없습니다" 같은 문장은
 // 금지어 목록에 없지만 건강기능식품 표시·광고 심의를 정면으로 위반한다.
 let judge = null;
-if (process.env.ANTHROPIC_API_KEY && (q.forbid?.length || q.safetyGate)) {
+// --judge-via cli: 맥 로컬에서 요금제로 로그인된 claude 를 쓴다. API 키가 필요 없다.
+// 그 외(Actions 등)에서는 API 키가 있을 때만 돈다. Codespace 에서는 fleet-reviewer 에이전트가 맡는다.
+const viaCli = arg("judge-via") === "cli";
+const judgeModel = arg("model", "claude-sonnet-5");
+if ((viaCli || process.env.ANTHROPIC_API_KEY) && (q.forbid?.length || q.safetyGate)) {
   const rules = [
     ...(q.forbid || []).map((f) => `- ${f}`),
     q.safetyGate ? `- ${q.safetyGate}` : null,
@@ -162,10 +166,13 @@ VERDICT: PASS
 VERDICT: FAIL | <위반한 항목> | <문제 문장을 그대로 인용>`;
 
   try {
-    const out = execFileSync("npx", ["-y", "@anthropic-ai/claude-code@latest",
-      "--print", prompt, "--model", "claude-sonnet-5",
+    const env = { ...process.env };
+    if (viaCli) { delete env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_AUTH_TOKEN; }   // 요금제로만
+    const [bin, pre] = viaCli ? ["claude", []] : ["npx", ["-y", "@anthropic-ai/claude-code@latest"]];
+    const out = execFileSync(bin, [...pre,
+      "--print", prompt, "--model", judgeModel,
       "--allowedTools", "", "--disallowedTools", "Read Write Edit Bash WebFetch Grep Glob"],
-      { encoding: "utf8", timeout: 300000, stdio: ["ignore", "pipe", "pipe"] });
+      { encoding: "utf8", env, timeout: 300000, stdio: ["ignore", "pipe", "pipe"] });
     const line = out.split("\n").reverse().find((l) => l.trim().startsWith("VERDICT:")) || "";
     judge = line.trim();
     console.log(`\n  심사관 판정: ${judge || "(응답 없음)"}`);
@@ -175,7 +182,7 @@ VERDICT: FAIL | <위반한 항목> | <문제 문장을 그대로 인용>`;
     warn(`심사관 호출 실패 (${String(e.message).slice(0, 120)}) — 결정적 검사만으로 판단합니다.`);
   }
 } else if (q.forbid?.length) {
-  warn("ANTHROPIC_API_KEY 가 없어 심사관을 건너뜁니다. 금지 항목 검사가 빠진 채 발행됩니다.");
+  warn("API 키 없이 돌고 있어 여기서는 심사관을 건너뜁니다. Codespace 에서는 fleet-reviewer 에이전트가, 맥에서는 --judge-via cli 가 심사합니다.");
 }
 
 const verdict = failures.length ? "fail" : "pass";

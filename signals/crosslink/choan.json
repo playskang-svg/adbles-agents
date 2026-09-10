@@ -1,0 +1,87 @@
+{
+  "site": "choan",
+  "label": "천안놀러가",
+  "domain": "cheonan.noluga.com",
+  "repo": "playskang-svg/cheonan-noluga",
+  "at": "2026-09-10T13:52:32.593Z",
+  "myPages": 49,
+  "matched": 3,
+  "coverage": 0.061,
+  "modes": [
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "chonan",
+      "label": "천안 동남구",
+      "domain": "chonan-dongnamgu.noluga.com",
+      "when": "동남구 세부 정보가 필요할 때",
+      "pages": 13
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    },
+    {
+      "key": "japan",
+      "label": "일본여행",
+      "domain": "japan.noluga.com",
+      "when": "국내 여행지와 비교하거나 출국 전 국내 동선을 다룰 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "숙소",
+        "stay",
+        "입장",
+        "야놀",
+        "놀자",
+        "여기"
+      ],
+      "pages": 50
+    }
+  ],
+  "pairs": [
+    {
+      "from": "https://cheonan.noluga.com/articles/sinbudong-cafe-street",
+      "slug": "sinbudong-cafe-street",
+      "to": [
+        {
+          "partner": "chonan",
+          "label": "천안 동남구",
+          "when": "동남구 세부 정보가 필요할 때",
+          "url": "https://chonan-dongnamgu.noluga.com/articles/sinbudong-cafe-street",
+          "score": 15
+        }
+      ]
+    },
+    {
+      "from": "https://cheonan.noluga.com/articles/cheonan-accommodations-guide",
+      "slug": "cheonan-accommodations-guide",
+      "to": [
+        {
+          "partner": "chonan",
+          "label": "천안 동남구",
+          "when": "동남구 세부 정보가 필요할 때",
+          "url": "https://chonan-dongnamgu.noluga.com/articles/cheonan-accommodations-guide",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://cheonan.noluga.com/articles/cheonan-food-guide",
+      "slug": "cheonan-food-guide",
+      "to": [
+        {
+          "partner": "chonan",
+          "label": "천안 동남구",
+          "when": "동남구 세부 정보가 필요할 때",
+          "url": "https://chonan-dongnamgu.noluga.com/articles/cheonan-food-guide",
+          "score": 10
+        }
+      ]
+    }
+  ]
+}

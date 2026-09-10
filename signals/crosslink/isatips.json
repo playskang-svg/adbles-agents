@@ -1,0 +1,1640 @@
+{
+  "site": "isatips",
+  "label": "이사팁스",
+  "domain": "isatips.adbles.com",
+  "repo": "playskang-svg/isatipsadbles",
+  "at": "2026-09-10T13:52:32.011Z",
+  "myPages": 657,
+  "matched": 252,
+  "coverage": 0.384,
+  "modes": [
+    "inline",
+    "embed",
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "suriwiki",
+      "label": "수리위키",
+      "domain": "suriwiki.com",
+      "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+      "pages": 415
+    },
+    {
+      "key": "gajun",
+      "label": "가전비교연구소",
+      "domain": "gajun.kr",
+      "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+      "pages": 45
+    },
+    {
+      "key": "vpn",
+      "label": "VPN",
+      "domain": "vpn.adbles.com",
+      "when": "이사 후 인터넷 이전설치·회선 얘기가 나올 때",
+      "pages": 72
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    },
+    {
+      "key": "batterycall",
+      "label": "배터리콜",
+      "domain": "batterycall.kr",
+      "when": "이사 당일 차량 문제(방전·견인)가 나올 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "dong",
+        "쿠팡",
+        "팡파",
+        "파트",
+        "트너",
+        "너스"
+      ],
+      "pages": 21
+    },
+    {
+      "key": "japan",
+      "label": "일본여행",
+      "domain": "japan.noluga.com",
+      "when": "이사·입주 뒤 여행 계획으로 넘어갈 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "studio",
+        "day",
+        "first",
+        "city",
+        "policy",
+        "essentials"
+      ],
+      "pages": 50
+    }
+  ],
+  "pairs": [
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-002-aircon-install",
+      "slug": "gyeonggi-002-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-003-repair",
+      "slug": "gyeonggi-003-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-007-aircon-install",
+      "slug": "gyeonggi-007-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-008-repair",
+      "slug": "gyeonggi-008-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-012-aircon-install",
+      "slug": "gyeonggi-012-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-013-repair",
+      "slug": "gyeonggi-013-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-017-aircon-install",
+      "slug": "gyeonggi-017-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-018-repair",
+      "slug": "gyeonggi-018-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-022-aircon-install",
+      "slug": "gyeonggi-022-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-023-repair",
+      "slug": "gyeonggi-023-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-027-aircon-install",
+      "slug": "gyeonggi-027-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-028-repair",
+      "slug": "gyeonggi-028-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-032-aircon-install",
+      "slug": "gyeonggi-032-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-033-repair",
+      "slug": "gyeonggi-033-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-037-aircon-install",
+      "slug": "gyeonggi-037-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-038-repair",
+      "slug": "gyeonggi-038-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-042-aircon-install",
+      "slug": "gyeonggi-042-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-043-repair",
+      "slug": "gyeonggi-043-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-047-aircon-install",
+      "slug": "gyeonggi-047-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-048-repair",
+      "slug": "gyeonggi-048-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-052-aircon-install",
+      "slug": "gyeonggi-052-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-053-repair",
+      "slug": "gyeonggi-053-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-057-aircon-install",
+      "slug": "gyeonggi-057-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-058-repair",
+      "slug": "gyeonggi-058-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-062-aircon-install",
+      "slug": "gyeonggi-062-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-063-repair",
+      "slug": "gyeonggi-063-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-067-aircon-install",
+      "slug": "gyeonggi-067-aircon-install",
+      "to": [
+        {
+          "partner": "gajun",
+          "label": "가전비교연구소",
+          "when": "이사하며 가전을 새로 사거나 옮기는 얘기가 나올 때(에어컨 이전설치, 냉장고 반입)",
+          "url": "https://gajun.kr/guide/aircon-install-check/",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/gyeonggi-068-repair",
+      "slug": "gyeonggi-068-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-repair/gyeonggi-gwangju",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/interior-door-hole-repair-guide",
+      "slug": "interior-door-hole-repair-guide",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/interior-door-replacement-cost-guide",
+      "slug": "interior-door-replacement-cost-guide",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/abs-door-replacement",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/fire-door-repair-replacement-guide",
+      "slug": "fire-door-repair-replacement-guide",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/abs-door-replacement",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/door-handle-hinge-sagging-repair",
+      "slug": "door-handle-hinge-sagging-repair",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/sliding-middle-door-repair-installation",
+      "slug": "sliding-middle-door-repair-installation",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-closer-installation",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/commercial-glass-automatic-door-repair-cost",
+      "slug": "commercial-glass-automatic-door-repair-cost",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/custom-door-installation-construction-guide",
+      "slug": "custom-door-installation-construction-guide",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/door-closer-installation",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/kitchen-sink-faucet-replacement-guide",
+      "slug": "kitchen-sink-faucet-replacement-guide",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/sink-faucet-leak-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/window-sash-folding-door-repair-guide",
+      "slug": "window-sash-folding-door-repair-guide",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-001-door-hole",
+      "slug": "repair-keyword-001-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-002-door-hole",
+      "slug": "repair-keyword-002-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-003-door-hole",
+      "slug": "repair-keyword-003-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-004-door-hole",
+      "slug": "repair-keyword-004-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-005-door-hole",
+      "slug": "repair-keyword-005-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-006-door-hole",
+      "slug": "repair-keyword-006-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-007-door-hole",
+      "slug": "repair-keyword-007-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-008-door-hole",
+      "slug": "repair-keyword-008-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-009-door-hole",
+      "slug": "repair-keyword-009-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-010-door-hole",
+      "slug": "repair-keyword-010-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-011-fire-door",
+      "slug": "repair-keyword-011-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-012-interior-door",
+      "slug": "repair-keyword-012-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-013-fire-door",
+      "slug": "repair-keyword-013-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-014-door-hardware",
+      "slug": "repair-keyword-014-door-hardware",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-015-interior-door",
+      "slug": "repair-keyword-015-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-016-fire-door",
+      "slug": "repair-keyword-016-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-017-bathroom-door",
+      "slug": "repair-keyword-017-bathroom-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-018-interior-door",
+      "slug": "repair-keyword-018-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-019-interior-door",
+      "slug": "repair-keyword-019-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-021-fire-door",
+      "slug": "repair-keyword-021-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-022-sliding-middle-door",
+      "slug": "repair-keyword-022-sliding-middle-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-023-custom-door-install",
+      "slug": "repair-keyword-023-custom-door-install",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-024-interior-door",
+      "slug": "repair-keyword-024-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-026-interior-door",
+      "slug": "repair-keyword-026-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-027-fire-door",
+      "slug": "repair-keyword-027-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-028-bathroom-door",
+      "slug": "repair-keyword-028-bathroom-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-029-door-hardware",
+      "slug": "repair-keyword-029-door-hardware",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-030-interior-door",
+      "slug": "repair-keyword-030-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-031-interior-door",
+      "slug": "repair-keyword-031-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-033-interior-door",
+      "slug": "repair-keyword-033-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-034-bathroom-door",
+      "slug": "repair-keyword-034-bathroom-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-036-automatic-glass-door",
+      "slug": "repair-keyword-036-automatic-glass-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-037-interior-door",
+      "slug": "repair-keyword-037-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-038-interior-door",
+      "slug": "repair-keyword-038-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-039-interior-door",
+      "slug": "repair-keyword-039-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-040-sliding-middle-door",
+      "slug": "repair-keyword-040-sliding-middle-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-041-fire-door",
+      "slug": "repair-keyword-041-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-043-interior-door",
+      "slug": "repair-keyword-043-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-045-fire-door",
+      "slug": "repair-keyword-045-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-046-fire-door",
+      "slug": "repair-keyword-046-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-047-bathroom-door",
+      "slug": "repair-keyword-047-bathroom-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-050-interior-door",
+      "slug": "repair-keyword-050-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-051-interior-door",
+      "slug": "repair-keyword-051-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-052-interior-door",
+      "slug": "repair-keyword-052-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-054-fire-door",
+      "slug": "repair-keyword-054-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-055-interior-door",
+      "slug": "repair-keyword-055-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-057-fire-door",
+      "slug": "repair-keyword-057-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-058-bathroom-door",
+      "slug": "repair-keyword-058-bathroom-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-059-fire-door",
+      "slug": "repair-keyword-059-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-060-interior-door",
+      "slug": "repair-keyword-060-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-061-interior-door",
+      "slug": "repair-keyword-061-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-062-sliding-middle-door",
+      "slug": "repair-keyword-062-sliding-middle-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-063-interior-door",
+      "slug": "repair-keyword-063-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-064-door-hardware",
+      "slug": "repair-keyword-064-door-hardware",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-065-door-hardware",
+      "slug": "repair-keyword-065-door-hardware",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-066-fire-door",
+      "slug": "repair-keyword-066-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-067-fire-door",
+      "slug": "repair-keyword-067-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-068-fire-door",
+      "slug": "repair-keyword-068-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-071-sliding-middle-door",
+      "slug": "repair-keyword-071-sliding-middle-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-072-custom-door-install",
+      "slug": "repair-keyword-072-custom-door-install",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-073-door-hardware",
+      "slug": "repair-keyword-073-door-hardware",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-074-door-hardware",
+      "slug": "repair-keyword-074-door-hardware",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-075-interior-door",
+      "slug": "repair-keyword-075-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-076-automatic-glass-door",
+      "slug": "repair-keyword-076-automatic-glass-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-078-interior-door",
+      "slug": "repair-keyword-078-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-079-automatic-glass-door",
+      "slug": "repair-keyword-079-automatic-glass-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-080-door-hardware",
+      "slug": "repair-keyword-080-door-hardware",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-081-interior-door",
+      "slug": "repair-keyword-081-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-082-interior-door",
+      "slug": "repair-keyword-082-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-083-custom-door-install",
+      "slug": "repair-keyword-083-custom-door-install",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-084-interior-door",
+      "slug": "repair-keyword-084-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-085-interior-door",
+      "slug": "repair-keyword-085-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-086-fire-door",
+      "slug": "repair-keyword-086-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-087-interior-door",
+      "slug": "repair-keyword-087-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-088-interior-door",
+      "slug": "repair-keyword-088-interior-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-089-door-hole",
+      "slug": "repair-keyword-089-door-hole",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-090-bathroom-door",
+      "slug": "repair-keyword-090-bathroom-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-091-automatic-glass-door",
+      "slug": "repair-keyword-091-automatic-glass-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-092-sliding-middle-door",
+      "slug": "repair-keyword-092-sliding-middle-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-093-fire-door",
+      "slug": "repair-keyword-093-fire-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-094-automatic-glass-door",
+      "slug": "repair-keyword-094-automatic-glass-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-097-sliding-middle-door",
+      "slug": "repair-keyword-097-sliding-middle-door",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://isatips.adbles.com/articles/repair-keyword-098-custom-door-install",
+      "slug": "repair-keyword-098-custom-door-install",
+      "to": [
+        {
+          "partner": "suriwiki",
+          "label": "수리위키",
+          "when": "이사 전후 집수리·설비 교체(수전·도어락·방충망·누수) 얘기가 나올 때",
+          "url": "https://suriwiki.com/broken-door-repair",
+          "score": 10
+        }
+      ]
+    }
+  ]
+}

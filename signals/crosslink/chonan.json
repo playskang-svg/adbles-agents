@@ -1,0 +1,88 @@
+{
+  "site": "chonan",
+  "label": "천안 동남구",
+  "domain": "chonan-dongnamgu.noluga.com",
+  "repo": "playskang-svg/chonan-dongnamgu",
+  "at": "2026-09-10T13:52:32.551Z",
+  "myPages": 10,
+  "matched": 3,
+  "coverage": 0.3,
+  "modes": [
+    "inline",
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "choan",
+      "label": "천안놀러가",
+      "domain": "cheonan.noluga.com",
+      "when": "천안 전역 정보가 필요할 때(서북구·전역 비교)",
+      "pages": 52
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    },
+    {
+      "key": "japan",
+      "label": "일본여행",
+      "domain": "japan.noluga.com",
+      "when": "국내 여행지와 비교하거나 출국 전 국내 동선을 다룰 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "숙소",
+        "stay",
+        "시간",
+        "야놀",
+        "놀자",
+        "여기"
+      ],
+      "pages": 50
+    }
+  ],
+  "pairs": [
+    {
+      "from": "https://chonan-dongnamgu.noluga.com/articles/sinbudong-cafe-street",
+      "slug": "sinbudong-cafe-street",
+      "to": [
+        {
+          "partner": "choan",
+          "label": "천안놀러가",
+          "when": "천안 전역 정보가 필요할 때(서북구·전역 비교)",
+          "url": "https://cheonan.noluga.com/articles/sinbudong-cafe-street",
+          "score": 15
+        }
+      ]
+    },
+    {
+      "from": "https://chonan-dongnamgu.noluga.com/articles/cheonan-accommodations-guide",
+      "slug": "cheonan-accommodations-guide",
+      "to": [
+        {
+          "partner": "choan",
+          "label": "천안놀러가",
+          "when": "천안 전역 정보가 필요할 때(서북구·전역 비교)",
+          "url": "https://cheonan.noluga.com/articles/cheonan-accommodations-guide",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://chonan-dongnamgu.noluga.com/articles/cheonan-food-guide",
+      "slug": "cheonan-food-guide",
+      "to": [
+        {
+          "partner": "choan",
+          "label": "천안놀러가",
+          "when": "천안 전역 정보가 필요할 때(서북구·전역 비교)",
+          "url": "https://cheonan.noluga.com/articles/cheonan-food-guide",
+          "score": 10
+        }
+      ]
+    }
+  ]
+}

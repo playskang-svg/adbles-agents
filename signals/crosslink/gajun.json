@@ -1,0 +1,45 @@
+{
+  "site": "gajun",
+  "label": "가전비교연구소",
+  "domain": "gajun.kr",
+  "repo": "playskang-svg/gajun-onesearch",
+  "at": "2026-09-10T13:52:32.436Z",
+  "myPages": 32,
+  "matched": 0,
+  "coverage": 0,
+  "modes": [
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "isatips",
+      "label": "이사팁스",
+      "domain": "isatips.adbles.com",
+      "when": "가전을 이사하며 옮기거나 이전설치하는 얘기가 나올 때",
+      "pages": 666
+    },
+    {
+      "key": "suriwiki",
+      "label": "수리위키",
+      "domain": "suriwiki.com",
+      "when": "설치·고장·수리 얘기가 나올 때",
+      "pages": 415
+    },
+    {
+      "key": "batterycall",
+      "label": "배터리콜",
+      "domain": "batterycall.kr",
+      "when": "차량 전장·배터리로 넘어갈 때",
+      "pages": 21
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    }
+  ],
+  "pairs": []
+}

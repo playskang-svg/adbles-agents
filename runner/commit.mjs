@@ -45,6 +45,12 @@ if (stage === "publish") {
   subject = `feat(content): ${s.label} 신규 글 발행`;
   if (g?.metrics) body.push(`분량 ${g.metrics.chars}자 · 내부링크 ${g.metrics.internal}개 · 외부출처 ${g.metrics.external}개`);
   body.push("품질 게이트 통과. postgen 자동 집필.");
+} else if (stage === "release") {
+  const rf = join(process.env.RUNNER_TEMP || "/tmp", "released.json");
+  const rel = existsSync(rf) ? JSON.parse(readFileSync(rf, "utf8")) : [];
+  subject = `feat(content): ${s.label} — ${rel[0]?.title || "재고 발행"}`.slice(0, 120);
+  for (const r of rel) body.push(`- ${r.title || r.patch}${r.keyword ? ` (${r.keyword})` : ""} · ${new Date(r.createdAt).toISOString().slice(0, 10)} 작성`);
+  body.push("재고에서 방출. 품질 게이트·심사는 작성 시점에 통과했다.");
 } else if (stage === "inventory") {
   const inv = join(WORKSPACE, ".fleet", "inventory");
   const n = existsSync(inv) ? readdirSync(inv).filter((f) => f.endsWith(".json")).length : 0;

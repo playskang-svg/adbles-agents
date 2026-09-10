@@ -8,7 +8,9 @@
  *   node rollback.mjs --site <key> --sha <커밋>
  */
 import { execFileSync } from "node:child_process";
-import { WORKSPACE, site, arg } from "./profile.mjs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { ROOT, WORKSPACE, site, arg } from "./profile.mjs";
 
 const s = site();
 const sha = arg("sha");
@@ -30,11 +32,35 @@ const reverted = run("git", ["revert", "--no-edit", sha]);
 if (reverted === null) {
   console.error("revert 실패 — 수동 개입이 필요합니다.");
 } else {
+  // 방출 커밋은 글 추가와 재고 삭제를 함께 담는다. 되돌리면 재고 파일도 되살아난다 —
+  // 그대로 두면 다음 회차에 같은 불량 글을 또 꺼내 무한히 되풀이한다. 막음 표시를 단다.
+  const rf = join(process.env.RUNNER_TEMP || "/tmp", "released.json");
+  const rel = existsSync(rf) ? JSON.parse(readFileSync(rf, "utf8")) : [];
+  let marked = 0;
+  for (const r of rel) {
+    const mp = join(WORKSPACE, ".fleet", "inventory", (r.patch || "").replace(/\.patch$/, ".json"));
+    if (!existsSync(mp)) continue;
+    const m = JSON.parse(readFileSync(mp, "utf8"));
+    m.blocked = "발행 후 라이브 검증 실패로 되돌림 — 원인 확인 전까지 다시 꺼내지 않는다";
+    m.blockedAt = new Date().toISOString();
+    writeFileSync(mp, JSON.stringify(m, null, 2));
+    marked++;
+  }
+  if (marked) {
+    run("git", ["add", ".fleet/inventory"]);
+    run("git", ["commit", "-m", `chore(inventory): ${s.label} 되돌린 글 ${marked}건 막음 표시`]);
+  }
   run("git", ["push"]);
-  console.log("  되돌림 커밋을 푸시했습니다.");
+  console.log(`  되돌림 커밋을 푸시했습니다${marked ? ` (재고 ${marked}건 막음 표시)` : ""}.`);
 }
 
-// 배포까지 되돌려야 라이브가 복구된다. 배포를 에이전트가 하는 사이트만 해당한다.
+// 자체 배포 워크플로가 있는 사이트는 그걸 다시 불러 되돌린 소스로 재배포한다.
+if (s.profile.build?.deployedBy === "workflow" && s.profile.build?.workflow) {
+  const t = run("node", [join(ROOT, "runner", "trigger-deploy.mjs"), "--workflow", s.profile.build.workflow]);
+  console.log(`  재배포(${s.profile.build.workflow}) → ${t === null ? "실패" : "완료"}`);
+}
+
+// 배포까지 되돌려야 라이브가 복구된다. wrangler 로 직접 배포하는 사이트.
 if (s.profile.build?.deployedBy === "agent" && process.env.CLOUDFLARE_API_TOKEN) {
   console.log("  되돌린 소스로 재배포합니다…");
   const b = s.profile.build;

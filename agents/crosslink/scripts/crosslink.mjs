@@ -62,33 +62,70 @@ async function fetchSitemap(domain) {
 }
 
 /**
- * slug 와 키워드가 얼마나 겹치는가.
- * 한글 키워드 대 영문 slug 라 직접 매칭이 안 되는 경우가 많다 —
- * 그래서 형태소 대신 부분 문자열과 URL 경로 힌트를 같이 본다.
+ * 두 글이 같은 주제를 다루는가 — 단어 단위로 잰다.
+ *
+ * 예전에는 slug 를 두 글자씩 잘라 비교했다. 영문 slug 에서 "wa", "as" 같은 조각이
+ * 아무 데나 겹쳐, "세탁기 이전설치 비용" 글에 "정자동 누수탐지"와 "대구 달성군" 페이지가
+ * 짝으로 붙었다. 모든 글에 엉뚱한 타사이트 링크가 붙으면 스팸으로 읽힌다.
  */
-function score(url, keyword, partnerWhen) {
-  const path = decodeURIComponent(new URL(url).pathname.toLowerCase());
-  const slug = path.split("/").filter(Boolean).at(-1) || "";
-  let sc = 0;
+const STOPWORDS = new Set([
+  "the","and","for","with","how","what","best","guide","guides","tips","cost","costs","price","prices","vs","top",
+  "review","reviews","compare","comparison","list","info","post","posts","article","articles","page","index",
+  "health","category","tag","tags","c","kr","com","www","new","2025","2026",
+  // 어디에나 붙는 영어 단어 — 이것만 겹쳐서는 같은 주제가 아니다
+  "first","day","days","one","two","three","five","seven","ten","methods","method","plan","plans","essentials",
+  "essential","easy","way","ways","things","complete","ultimate","basic","basics","checklist","faq","home","your",
+]);
+const REGION = /\b(seoul|gyeonggi|incheon|busan|daegu|daejeon|gwangju|ulsan|sejong|gangwon|chungbuk|chungnam|jeonbuk|jeonnam|gyeongbuk|gyeongnam|jeju|regions?)\b|-(gu|si|gun|dong|eup|myeon)\b|\/[a-z-]+-(gu|dong)(\/|$)/;
+const UTILITY = /\/(about|privacy|terms|contact|editorial-policy|disclaimer|sitemap|search|tag|tags|category|page|author|feed|rss)(\/|$|\.)/;
 
-  // 한글 키워드가 slug 에 그대로 들어있으면 확실하다 (한글 slug 사이트)
-  if (slug.includes(keyword)) sc += 10;
+function tokens(str) {
+  let x;
+  try { x = decodeURIComponent(str).toLowerCase(); } catch { x = String(str).toLowerCase(); }
+  const out = new Set();
+  for (const w of x.split(/[^a-z0-9가-힣]+/)) {
+    if (!w || STOPWORDS.has(w) || /^\d+$/.test(w)) continue;
+    if (/[가-힣]/.test(w)) {
+      // 한글은 붙여쓰기가 많아 2글자 조각으로 본다. 대신 3글자 이상 단어에서만 뽑는다.
+      if (w.length >= 3) for (let i = 0; i < w.length - 1; i++) out.add(w.slice(i, i + 2));
+      else out.add(w);
+    } else if (w.length >= 3) out.add(w);
+  }
+  return out;
+}
 
-  // 키워드를 2글자씩 잘라 겹침을 본다
-  const grams = [];
-  for (let i = 0; i < keyword.length - 1; i++) grams.push(keyword.slice(i, i + 2));
-  const hit = grams.filter((g) => path.includes(g)).length;
-  sc += Math.min(hit, 5);
+function pathOf(url) { try { return new URL(url).pathname.toLowerCase(); } catch { return ""; } }
 
-  // 파트너 연결 조건에 나오는 단어가 경로에 있으면 가산
-  const hints = (partnerWhen || "").match(/[가-힣]{2,}/g) || [];
-  sc += hints.filter((h) => path.includes(h)).length * 2;
+// 경로에서 "무엇에 관한 글인가"를 담은 조각만 뽑는다. 지명·목록 경로는 뺀다.
+// /leak-detection-emergency/gyeonggi/seongnam/jeongja-dong → leak, detection, emergency
+const CONTAINERS = /^(guide|guides|posts?|articles?|health|c|info|blog|content|regions?|ko|kr|en)$/;
+function topicTokens(path) {
+  const segs = path.split("/").filter(Boolean).filter((seg) => !CONTAINERS.test(seg) && !REGION.test("/" + seg) && !REGION.test(seg));
+  return segs.length ? tokens(segs[0]) : new Set();
+}
 
-  // 목록·태그·페이지네이션은 링크 대상으로 좋지 않다
-  if (/\/(tag|tags|category|page|search|about|privacy|terms)\b/.test(path)) sc -= 6;
-  if (path === "/" ) sc -= 3;
-  // 깊이가 있는 문서일수록 실제 글일 확률이 높다
-  sc += Math.min(path.split("/").filter(Boolean).length, 3);
+/**
+ * 짝 점수. 공통 주제어가 **두 개 이상** 있어야 짝이 된다.
+ * 지역 pSEO 페이지(서울 서초구 반포동 …)는 원글도 지역 글일 때만 짝으로 본다.
+ */
+function score(targetUrl, sourceText, partnerWhen) {
+  const path = pathOf(targetUrl);
+  if (!path || path === "/" || UTILITY.test(path)) return 0;
+  const srcRegional = REGION.test(String(sourceText).toLowerCase());
+  if (REGION.test(path) && !srcRegional) return 0;
+
+  const A = tokens(sourceText), B = tokens(path);
+  const shared = [...A].filter((t) => B.has(t));
+  // 지명만 겹치면 같은 동네일 뿐 같은 주제가 아니다. 주제 조각이 하나는 겹쳐야 한다.
+  const T = topicTokens(path);
+  if (T.size && ![...A].some((t) => T.has(t))) return 0;
+  const strong = shared.filter((t) => t.length >= 4 || /[가-힣]/.test(t));
+  if (shared.length < 2 && !(shared.length === 1 && strong.length === 1 && strong[0].length >= 6)) return 0;
+
+  let sc = shared.length * 3 + strong.length * 2;
+  // 파트너 연결 조건(when)에 나온 말이 대상 경로에 있으면 동선이 맞는다
+  const hints = tokens(partnerWhen || "");
+  sc += [...hints].filter((h) => B.has(h)).length;
   return sc;
 }
 
@@ -127,7 +164,7 @@ async function find() {
     for (const p of partners) {
       for (const u of maps[p.key].urls) {
         const sc = score(u, kw, p.when);
-        if (sc >= 6) candidates.push({ partner: p.key, label: p.label, when: p.when, url: u, score: sc });
+        if (sc >= 8) candidates.push({ partner: p.key, label: p.label, when: p.when, url: u, score: sc });
       }
     }
     // 같은 사이트에서 여러 개가 올라오면 제일 맞는 하나만 — 한쪽으로 몰아주지 않는다.
@@ -207,7 +244,7 @@ async function plan() {
   const pairs = [];
   const myPages = mine.urls.filter((u) => {
     const path = new URL(u).pathname;
-    return path !== "/" && !/\/(tag|tags|category|page|search|about|privacy|terms)\b/.test(path);
+    return path !== "/" && !UTILITY.test(path.toLowerCase());
   });
 
   for (const u of myPages) {
@@ -217,7 +254,7 @@ async function plan() {
     for (const p of partners) {
       for (const t of maps[p.key]?.urls || []) {
         const sc = score(t, slug, p.when);
-        if (sc < 7) continue;
+        if (sc < 8) continue;
         if (!best.has(p.key) || best.get(p.key).score < sc) best.set(p.key, { partner: p.key, label: p.label, when: p.when, url: t, score: sc });
       }
     }

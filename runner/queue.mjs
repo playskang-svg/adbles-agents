@@ -37,11 +37,16 @@ function put() {
       setOutput("queued", "0");
       return;
     }
+    // 이미 쌓인 대기열에 덧붙인다. 덮어쓰면 맥이 아직 안 쓴 글감이 사라진다.
+    const prev = existsSync(fileFor(type)) ? JSON.parse(readFileSync(fileFor(type), "utf8")) : null;
+    const seen = new Set((prev?.titles || []).map((t) => t.keyword));
+    const merged = [...(prev?.titles || []), ...titles.filter((t) => !seen.has(t.keyword))];
+    const links = [...(prev?.links || []), ...(readJson(arg("links")) || [])];
     job = {
       site: s.key, label: s.label, domain: s.domain, repo: s.repo,
-      type: "publish", createdAt: new Date().toISOString(),
+      type: "publish", createdAt: prev?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(),
       createdBy: process.env.GITHUB_RUN_ID ? `actions/${process.env.GITHUB_RUN_ID}` : "local",
-      titles, links: readJson(arg("links")) || [],
+      titles: merged, links,
     };
     console.log(`\n▶ 발행 대기열 — ${s.label} · 글 ${titles.length}건`);
     for (const t of titles) console.log(`  ${t.title}`);
@@ -78,7 +83,9 @@ function show() {
     const age = Math.round((Date.now() - new Date(j.createdAt)) / 3600000);
     console.log(`  ${j.type.padEnd(8)} ${age}시간 전 · ${j.createdBy}`);
     if (j.type === "publish") for (const t of j.titles) console.log(`      ${t.title}`);
-    else console.log(`      링크·구조 결함 ${j.fixable}건`);
+    else if (j.type === "linkfix") console.log(`      링크·구조 결함 ${j.fixable}건`);
+    else if (j.type === "affiliate") console.log(`      제휴 없는 글 ${j.barePages?.length || 0}건 · 기존 제휴링크 ${j.existingLinks?.length || 0}건`);
+    else if (j.type === "crosslink") console.log(`      연결할 짝 ${j.pairs}건 · 방식 ${(j.modes || []).join(", ")}`);
   }
   console.log();
 }

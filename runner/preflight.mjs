@@ -8,9 +8,9 @@
  *
  *   node preflight.mjs --site <key> --stage publish|linkfix|daily
  */
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, site, arg, warn } from "./profile.mjs";
+import { ROOT, WORKSPACE, site, arg, warn, setOutput } from "./profile.mjs";
 
 const s = site();
 const stage = arg("stage", "publish");
@@ -32,6 +32,22 @@ if (stage === "publish") {
 
 if (stage === "linkfix" && !has("ANTHROPIC_API_KEY")) {
   warnings.push("ANTHROPIC_API_KEY 없음 — 점검만 하고 수정은 건너뛴다");
+}
+
+if (stage === "release") {
+  const inv = join(WORKSPACE, ".fleet", "inventory");
+  const items = existsSync(inv) ? readdirSync(inv).filter((f) => f.endsWith(".json")) : [];
+  const ready = items.filter((f) => { try { return !JSON.parse(readFileSync(join(inv, f), "utf8")).blocked; } catch { return false; } });
+  console.log(`\n  재고 ${items.length}건 · 방출 가능 ${ready.length}건${items.length - ready.length ? ` · 막힘 ${items.length - ready.length}` : ""}`);
+  // 재고가 없으면 할 일이 없다. 실패가 아니다.
+  if (!ready.length) { console.log("  방출할 재고가 없습니다 — 이번 회차는 쉽니다.\n"); setOutput("go", "false"); process.exit(0); }
+  // 꺼낸 뒤 배포에 실패하면 멀쩡한 글이 되돌려지고 막음 표시가 붙는다. 꺼내기 전에 막는다.
+  if (s.profile.build?.deployedBy === "agent" && !has("CLOUDFLARE_API_TOKEN")) {
+    warn("CLOUDFLARE_API_TOKEN 이 없어 배포할 수 없습니다. 재고를 꺼내지 않고 그대로 둡니다.");
+    console.log("  재고는 보존됩니다. 토큰을 등록하면 다음 회차부터 방출합니다.\n");
+    setOutput("go", "false"); process.exit(0);
+  }
+  setOutput("go", "true");
 }
 
 if (stage === "daily") {

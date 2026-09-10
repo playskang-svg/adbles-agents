@@ -11,9 +11,10 @@
     "install": "npm ci",
     "typecheck": "npx tsc --noEmit",
     "build": "npm run build",
-    "deploy": "npx wrangler deploy",
-    "deployedBy": "agent",
-    "note": "assets가 dist라 배포 전 vite build가 반드시 필요하다. 매주 월 05:00 가격 재수집 자동화가 별도로 돈다."
+    "deploy": "",
+    "deployedBy": "workflow",
+    "note": "자체 deploy.yml(npm run deploy:auto)이 빌드·배포한다. 봇 푸시는 그걸 트리거하지 않으므로 방출 뒤 직접 호출한다.",
+    "workflow": "deploy.yml"
   },
   "content": {
     "store": "src/content/posts",

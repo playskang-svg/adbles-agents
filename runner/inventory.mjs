@@ -108,7 +108,12 @@ function release() {
     }
     const applied = git(["apply", "--3way", "--whitespace=nowarn", patchPath]);
     if (applied === null) {
-      git(["checkout", "--", "."]);           // 반쯤 적용된 것을 되돌린다
+      // 이 글이 건드린 파일만 되돌린다. 전체를 되돌리면 같은 회차에 앞서 방출한 글까지 지워진다.
+      for (const f of m.files || []) {
+        git(["reset", "-q", "--", f]);
+        if (git(["ls-files", "--error-unmatch", f]) !== null) git(["checkout", "-q", "--", f]);
+        else if (existsSync(join(WORKSPACE, f))) rmSync(join(WORKSPACE, f));
+      }
       m.blocked = "현재 소스와 충돌 — 맥에서 다시 써야 한다";
       m.blockedAt = new Date().toISOString();
       writeFileSync(mp, JSON.stringify(m, null, 2));
@@ -133,7 +138,24 @@ function release() {
   writeFileSync(join(process.env.RUNNER_TEMP || "/tmp", "released.json"), JSON.stringify(released, null, 2));
 }
 
-const table = { stash, list, release };
+/**
+ * 재고 목표(하루 발행량 × 버퍼 일수)까지 몇 편이 모자라는가.
+ * daily 가 이만큼만 대기열에 넣는다 — 넘치게 넣으면 요금제 한도만 먹고 재고가 썩는다.
+ */
+function need() {
+  const c = s.profile.cadence || {};
+  const perDay = c.perDay || 1, buffer = c.bufferDays || 7;
+  const ready = items().filter((f) => { try { return !JSON.parse(readFileSync(join(INV, f), "utf8")).blocked; } catch { return false; } }).length;
+  const qf = join(WORKSPACE, ".fleet", "queue", "publish.json");
+  const queued = existsSync(qf) ? (JSON.parse(readFileSync(qf, "utf8")).titles || []).length : 0;
+  const want = Math.max(0, Math.min(perDay * buffer - ready - queued, perDay * 3));
+  console.log(`\n  재고 ${ready} · 대기 ${queued} · 목표 ${perDay * buffer} → 이번에 ${want}편 추가\n`);
+  if (ready < perDay * (c.reserveAlarmDays || 2)) console.log(`::warning::재고가 ${ready}편 — ${c.reserveAlarmDays || 2}일치(${perDay * (c.reserveAlarmDays || 2)}편) 아래입니다. 발행이 곧 멈춥니다.`);
+  setOutput("need", String(want));
+  setOutput("ready", String(ready));
+}
+
+const table = { stash, list, release, need };
 (table[process.argv[2]] || (() => {
   console.error(`사용법:
   node inventory.mjs stash   --site <key> [--title "제목"] [--slug s] [--keyword k]

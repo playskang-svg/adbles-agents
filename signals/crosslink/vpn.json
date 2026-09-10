@@ -1,0 +1,74 @@
+{
+  "site": "vpn",
+  "label": "VPN",
+  "domain": "vpn.adbles.com",
+  "repo": "playskang-svg/vpn",
+  "at": "2026-09-10T13:52:32.280Z",
+  "myPages": 71,
+  "matched": 2,
+  "coverage": 0.028,
+  "modes": [
+    "section"
+  ],
+  "maxPerPost": 2,
+  "partners": [
+    {
+      "key": "isatips",
+      "label": "이사팁스",
+      "domain": "isatips.adbles.com",
+      "when": "이사 후 인터넷 이전설치·회선 개통 얘기가 나올 때",
+      "pages": 666
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "when": "다른 생활 주제로 넘어갈 때",
+      "pages": 69
+    },
+    {
+      "key": "japan",
+      "label": "일본여행",
+      "domain": "japan.noluga.com",
+      "when": "해외에서 한국 서비스를 쓰거나 현지 공용 와이파이를 쓰는 얘기가 나올 때",
+      "discoveredBy": "crosslink discover",
+      "evidence": [
+        "trip",
+        "japan",
+        "선택",
+        "policy",
+        "iphone",
+        "setup"
+      ],
+      "pages": 50
+    }
+  ],
+  "pairs": [
+    {
+      "from": "https://vpn.adbles.com/info/china-iphone-vpn-setup-guide/",
+      "slug": "china-iphone-vpn-setup-guide",
+      "to": [
+        {
+          "partner": "japan",
+          "label": "일본여행",
+          "when": "해외에서 한국 서비스를 쓰거나 현지 공용 와이파이를 쓰는 얘기가 나올 때",
+          "url": "https://japan.noluga.com/guide/iphone-japan-esim-setup",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "from": "https://vpn.adbles.com/info/samsung-pay-vpn-payment-fix/",
+      "slug": "samsung-pay-vpn-payment-fix",
+      "to": [
+        {
+          "partner": "adbles",
+          "label": "애드블스 허브",
+          "when": "다른 생활 주제로 넘어갈 때",
+          "url": "https://adbles.com/posts/severance-pay-payment-rules-irp-transfer",
+          "score": 8
+        }
+      ]
+    }
+  ]
+}
