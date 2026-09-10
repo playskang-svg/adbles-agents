@@ -11,7 +11,7 @@
  *   node deploy-fleet.mjs pull-agents [--dry-run]             # ~/dev/Agent 원본 동기화
  *   node deploy-fleet.mjs status                              # 어느 저장소에 무엇이 깔렸는지
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
@@ -99,10 +99,17 @@ function cmdSync() {
   const sites = fleet().sites.filter((s) => !only || s.key === only);
   console.log(`\n▶ 함대 배치${dry ? " (미리보기)" : ""} — ${sites.length}개 사이트\n`);
 
-  for (const s of sites) {
+  for (const s of sites) try {
     const dir = expand(s.localDir);
     if (!existsSync(dir)) { console.log(`  ⚠ ${s.label}: 로컬 폴더 없음 (${s.localDir}) — 건너뜀`); continue; }
     if (!existsSync(join(dir, ".git"))) { console.log(`  ⚠ ${s.label}: git 저장소 아님 — 먼저 초기화 필요`); continue; }
+    try {
+      const up = execFileSync("git", ["--no-optional-locks", "rev-parse", "--verify", "--quiet", "@{u}"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+      execFileSync("git", ["--no-optional-locks", "merge-base", "HEAD", up], { cwd: dir, stdio: "ignore" });
+    } catch {
+      console.log(`  ✖ ${s.label}: 로컬과 원격 이력이 갈라져 있다 — 쓰지 않고 건너뜀`);
+      continue;
+    }
 
     // 남의 미커밋 변경 위에 덮어쓰지 않는다.
     const dirty = execFileSync("git", ["--no-optional-locks", "status", "--porcelain", ".github/workflows"],
@@ -125,7 +132,10 @@ function cmdSync() {
       const t = join(wf, old);
       if (existsSync(t) && readFileSync(t, "utf8").includes("중앙 저장소 템플릿에서 생성")) {
         changed.push(`${old} (폐기)`);
-        if (!dry) execFileSync("git", ["rm", "-q", "--", `.github/workflows/${old}`], { cwd: dir });
+        if (dry) continue;
+        // 커밋된 적 없는 파일이면 git rm 이 실패한다. 한 저장소에서 죽으면 뒤 저장소가 전부 빠진다 — 실제로 겪었다.
+        try { execFileSync("git", ["rm", "-q", "--", `.github/workflows/${old}`], { cwd: dir, stdio: "ignore" }); }
+        catch { unlinkSync(t); }
       }
     }
     // .fleet/state 를 커밋 대상으로 둔다 — 에이전트 산출물이 여기 쌓인다.
@@ -133,6 +143,8 @@ function cmdSync() {
     if (!dry && !existsSync(keep)) { mkdirSync(join(dir, ".fleet", "state"), { recursive: true }); writeFileSync(keep, ""); }
 
     console.log(`  ${changed.length ? "✎" : "·"} ${s.label.padEnd(16)} ${changed.length ? changed.join(", ") : "변경 없음"}`);
+  } catch (e) {
+    console.log(`  ✖ ${s.label}: ${String(e.message).split("\n")[0].slice(0, 160)} — 이 저장소만 건너뛰고 계속한다`);
   }
   console.log(dry ? "\n미리보기였습니다. --dry-run 을 빼면 실제로 씁니다.\n" : "\n배치 완료. 각 저장소에서 커밋·푸시하면 크론이 시작됩니다.\n");
 }
@@ -277,7 +289,107 @@ function cmdPullAgents() {
   console.log(`신규 2종은 이 저장소가 원본이다. 여기서 고치면 링크를 통해 로컬에도 반영된다.\n`);
 }
 
-const table = { render: cmdRender, sync: cmdSync, status: cmdStatus, push: cmdPush, "pull-agents": cmdPullAgents };
+
+/**
+ * 배치 파일을 각 저장소에 올린다 — 사장님의 작업 트리는 건드리지 않는다.
+ *
+ * 예전에는 작업 트리에서 pull --rebase --autostash 뒤 커밋했다. 남이 작업 중인 미커밋 변경까지
+ * autostash 가 챙겨 갔고, 충돌해 되돌아오지 못한 stash 가 세 저장소에 남았다(남의 파일 30건 포함).
+ * 그래서 이제는 원격 최신본으로 별도 worktree 를 만들어 거기서만 커밋·푸시한다.
+ * 로컬 작업 트리는 우리 파일만 원격과 맞춰 둔다.
+ */
+function cmdPushWorktree() {
+  const only = arg("site");
+  const dry = flag("dry-run");
+  const sites = fleet().sites.filter((s) => !only || s.key === only);
+  console.log(`\n▶ 배치 푸시${dry ? " (미리보기)" : ""} — ${sites.length}개 저장소 (worktree 방식)\n`);
+
+  const OURS = [".github/workflows/agents-daily.yml", ".github/workflows/agents-release.yml",
+                ".github/workflows/agents-linkfix.yml", ".fleet/state/.gitkeep",
+                ".github/agents/fleet.agent.md", ".github/agents/fleet-reviewer.agent.md",
+                ".devcontainer/devcontainer.json", ".devcontainer/setup-fleet.sh"];
+  const g = (cwd, args, allowFail = true) => {
+    try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); }
+    catch (e) { if (allowFail) return null; throw e; }
+  };
+
+  let pushed = 0, skipped = 0, failed = 0;
+  for (const s of sites) {
+    const dir = expand(s.localDir);
+    const tag = s.label.padEnd(14);
+    if (!existsSync(join(dir, ".git"))) { console.log(`  · ${tag} git 저장소 아님`); skipped++; continue; }
+    const branch = g(dir, ["rev-parse", "--abbrev-ref", "HEAD"]) || "main";
+    if (g(dir, ["fetch", "-q", "origin", branch]) === null) { console.log(`  ✖ ${tag} fetch 실패`); failed++; continue; }
+    const remote = `origin/${branch}`;
+    if (!g(dir, ["merge-base", "HEAD", remote])) { console.log(`  ✖ ${tag} 로컬과 원격 이력이 갈라져 있다 — 건너뜀`); failed++; continue; }
+
+    // 로컬에 있는 우리 파일 중 원격과 내용이 다른 것, 그리고 원격에 남은 폐기 파일
+    const changes = [];
+    for (const f of OURS) {
+      if (!existsSync(join(dir, f))) continue;
+      const remoteBody = g(dir, ["show", `${remote}:${f}`]);
+      const localBody = readFileSync(join(dir, f), "utf8").replace(/\n$/, "");
+      if (remoteBody === null || remoteBody !== localBody) changes.push({ f, op: remoteBody === null ? "신규" : "갱신" });
+    }
+    for (const old of RETIRED) {
+      const f = `.github/workflows/${old}`;
+      const body = g(dir, ["show", `${remote}:${f}`]);
+      if (body !== null && body.includes("중앙 저장소 템플릿에서 생성")) changes.push({ f, op: "폐기" });
+    }
+    if (!changes.length) { console.log(`  · ${tag} 원격과 같음`); skipped++; continue; }
+    if (dry) { console.log(`  ✎ ${tag} ${changes.map((c) => `${c.f.split("/").pop()}(${c.op})`).join(", ")}`); continue; }
+
+    const wt = join(process.env.TMPDIR || "/tmp", `fleet-wt-${s.key}-${Date.now()}`);
+    try {
+      g(dir, ["worktree", "add", "-q", "--detach", wt, remote], false);
+      for (const c of changes) {
+        if (c.op === "폐기") { g(wt, ["rm", "-q", "--", c.f], false); continue; }
+        mkdirSync(join(wt, c.f, ".."), { recursive: true });
+        writeFileSync(join(wt, c.f), readFileSync(join(dir, c.f)));
+        if (c.f.endsWith(".sh")) execFileSync("chmod", ["+x", join(wt, c.f)]);
+        g(wt, ["add", "--", c.f], false);
+      }
+      const msg = `ci(agents): 함대 워크플로·Codespace 운영관 배치
+
+${changes.map((c) => `- ${c.f} (${c.op})`).join("\n")}
+
+원본: playskang-svg/adbles-agents/templates — 여기서 고치면 다음 배치에 덮어써진다.
+agents-publish(API 키 기반)는 agents-release(재고 방출)로 바뀌었다.
+멈추려면: gh variable set AGENTS_ENABLED -R ${s.repo} -b false
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>`;
+      g(wt, ["-c", "user.name=sgk", "-c", "user.email=playskang@gmail.com", "commit", "-q", "-m", msg], false);
+      // 그사이 누가 먼저 밀었으면 worktree 안에서만 다시 얹는다. 사장님 트리는 안 건드린다.
+      if (g(wt, ["push", "-q", "origin", `HEAD:${branch}`]) === null) {
+        g(wt, ["fetch", "-q", "origin", branch], false);
+        g(wt, ["rebase", "-q", remote], false);
+        g(wt, ["push", "-q", "origin", `HEAD:${branch}`], false);
+      }
+      const sha = g(wt, ["rev-parse", "--short", "HEAD"]);
+      pushed++;
+
+      // 로컬 작업 트리 맞추기 — 우리 파일만. 남의 변경은 그대로 둔다.
+      g(dir, ["fetch", "-q", "origin", branch]);
+      for (const c of changes) {
+        const tracked = g(dir, ["ls-files", "--error-unmatch", c.f]) !== null;
+        if (c.op === "폐기") { if (!existsSync(join(dir, c.f))) g(dir, ["checkout", "-q", "HEAD", "--", c.f]); continue; }
+        if (tracked) g(dir, ["checkout", "-q", "HEAD", "--", c.f]);
+        else if (existsSync(join(dir, c.f))) unlinkSync(join(dir, c.f));
+      }
+      const ahead = Number((g(dir, ["rev-list", "--count", `${remote}..HEAD`]) || "0"));
+      const ff = ahead === 0 ? g(dir, ["merge", "--ff-only", "-q", remote]) : null;
+      console.log(`  ✓ ${tag} ${sha} · ${changes.length}개 파일 · 로컬 ${ff !== null ? "동기화됨" : "원격보다 뒤 (다음 pull 때 반영)"}`);
+    } catch (e) {
+      console.log(`  ✖ ${tag} ${String(e.stderr || e.message).split("\n")[0].slice(0, 160)}`);
+      failed++;
+    } finally {
+      g(dir, ["worktree", "remove", "--force", wt]);
+    }
+  }
+  console.log(`\n푸시 ${pushed} · 같음 ${skipped} · 실패 ${failed}\n`);
+}
+
+const table = { render: cmdRender, sync: cmdSync, status: cmdStatus, push: cmdPushWorktree, "push-legacy": cmdPush, "pull-agents": cmdPullAgents };
 (table[process.argv[2]] || (() => {
   console.error(`사용법:
   node deploy-fleet.mjs render --site <key> [--out <dir>]
