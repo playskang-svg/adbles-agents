@@ -29,6 +29,9 @@ function loadProfile(key) {
 
 const UA = "Mozilla/5.0 (compatible; adbles-linkfix/1.0; +https://adbles.com/bot)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// 상대 서버가 밀리기 시작하면 내가 원인이다. 전역 간격을 늘려 물러선다.
+let transientHits = 0;
+const paced = (base) => base + Math.min(transientHits, 20) * 150;
 
 /** 리다이렉트를 손으로 따라간다 — 체인 길이를 재려면 자동 추적을 꺼야 한다. */
 async function probe(url, { method = "GET", maxHops = 5, accept = "html" } = {}) {
@@ -61,13 +64,22 @@ async function probe(url, { method = "GET", maxHops = 5, accept = "html" } = {})
  * 링크가 정말 죽었는지 확인한다. HEAD 한 번으로 판정하면 오탐이 난다 —
  * HEAD를 405로 막는 서버, 봇을 403으로 막는 서버, 그냥 한 번 끊긴 연결이 전부 섞여 들어온다.
  */
+const TRANSIENT = [0, 429, 500, 502, 503, 504];   // 지금 안 되는 것 — 다음 회차에 다시 본다
+const BOT_BLOCK = [401, 403, 405];                 // 봇 차단 — 링크는 살아 있다
+
 async function verify(url) {
   let r = await probe(url, { method: "HEAD" });
-  if (r.status === 0 || [401, 403, 405, 429, 500, 503].includes(r.status)) r = await probe(url, { method: "GET" });
-  if (r.status === 0) { await sleep(800); r = await probe(url, { method: "GET" }); }
-  // 403·429·401은 봇 차단이지 죽은 링크가 아니다. 0은 확인 실패이지 죽음이 아니다.
-  const dead = r.status >= 400 && ![401, 403, 429].includes(r.status);
-  return { status: r.status, error: r.error || null, dead, chain: r.chain };
+  if (TRANSIENT.includes(r.status) || BOT_BLOCK.includes(r.status)) r = await probe(url, { method: "GET" });
+  // 5xx·타임아웃은 물러서서 다시 본다. 내 크롤러가 상대를 밀어붙인 결과일 때가 많다.
+  for (const backoff of [1500, 5000]) {
+    if (!TRANSIENT.includes(r.status)) break;
+    transientHits++;
+    await sleep(backoff);
+    r = await probe(url, { method: "GET" });
+  }
+  // 죽은 링크는 4xx다. 5xx는 서버가 지금 못 버티는 것이지 그 주소가 없는 게 아니다.
+  const dead = r.status >= 400 && r.status < 500 && !BOT_BLOCK.includes(r.status) && r.status !== 429;
+  return { status: r.status, error: r.error || null, dead, transient: TRANSIENT.includes(r.status), chain: r.chain };
 }
 
 /** href 안의 HTML 엔티티를 푼다. `&amp;`를 그대로 두고 요청하면 멀쩡한 링크가 죽은 것으로 잡힌다. */
@@ -134,7 +146,7 @@ async function scan() {
   const base = `https://${prof.domain}`;
   const maxPages = Number(arg("max", prof.linkfix?.maxPages ?? 200));
   const checkExternal = !flag("no-external") && (prof.linkfix?.checkExternal ?? true);
-  const delay = Number(arg("delay", 250));
+  const delay = Number(arg("delay", 600));
 
   console.log(`\n▶ linkfix scan — ${prof.label} (${base})`);
   console.log(`  최대 ${maxPages}쪽 · 외부링크 ${checkExternal ? "검사" : "건너뜀"}\n`);
@@ -179,7 +191,7 @@ async function scan() {
     seen.set(norm, r.status);
     pages++;
     process.stdout.write(`\r  크롤 ${pages}/${maxPages} — ${norm.slice(0, 70)}`.padEnd(90));
-    await sleep(delay);
+    await sleep(paced(delay));
 
     if (!r.ok) {
       add("high", "page-dead", norm, { status: r.status, error: r.error || null, note: "사이트맵이나 내부 링크가 가리키는데 열리지 않는다" });
@@ -239,7 +251,7 @@ async function scan() {
       if (internal) {
         inboundCount.set(target, (inboundCount.get(target) || 0) + 1);
         if (!visited.has(target) && !queue.includes(target) && pages + queue.length < maxPages * 2) queue.push(l.abs);
-        if (seen.has(target) && seen.get(target) >= 400) {
+        if (seen.has(target) && seen.get(target) >= 400 && seen.get(target) < 500) {
           add(l.nav ? "critical" : "high", l.nav ? "dead-menu-link" : "dead-internal-link", norm,
               { href: l.raw, target, status: seen.get(target), text: l.text, nav: l.nav,
                 note: l.nav ? "메뉴 항목이 열리지 않는다" : "본문 내부 링크가 깨졌다" });
@@ -251,16 +263,16 @@ async function scan() {
     }
   }
   process.stdout.write("\r".padEnd(92) + "\r");
-  console.log(`  크롤 완료 ${pages}쪽\n`);
+  console.log(`  크롤 완료 ${pages}쪽${transientHits ? ` (일시적 오류 ${transientHits}회 — 간격을 ${paced(delay)}ms로 늘렸습니다)` : ""}\n`);
 
   // 4) 큐에 남아 있던 내부 링크 중 아직 상태를 모르는 것을 마저 확인
   for (const [target] of inboundCount) {
     if (seen.has(target)) continue;
     const r = await verify(target);
     seen.set(target, r.status);
-    if (r.dead) add("high", "dead-internal-link", target, { status: r.status, note: "내부 링크 대상이 열리지 않는다" });
-    else if (r.status === 0) add("low", "internal-unreachable", target, { error: r.error, note: "응답이 없었다. 일시적일 수 있어 다음 회차에 다시 본다" });
-    await sleep(delay);
+    if (r.dead) add("high", "dead-internal-link", target, { status: r.status, note: "내부 링크 대상이 404다" });
+    else if (r.transient) add("low", "internal-unreachable", target, { status: r.status, error: r.error, note: `${r.status || "응답없음"} — 서버가 일시적으로 못 받는 상태다. 다음 회차에 다시 본다` });
+    await sleep(paced(delay));
   }
 
   // 5) 외부 링크 — 죽었는지만 본다. 자동 수정 대상이 아니다.
@@ -274,10 +286,10 @@ async function scan() {
       if (r.dead) {
         add(refs.some((x) => x.nav) ? "high" : "medium", "dead-external-link", refs[0].page,
             { href: target, status: r.status, refs: refs.length, text: refs[0].text, note: "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다" });
-      } else if (r.status === 0) {
-        add("low", "external-unreachable", refs[0].page, { href: target, error: r.error, note: "응답이 없다. 일시적일 수 있으니 다음 회차에 다시 본다" });
+      } else if (r.transient) {
+        add("low", "external-unreachable", refs[0].page, { href: target, status: r.status, error: r.error, note: `${r.status || "응답없음"} — 일시적일 수 있어 다음 회차에 다시 본다` });
       }
-      await sleep(delay);
+      await sleep(paced(delay));
     }
     process.stdout.write("\r".padEnd(42) + "\r");
   }

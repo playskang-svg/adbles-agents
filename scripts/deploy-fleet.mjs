@@ -7,6 +7,7 @@
  *
  *   node deploy-fleet.mjs render --site <key> [--out <dir>]   # 파일만 생성 (미리보기)
  *   node deploy-fleet.mjs sync   [--site <key>] [--dry-run]   # 로컬 저장소에 반영
+ *   node deploy-fleet.mjs push   [--site <key>] [--dry-run]   # 각 저장소에 커밋·푸시
  *   node deploy-fleet.mjs status                              # 어느 저장소에 무엇이 깔렸는지
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
@@ -128,7 +129,83 @@ function cmdStatus() {
   console.log();
 }
 
-const table = { render: cmdRender, sync: cmdSync, status: cmdStatus };
+/**
+ * 배치한 워크플로를 각 저장소에 올린다.
+ *
+ * 우리 파일만 스테이징한다 — `git add -A` 를 돌리면 상대가 진행 중인 작업이
+ * 같이 올라간다. 크론은 기본 브랜치에 있어야 돌기 때문에 main으로 나간다.
+ */
+function cmdPush() {
+  const only = arg("site");
+  const dry = flag("dry-run");
+  const sites = fleet().sites.filter((s) => !only || s.key === only);
+  console.log(`\n▶ 워크플로 푸시${dry ? " (미리보기)" : ""} — ${sites.length}개 저장소\n`);
+
+  const git = (dir, args, allowFail = true) => {
+    try { return execFileSync("git", ["--no-optional-locks", ...args], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); }
+    catch (e) { if (allowFail) return null; throw e; }
+  };
+
+  let pushed = 0, skipped = 0, failed = 0;
+  for (const s of sites) {
+    const dir = expand(s.localDir);
+    const tag = s.label.padEnd(14);
+    if (!existsSync(join(dir, ".git"))) { console.log(`  · ${tag} git 저장소 아님 — 건너뜀`); skipped++; continue; }
+
+    const ours = [".github/workflows/agents-daily.yml", ".github/workflows/agents-publish.yml",
+                  ".github/workflows/agents-linkfix.yml", ".fleet/state/.gitkeep"]
+      .filter((f) => existsSync(join(dir, f)));
+
+    // 우리 파일 중 실제로 변경된 것만 본다.
+    const status = git(dir, ["status", "--porcelain", "--", ...ours]) || "";
+    if (!status) { console.log(`  · ${tag} 변경 없음`); skipped++; continue; }
+
+    // 남의 미커밋 변경이 있으면 알리되, 우리 파일만 스테이징하므로 함께 올라가지 않는다.
+    const otherDirty = (git(dir, ["status", "--porcelain"]) || "").split("\n")
+      .filter((l) => l && !ours.some((f) => l.includes(f)));
+    if (otherDirty.length) console.log(`  ⚠ ${tag} 다른 미커밋 변경 ${otherDirty.length}건 — 그대로 둡니다`);
+
+    if (dry) { console.log(`  ✎ ${tag} ${status.split("\n").length}개 파일 (미리보기)`); continue; }
+
+    // 규칙: 작업 시작할 때 pull 먼저. 단, 이력이 갈라져 있으면 절대 리베이스하지 않는다 —
+    // 공통 조상이 없는 저장소에서 pull --rebase 를 돌리면 전 파일이 충돌하고,
+    // abort 하면 스테이징한 것까지 날아간다. 실제로 한 번 겪었다.
+    git(dir, ["fetch", "origin"]);
+    const branch = git(dir, ["rev-parse", "--abbrev-ref", "HEAD"]) || "main";
+    const upstream = `origin/${branch}`;
+    if (git(dir, ["rev-parse", "--verify", "--quiet", upstream])) {
+      if (!git(dir, ["merge-base", branch, upstream])) {
+        console.log(`  ✖ ${tag} 로컬과 ${upstream} 의 이력이 갈라져 있다 (공통 조상 없음) — 건너뜁니다`);
+        console.log(`      어느 쪽이 정본인지 정한 뒤 수동으로 정리해야 합니다.`);
+        failed++; continue;
+      }
+      const [ahead, behind] = (git(dir, ["rev-list", "--left-right", "--count", `${branch}...${upstream}`]) || "0\t0").split(/\s+/);
+      if (Number(behind) > 0) git(dir, ["pull", "--rebase", "--autostash", "origin", branch]);
+    }
+    git(dir, ["add", "--", ...ours]);
+    if (!git(dir, ["diff", "--cached", "--name-only"])) { console.log(`  · ${tag} 스테이징된 변경 없음`); skipped++; continue; }
+
+    const msg = `ci(agents): 함대 자동화 워크플로 배치
+
+${s.label} 저장소에 SEO·발행·링크점검 에이전트를 파견한다.
+워크플로 원본은 playskang-svg/adbles-agents/templates/workflows 에 있다 —
+이 파일을 직접 고치면 다음 sync 에 덮어써진다.
+
+멈추려면: gh variable set AGENTS_ENABLED -R ${s.repo} -b false
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>`;
+
+    if (git(dir, ["-c", "user.name=sgk", "-c", "user.email=playskang@gmail.com", "commit", "-m", msg]) === null) {
+      console.log(`  ✖ ${tag} 커밋 실패`); failed++; continue;
+    }
+    if (git(dir, ["push"]) === null) { console.log(`  ✖ ${tag} 푸시 실패`); failed++; continue; }
+    console.log(`  ✓ ${tag} ${s.repo}`);
+    pushed++;
+  }
+  console.log(`\n푸시 ${pushed} · 건너뜀 ${skipped} · 실패 ${failed}\n`);
+}
+
+const table = { render: cmdRender, sync: cmdSync, status: cmdStatus, push: cmdPush };
 (table[process.argv[2]] || (() => {
   console.error(`사용법:
   node deploy-fleet.mjs render --site <key> [--out <dir>]

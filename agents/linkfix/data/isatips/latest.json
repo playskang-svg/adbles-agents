@@ -3,19 +3,482 @@
   "label": "이사팁스 (이사준비백서)",
   "domain": "isatips.adbles.com",
   "repo": "playskang-svg/isatipsadbles",
-  "scannedAt": "2026-09-10T03:16:44.422Z",
-  "pagesCrawled": 40,
+  "scannedAt": "2026-09-10T03:28:15.585Z",
+  "pagesCrawled": 12,
   "sitemapUrls": 665,
-  "externalChecked": 24,
+  "externalChecked": 5,
   "summary": {
-    "low": 3
+    "high": 66,
+    "low": 2
   },
   "findings": [
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/repair-keyword-078-interior-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/repair-keyword-082-interior-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/repair-keyword-103-automatic-glass-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/repair-keyword-115-custom-door-install",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/repair-keyword-130-interior-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/repair-keyword-143-entrance-steel-gate",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/repair-keyword-145-interior-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/repair-keyword-167-sliding-middle-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-011-moving-quote",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-022-aircon-install",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-031-moving-quote",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-042-aircon-install",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-043-repair",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-045-studio-move",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-047-aircon-install",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-054-apartment-move",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/suwon-jangan-jeongja-2-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/suwon-paldal-ingye-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/suwon-yeongtong-maetan-3-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-ganghwa-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-bupyeong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-cheongcheon-2-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-ara-1-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-ganghwa-buleunmyeon-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-ganghwa-yangdomyeon-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-ongjin-deokjeokmyeon-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-jemulpo-songhyeon3dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-yeongjong-yeongjong2dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-yeongjong-unseo1dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-yeongjong-unseo2dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-michuhol-sungui2dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-michuhol-sungui4dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-michuhol-yonghyeon2dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-michuhol-dohwa2-3dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-michuhol-juan1dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-michuhol-juan2dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-yeonsu-okryeon1dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-yeonsu-songdo1dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-namdong-jangsuseochangdong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-bupyeong-bupyeong2dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-bupyeong-sangok4dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-bupyeong-sipjeong2dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-gyeyang-jakjeon2dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-gyeyang-gyeyang3dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-seohae-yeonhuidong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-seohae-gajeong1dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-seohae-gajwa3dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/incheon-geomdan-wondangdong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/cheongna-hanyang-sujain-lakeblue-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/cheonan-dongnam-jungang-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/cheonan-dongnam-sinbang-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/cheonan-seobuk-seongjeong-2-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/cheonan-seobuk-ssangyong-2-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/cheonan-seobuk-buldang-1-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/cheonan-seobuk-buldang-2-dong-moving",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-001-door-hole",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-035-custom-glass-mirror",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-142-entrance-steel-gate",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-104-entrance-steel-gate",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-017-bathroom-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-062-sliding-middle-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-082-interior-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-119-entrance-steel-gate",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-123-entrance-steel-gate",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-149-entrance-steel-gate",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "dead-internal-link",
+      "page": "https://isatips.adbles.com/articles/regional-repair-015-interior-door",
+      "status": 503,
+      "note": "내부 링크 대상이 열리지 않는다"
+    },
     {
       "severity": "low",
       "kind": "external-unreachable",
       "page": "https://isatips.adbles.com/articles/moving-preparation-checklist",
-      "href": "https://www.kca.go.kr/home/sub.do?menukey=4005&amp;mode=view&amp;no=1000120619",
+      "href": "https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1000120619",
       "error": "fetch failed",
       "note": "응답이 없다. 일시적일 수 있으니 다음 회차에 다시 본다"
     },
@@ -23,15 +486,7 @@
       "severity": "low",
       "kind": "external-unreachable",
       "page": "https://isatips.adbles.com/articles/moving-company-quote-comparison",
-      "href": "https://www.kca.go.kr/home/sub.do?menukey=4005&amp;mode=view&amp;no=1004458186",
-      "error": "fetch failed",
-      "note": "응답이 없다. 일시적일 수 있으니 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://isatips.adbles.com/articles/gyeonggi-002-aircon-install",
-      "href": "https://www.kca.go.kr/odr/bj/br/osBjDecisionExamDetW.do?brdId=00000007&amp;dataStts=Y&amp;seq=1001243735",
+      "href": "https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1004458186",
       "error": "fetch failed",
       "note": "응답이 없다. 일시적일 수 있으니 다음 회차에 다시 본다"
     }
