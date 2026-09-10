@@ -1,0 +1,27 @@
+{
+  "name": "{{LABEL}} · 함대",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "{{AGENTS_REPO}}": { "permissions": { "contents": "read" } }
+      }
+    },
+    "vscode": {
+      "extensions": ["GitHub.copilot", "GitHub.copilot-chat"]
+    }
+  },
+
+  "containerEnv": {
+    "SITE_KEY": "{{SITE_KEY}}",
+    "SITE_DIR": "${containerWorkspaceFolder}",
+    "AGENTS_REPO": "{{AGENTS_REPO}}",
+    "AGENTS_DIR": "${containerWorkspaceFolder}/_agents",
+    "AGENT_STATE_DIR": "${containerWorkspaceFolder}/.fleet/state",
+    "FLEET_EXECUTOR": "copilot-codespace"
+  },
+
+  "postCreateCommand": "bash .devcontainer/setup-fleet.sh",
+  "postStartCommand": "bash .devcontainer/setup-fleet.sh --update"
+}

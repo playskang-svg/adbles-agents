@@ -37,7 +37,9 @@ function resolveSite(key) {
   const norm = (s) => String(s).replace(/\s/g, "").toLowerCase();
   for (const [k, v] of Object.entries(rc.sites)) {
     if (k === key || norm(v.domain) === norm(key) || v.aliases?.some((a) => norm(a) === norm(key))) {
-      const dir = expand(v.dir);
+      // Codespace·Actions 에는 ~/dev/<폴더> 가 없다. 지금 체크아웃된 저장소가 그 사이트면
+      // SITE_DIR 로 넘겨받는다 — 없으면 기존 글을 0건으로 보고 중복 검사가 통째로 빠진다.
+      const dir = process.env.SITE_DIR && process.env.SITE_KEY === k ? process.env.SITE_DIR : expand(v.dir);
       return { key: k, ...v, dir, exists: existsSync(dir) };
     }
   }
@@ -45,7 +47,64 @@ function resolveSite(key) {
 }
 
 /** 사이트의 기존 글 제목·슬러그를 모은다. 중복 판정의 기준이다. */
+/**
+ * 사이트의 기존 글 제목·슬러그를 모은다.
+ * 사이트마다 저장 형식이 다르다 — lib/*articles*.ts(이사팁스), src/content/posts(뉴트리핏),
+ * content/*.mjs(가전), public/articles/*.html(천안) 등. 한 형식만 보면 나머지 사이트는
+ * 기존 글이 0건으로 잡혀 중복 검사가 무력해진다.
+ */
 function existingArticles(dir) {
+  const out = [...existingFromLib(dir)];
+  const seen = new Set(out.map((a) => a.slug));
+  for (const a of existingFromContentDirs(dir)) {
+    if (a.slug && seen.has(a.slug)) continue;
+    if (a.slug) seen.add(a.slug);
+    out.push(a);
+  }
+  return out;
+}
+
+const CONTENT_DIRS = ["src/content", "content", "public/articles", "app/articles", "info/src/content", "src/data", "posts", "articles"];
+const SKIP = new Set(["node_modules", "dist", "build", ".git", ".next", ".fleet", "_agents"]);
+
+function existingFromContentDirs(dir) {
+  const out = [];
+  const idOnly = [];
+  const walk = (d, depth) => {
+    if (depth > 3 || !existsSync(d)) return;
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      if (e.name.startsWith(".") || SKIP.has(e.name)) continue;
+      const full = join(d, e.name);
+      if (e.isDirectory()) { walk(full, depth + 1); continue; }
+      const m = e.name.match(/^(.+)\.(ts|tsx|mjs|js|json|md|mdx|html)$/);
+      if (!m) continue;
+      let src;
+      try { src = readFileSync(full, "utf8"); } catch { continue; }
+      const found = [...src.matchAll(/["']?slug["']?\s*:\s*["'`]([^"'`]+)["'`]/g)].map((x) => x[1]);
+      const titles = [...src.matchAll(/["']?title["']?\s*:\s*["'`]([^"'`]{4,})["'`]/g)].map((x) => x[1]);
+      // 품종 DB 처럼 글 단위가 slug 대신 id 인 사이트(펫피디아). slug 가 없을 때만 본다 —
+      // id 는 흔한 키라 slug 가 있는 파일에서까지 세면 엉뚱한 것이 글로 잡힌다.
+      const ids = found.length ? [] : [...src.matchAll(/^\s*id\s*:\s*["'`]([a-z0-9][a-z0-9-]{2,})["'`]/gim)].map((x) => x[1]);
+      const names = [...src.matchAll(/^\s*name\s*:\s*["'`]([^"'`]{2,})["'`]/gm)].map((x) => x[1]);
+      if (found.length) {
+        found.forEach((slug, i) => out.push({ slug, title: titles[i], file: e.name }));
+      } else if (ids.length) {
+        ids.forEach((slug, i) => idOnly.push({ slug, title: names[i] ?? titles[i], file: e.name }));
+      } else if (/\.(md|mdx|html)$/.test(e.name) || /posts?|articles?|guides?/.test(d)) {
+        // 파일 하나가 글 하나인 사이트 — 파일명이 곧 슬러그다.
+        const title = (src.match(/^title:\s*["']?(.+?)["']?\s*$/m) || src.match(/<title>([^<]+)<\/title>/i) || src.match(/^#\s+(.+)$/m) || titles)[1] ?? titles[0];
+        out.push({ slug: m[1], title, file: e.name });
+      }
+    }
+  };
+  for (const sub of CONTENT_DIRS) walk(join(dir, sub), 0);
+  // id 는 흔한 키다. 성분·상품 데이터의 id 까지 글로 세면 "마그네슘" 성분 때문에
+  // "마그네슘 효능" 키워드가 중복으로 잘못 걸러진다. 글이 slug 로 하나도 안 잡히는
+  // 사이트(품종 DB 형 — 펫피디아)에서만 id 를 글로 본다.
+  return out.length ? out : idOnly;
+}
+
+function existingFromLib(dir) {
   const libDir = join(dir, "lib");
   if (!existsSync(libDir)) return [];
   const out = [];

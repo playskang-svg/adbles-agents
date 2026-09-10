@@ -28,6 +28,7 @@ jobs:
       SITE_KEY: {{SITE_KEY}}
       AGENTS_DIR: ${{ github.workspace }}/_agents
       AGENT_STATE_DIR: ${{ github.workspace }}/.fleet/state
+      SITE_DIR: ${{ github.workspace }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4

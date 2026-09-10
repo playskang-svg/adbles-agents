@@ -49,12 +49,15 @@ if (stage === "publish") {
   const inv = join(WORKSPACE, ".fleet", "inventory");
   const n = existsSync(inv) ? readdirSync(inv).filter((f) => f.endsWith(".json")).length : 0;
   subject = `chore(inventory): ${s.label} 발행 재고 적재`;
-  body.push(`맥에서 미리 써둔 글을 재고에 넣었다. 현재 재고 ${n}건.`);
+  body.push(`미리 써둔 글을 재고에 넣었다. 현재 재고 ${n}건.`);
   body.push("발행은 agents-release 워크플로가 하루치씩 꺼내서 한다.");
 } else if (stage === "affiliate") {
   subject = `chore(affiliate): ${s.label} 제휴링크 갱신`;
   body.push("품절·단종 상품 교체, 제휴링크 없던 글에 매핑 추가.");
   body.push("가격·재고 단정 표현은 조건 표현으로 바꾼다 — 다음 주에 거짓이 되는 문장을 남기지 않는다.");
+} else if (stage === "crosslink") {
+  subject = `feat(links): ${s.label} 우리 사이트 간 연결`;
+  body.push("crosslink 계획에 따라 본문 인라인·하단 임베딩·연관 사이트 섹션으로 연결했다.");
 } else if (stage === "linkfix") {
   const lf = join(stateDir("linkfix", s.key), "latest.json");
   const r = existsSync(lf) ? JSON.parse(readFileSync(lf, "utf8")) : null;
@@ -70,7 +73,10 @@ if (stage === "publish") {
 body.push("");
 body.push(`실행: ${process.env.GITHUB_SERVER_URL || "https://github.com"}/${process.env.GITHUB_REPOSITORY || s.repo}/actions/runs/${process.env.GITHUB_RUN_ID || "local"}`);
 body.push("");
-body.push("Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>");
+// 누가 썼는지 정직하게 남긴다 — Codespace 의 Copilot 이 쓴 커밋에 Claude 서명을 달지 않는다.
+const EXECUTOR = process.env.FLEET_EXECUTOR || (process.env.GITHUB_ACTIONS ? "github-actions" : "claude-local");
+body.push(`실행자: ${EXECUTOR}`);
+if (EXECUTOR === "claude-local") body.push("Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>");
 
 sh(["commit", "-m", subject, "-m", body.join("\n")]);
 
