@@ -1,0 +1,997 @@
+{
+  "at": "2026-09-11T05:31:36.645Z",
+  "rows": [
+    {
+      "key": "isatips",
+      "label": "이사팁스",
+      "domain": "isatips.adbles.com",
+      "repo": "playskang-svg/isatipsadbles",
+      "checkedAt": "2026-09-11T05:31:21.711Z",
+      "health": "정지",
+      "blockers": [
+        "사이트가 열리지 않는다 — https://isatips.adbles.com → 403",
+        "agents-publish (이사팁스) 마지막 실행 실패 (1일 전)",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 403,
+          "ok": false
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [
+        {
+          "name": "agents-release (이사팁스)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        },
+        {
+          "name": "agents-linkfix (이사팁스)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        },
+        {
+          "name": "agents-daily (이사팁스)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        },
+        {
+          "name": "agents-publish (이사팁스)",
+          "last": "failure",
+          "days": 1,
+          "recentFailures": 1
+        }
+      ],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "정상",
+          "days": 0,
+          "note": "마지막 산출물 0일 전"
+        }
+      ],
+      "linkfix": {
+        "at": "2026-09-10T03:44:16.343Z",
+        "pages": 12,
+        "summary": {
+          "low": 2
+        },
+        "top": [
+          {
+            "severity": "low",
+            "kind": "external-unreachable",
+            "page": "https://isatips.adbles.com/articles/moving-preparation-checklist",
+            "href": "https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1000120619",
+            "status": 0,
+            "error": "fetch failed",
+            "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+          },
+          {
+            "severity": "low",
+            "kind": "external-unreachable",
+            "page": "https://isatips.adbles.com/articles/moving-company-quote-comparison",
+            "href": "https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1004458186",
+            "status": 0,
+            "error": "fetch failed",
+            "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+          }
+        ]
+      },
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 6,
+        "target": 2
+      }
+    },
+    {
+      "key": "japan",
+      "label": "일본여행",
+      "domain": "japan.noluga.com",
+      "repo": "playskang-svg/japantravelsite",
+      "checkedAt": "2026-09-11T05:31:22.682Z",
+      "health": "정지",
+      "blockers": [
+        "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-publish 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다",
+        "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 0,
+        "target": 2
+      }
+    },
+    {
+      "key": "vpn",
+      "label": "VPN",
+      "domain": "vpn.adbles.com",
+      "repo": "playskang-svg/vpn",
+      "checkedAt": "2026-09-11T05:31:24.526Z",
+      "health": "정지",
+      "blockers": [
+        "agents-publish (VPN) 마지막 실행 실패 (1일 전)",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [
+        {
+          "name": "agents-release (VPN)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        },
+        {
+          "name": "agents-linkfix (VPN)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        },
+        {
+          "name": "agents-daily (VPN)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        },
+        {
+          "name": "agents-publish (VPN)",
+          "last": "failure",
+          "days": 1,
+          "recentFailures": 1
+        }
+      ],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 52,
+        "target": 2
+      }
+    },
+    {
+      "key": "chonan",
+      "label": "천안 동남구",
+      "domain": "chonan-dongnamgu.noluga.com",
+      "repo": "playskang-svg/chonan-dongnamgu",
+      "checkedAt": "2026-09-11T05:31:25.297Z",
+      "health": "정지",
+      "blockers": [
+        "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-publish 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다",
+        "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 0,
+        "target": 2
+      }
+    },
+    {
+      "key": "choan",
+      "label": "천안놀러가",
+      "domain": "cheonan.noluga.com",
+      "repo": "playskang-svg/cheonan-noluga",
+      "checkedAt": "2026-09-11T05:31:26.169Z",
+      "health": "정지",
+      "blockers": [
+        "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-publish 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다",
+        "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 0,
+        "target": 2
+      }
+    },
+    {
+      "key": "batterycall",
+      "label": "배터리콜",
+      "domain": "batterycall.kr",
+      "repo": "playskang-svg/baro-battery",
+      "checkedAt": "2026-09-11T05:31:27.881Z",
+      "health": "정지",
+      "blockers": [
+        "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-publish 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 4,
+        "target": 2
+      }
+    },
+    {
+      "key": "nutrifit",
+      "label": "뉴트리핏",
+      "domain": "nutrifit.kr",
+      "repo": "playskang-svg/nutrifit",
+      "checkedAt": "2026-09-11T05:31:29.474Z",
+      "health": "정지",
+      "blockers": [
+        "agents-publish (뉴트리핑) 마지막 실행 실패 (1일 전)",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [
+        {
+          "name": "agents-release (뉴트리핏)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        },
+        {
+          "name": "agents-linkfix (뉴트리핏)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        },
+        {
+          "name": "agents-daily (뉴트리핏)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        },
+        {
+          "name": "agents-publish (뉴트리핑)",
+          "last": "failure",
+          "days": 1,
+          "recentFailures": 1
+        }
+      ],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "정상",
+          "days": 0,
+          "note": "마지막 산출물 0일 전"
+        }
+      ],
+      "linkfix": {
+        "at": "2026-09-10T03:06:35.686Z",
+        "pages": 8,
+        "summary": {
+          "medium": 1
+        },
+        "top": [
+          {
+            "severity": "medium",
+            "kind": "no-semantic-nav",
+            "page": "https://nutrifit.kr",
+            "links": 24,
+            "note": "nav/header/footer도 role=navigation도 없다. 링크는 있으나 메뉴 구조를 기계가 못 읽는다"
+          }
+        ]
+      },
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 13,
+        "target": 2
+      }
+    },
+    {
+      "key": "gajun",
+      "label": "가전비교연구소",
+      "domain": "gajun.kr",
+      "repo": "playskang-svg/gajun-onesearch",
+      "checkedAt": "2026-09-11T05:31:30.865Z",
+      "health": "정지",
+      "blockers": [
+        "agents-publish (가전비교연구소) 마지막 실행 실패 (1일 전)",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [
+        {
+          "name": "agents-release (가전비교연구소)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        },
+        {
+          "name": "agents-linkfix (가전비교연구소)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        },
+        {
+          "name": "agents-daily (가전비교연구소)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        },
+        {
+          "name": "agents-publish (가전비교연구소)",
+          "last": "failure",
+          "days": 1,
+          "recentFailures": 1
+        }
+      ],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 8,
+        "target": 2
+      }
+    },
+    {
+      "key": "petpedia",
+      "label": "펫피디아",
+      "domain": "pet.tipspedia.kr",
+      "repo": "playskang-svg/pet-tipspedia",
+      "checkedAt": "2026-09-11T05:31:31.773Z",
+      "health": "정지",
+      "blockers": [
+        "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-publish 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다",
+        "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "NAVER_AD_API_KEY",
+          "NAVER_AD_SECRET_KEY",
+          "NAVER_AD_CUSTOMER_ID",
+          "ANTHROPIC_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 0,
+        "target": 2
+      }
+    },
+    {
+      "key": "adbles",
+      "label": "애드블스 허브",
+      "domain": "adbles.com",
+      "repo": "psaksg-debug/teogisa",
+      "checkedAt": "2026-09-11T05:31:34.903Z",
+      "health": "정지",
+      "blockers": [
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [
+        {
+          "name": "agents-linkfix (애드블스 허브)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        }
+      ],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": null
+    },
+    {
+      "key": "funnytest",
+      "label": "퍼니테스트",
+      "domain": "funnytest.noluga.com",
+      "repo": "playskang-svg/funnytest",
+      "checkedAt": "2026-09-11T05:31:35.484Z",
+      "health": "정지",
+      "blockers": [
+        "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": null
+    },
+    {
+      "key": "suriwiki",
+      "label": "수리위키",
+      "domain": "suriwiki.com",
+      "repo": "playskang-svg/rsuri",
+      "checkedAt": "2026-09-11T05:31:36.645Z",
+      "health": "정지",
+      "blockers": [
+        "사이트가 열리지 않는다 — https://suriwiki.com → 403",
+        "시크릿 미등록: AGENTS_DEPLOY_KEY, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
+      ],
+      "warnings": [],
+      "live": {
+        "home": {
+          "status": 403,
+          "ok": false
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [
+        {
+          "name": "agents-linkfix (수리위키)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 1
+        }
+      ],
+      "secrets": {
+        "missing": [
+          "AGENTS_DEPLOY_KEY",
+          "GOOGLE_SA_KEY"
+        ],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "linkfix",
+          "state": "정상",
+          "days": 0,
+          "note": "마지막 산출물 0일 전"
+        }
+      ],
+      "linkfix": {
+        "at": "2026-09-10T05:41:23.723Z",
+        "pages": 25,
+        "summary": {
+          "medium": 1,
+          "low": 1
+        },
+        "top": [
+          {
+            "severity": "medium",
+            "kind": "dead-anchor",
+            "scope": "site-wide",
+            "page": "https://suriwiki.com (전역)",
+            "occurrences": 219,
+            "pages": 25,
+            "hrefs": [
+              "#process",
+              "#cases",
+              "#services"
+            ],
+            "examples": [
+              {
+                "page": "https://suriwiki.com",
+                "href": "#process",
+                "text": "진행 과정",
+                "nav": true
+              },
+              {
+                "page": "https://suriwiki.com",
+                "href": "#process",
+                "text": "진행 과정",
+                "nav": true
+              },
+              {
+                "page": "https://suriwiki.com",
+                "href": "#process",
+                "text": "진행 과정",
+                "nav": true
+              }
+            ],
+            "note": "25쪽 219건에 같은 결함이 있다. 페이지마다 고칠 문제가 아니라 공통 컴포넌트·레이아웃 한 곳의 문제다."
+          },
+          {
+            "severity": "low",
+            "kind": "no-canonical",
+            "scope": "site-wide",
+            "page": "https://suriwiki.com (전역)",
+            "occurrences": 24,
+            "pages": 24,
+            "hrefs": [],
+            "examples": [
+              {
+                "page": "https://suriwiki.com",
+                "href": null,
+                "text": null,
+                "nav": false
+              },
+              {
+                "page": "https://suriwiki.com/sink-drain-set-repair",
+                "href": null,
+                "text": null,
+                "nav": false
+              },
+              {
+                "page": "https://suriwiki.com/sink-faucet-leak-repair",
+                "href": null,
+                "text": null,
+                "nav": false
+              }
+            ],
+            "note": "24쪽 24건에 같은 결함이 있다. 페이지마다 고칠 문제가 아니라 공통 컴포넌트·레이아웃 한 곳의 문제다."
+          }
+        ]
+      },
+      "cadence": null
+    }
+  ]
+}
