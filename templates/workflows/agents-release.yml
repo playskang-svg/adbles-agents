@@ -1,12 +1,19 @@
-# ⚠ 중앙 저장소 템플릿에서 생성됩니다. 여기서 고치지 마세요.
+#  중앙 저장소 템플릿에서 생성됩니다. 여기서 고치지 마세요.
 #
 # 재고 방출 — 맥이나 Codespace 가 미리 써둔 글을 하루 {{PER_DAY}}번에 나눠 한 편씩 내보낸다.
 # 몰아 쓴 글을 한 번에 내보내면 발행이 뭉치고 그다음이 빈다. 검색엔진은 꾸준한 쪽을 좋아한다.
 #
 # 방출 → 빌드 → 커밋 → 배포 → 라이브 검증 → 색인. 검증에 실패하면 되돌리고 그 글은 막음 표시한다.
+#
+# 재고가 0건이어도 배포는 막지 않는다 — 재고는 "새 글을 낼지"만 결정한다.
+# main 에 직접 커밋이 올라오거나(push) force_deploy 로 수동 실행하면, 방출할 재고가
+# 없어도 현재 소스 그대로 빌드해서 배포한다. 그래야 재고 없이 코드만 고쳤을 때도
+# 그 변경이 실제로 사이트에 반영된다.
 name: agents-release ({{LABEL}})
 
 on:
+  push:
+    branches: [main]
   schedule:
 {{RELEASE_CRONS}}
   workflow_dispatch:
@@ -18,6 +25,10 @@ on:
       count:
         description: "이번에 방출할 편수"
         default: "1"
+      force_deploy:
+        description: "재고가 없어도 현재 소스 그대로 강제 배포"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -73,16 +84,29 @@ jobs:
         if: steps.pre.outputs.go == 'true'
         run: node "$AGENTS_DIR/runner/inventory.mjs" release --site "$SITE_KEY" --n "${{ inputs.count || '1' }}"
 
+      # 배포 여부는 "재고를 방출했는가"와 분리한다 — 셋 중 하나만 맞아도 배포한다:
+      # ① 이번 회차에 재고를 방출했다  ② main 에 직접 push 됐다  ③ force_deploy 로 수동 실행했다
+      # 재고 0건이라도 ②·③이면 현재 소스 그대로 빌드해서 배포한다.
+      - name: 배포 게이트
+        id: gate
+        if: always()
+        run: |
+          if [ "${{ steps.rel.outputs.released || 0 }}" -gt 0 ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force_deploy }}" = "true" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: 의존성 설치
-        if: steps.rel.outputs.released > 0
+        if: steps.gate.outputs.deploy == 'true'
         run: {{INSTALL_CMD}}
 
       - name: 타입검사
-        if: steps.rel.outputs.released > 0
+        if: steps.gate.outputs.deploy == 'true'
         run: {{TYPECHECK_CMD}}
 
       - name: 빌드
-        if: steps.rel.outputs.released > 0
+        if: steps.gate.outputs.deploy == 'true'
         run: {{BUILD_CMD}}
 
       - name: 발행 커밋
@@ -91,21 +115,24 @@ jobs:
         run: node "$AGENTS_DIR/runner/commit.mjs" --site "$SITE_KEY" --stage release
 
       - name: 배포 (wrangler)
-        if: steps.commit.outputs.published == 'true' && '{{DEPLOYED_BY}}' == 'agent'
+        if: steps.gate.outputs.deploy == 'true' && env.DRY_RUN != 'true' && '{{DEPLOYED_BY}}' == 'agent'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: {{DEPLOY_CMD}}
 
       - name: 배포 (자체 워크플로 호출)
-        if: steps.commit.outputs.published == 'true' && '{{DEPLOYED_BY}}' == 'workflow'
+        if: steps.gate.outputs.deploy == 'true' && env.DRY_RUN != 'true' && '{{DEPLOYED_BY}}' == 'workflow'
         run: node "$AGENTS_DIR/runner/trigger-deploy.mjs" --workflow "{{DEPLOY_WORKFLOW}}" --sha "${{ steps.commit.outputs.sha }}"
 
       - name: 라이브 검증
         id: verify
-        if: steps.commit.outputs.published == 'true'
+        if: steps.gate.outputs.deploy == 'true' && env.DRY_RUN != 'true'
         run: node "$AGENTS_DIR/runner/verify-live.mjs" --site "$SITE_KEY" --wait 30
 
+      # git revert 기반 되돌리기는 "이번 회차가 만든 커밋"이 있어야 뜻이 있다 — 그래서
+      # 재고 방출로 실제 커밋이 나온 경우에만 되돌린다. push·force_deploy 로 배포했다가
+      # 실패하면 되돌리지 않는다 — 그 변경은 이 워크플로가 아니라 그 push 가 만든 것이다.
       - name: 실패 시 되돌리기
         if: failure() && steps.commit.outputs.published == 'true'
         env:
