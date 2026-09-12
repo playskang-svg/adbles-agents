@@ -1,16 +1,16 @@
 {
-  "at": "2026-09-11T05:31:36.645Z",
+  "at": "2026-09-12T05:18:57.013Z",
   "rows": [
     {
       "key": "isatips",
       "label": "이사팁스",
       "domain": "isatips.adbles.com",
       "repo": "playskang-svg/isatipsadbles",
-      "checkedAt": "2026-09-11T05:31:21.711Z",
+      "checkedAt": "2026-09-12T05:18:42.404Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://isatips.adbles.com → 403",
-        "agents-publish (이사팁스) 마지막 실행 실패 (1일 전)",
+        "agents-publish (이사팁스) 마지막 실행 실패 (2일 전)",
         "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
       ],
       "warnings": [],
@@ -51,7 +51,7 @@
         {
           "name": "agents-publish (이사팁스)",
           "last": "failure",
-          "days": 1,
+          "days": 2,
           "recentFailures": 1
         }
       ],
@@ -126,7 +126,7 @@
       "label": "일본여행",
       "domain": "japan.noluga.com",
       "repo": "playskang-svg/japantravelsite",
-      "checkedAt": "2026-09-11T05:31:22.682Z",
+      "checkedAt": "2026-09-12T05:18:43.480Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -197,10 +197,10 @@
       "label": "VPN",
       "domain": "vpn.adbles.com",
       "repo": "playskang-svg/vpn",
-      "checkedAt": "2026-09-11T05:31:24.526Z",
+      "checkedAt": "2026-09-12T05:18:44.933Z",
       "health": "정지",
       "blockers": [
-        "agents-publish (VPN) 마지막 실행 실패 (1일 전)",
+        "agents-publish (VPN) 마지막 실행 실패 (2일 전)",
         "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
       ],
       "warnings": [],
@@ -241,7 +241,7 @@
         {
           "name": "agents-publish (VPN)",
           "last": "failure",
-          "days": 1,
+          "days": 2,
           "recentFailures": 1
         }
       ],
@@ -290,7 +290,7 @@
       "label": "천안 동남구",
       "domain": "chonan-dongnamgu.noluga.com",
       "repo": "playskang-svg/chonan-dongnamgu",
-      "checkedAt": "2026-09-11T05:31:25.297Z",
+      "checkedAt": "2026-09-12T05:18:45.800Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -361,7 +361,7 @@
       "label": "천안놀러가",
       "domain": "cheonan.noluga.com",
       "repo": "playskang-svg/cheonan-noluga",
-      "checkedAt": "2026-09-11T05:31:26.169Z",
+      "checkedAt": "2026-09-12T05:18:46.573Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -432,7 +432,7 @@
       "label": "배터리콜",
       "domain": "batterycall.kr",
       "repo": "playskang-svg/baro-battery",
-      "checkedAt": "2026-09-11T05:31:27.881Z",
+      "checkedAt": "2026-09-12T05:18:47.997Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -502,10 +502,10 @@
       "label": "뉴트리핏",
       "domain": "nutrifit.kr",
       "repo": "playskang-svg/nutrifit",
-      "checkedAt": "2026-09-11T05:31:29.474Z",
+      "checkedAt": "2026-09-12T05:18:49.655Z",
       "health": "정지",
       "blockers": [
-        "agents-publish (뉴트리핑) 마지막 실행 실패 (1일 전)",
+        "agents-publish (뉴트리핑) 마지막 실행 실패 (2일 전)",
         "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
       ],
       "warnings": [],
@@ -541,12 +541,12 @@
           "name": "agents-daily (뉴트리핏)",
           "last": "success",
           "days": 0,
-          "recentFailures": 1
+          "recentFailures": 0
         },
         {
           "name": "agents-publish (뉴트리핑)",
           "last": "failure",
-          "days": 1,
+          "days": 2,
           "recentFailures": 1
         }
       ],
@@ -610,10 +610,10 @@
       "label": "가전비교연구소",
       "domain": "gajun.kr",
       "repo": "playskang-svg/gajun-onesearch",
-      "checkedAt": "2026-09-11T05:31:30.865Z",
+      "checkedAt": "2026-09-12T05:18:51.289Z",
       "health": "정지",
       "blockers": [
-        "agents-publish (가전비교연구소) 마지막 실행 실패 (1일 전)",
+        "agents-publish (가전비교연구소) 마지막 실행 실패 (2일 전)",
         "시크릿 미등록: AGENTS_DEPLOY_KEY, NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID, ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
       ],
       "warnings": [],
@@ -654,7 +654,7 @@
         {
           "name": "agents-publish (가전비교연구소)",
           "last": "failure",
-          "days": 1,
+          "days": 2,
           "recentFailures": 1
         }
       ],
@@ -694,7 +694,7 @@
       "linkfix": null,
       "cadence": {
         "days": 14,
-        "publishedCommits": 8,
+        "publishedCommits": 11,
         "target": 2
       }
     },
@@ -703,7 +703,7 @@
       "label": "펫피디아",
       "domain": "pet.tipspedia.kr",
       "repo": "playskang-svg/pet-tipspedia",
-      "checkedAt": "2026-09-11T05:31:31.773Z",
+      "checkedAt": "2026-09-12T05:18:52.239Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -774,7 +774,7 @@
       "label": "애드블스 허브",
       "domain": "adbles.com",
       "repo": "psaksg-debug/teogisa",
-      "checkedAt": "2026-09-11T05:31:34.903Z",
+      "checkedAt": "2026-09-12T05:18:55.211Z",
       "health": "정지",
       "blockers": [
         "시크릿 미등록: AGENTS_DEPLOY_KEY, GOOGLE_SA_KEY — 해당 단계가 통째로 건너뛰어진다"
@@ -826,7 +826,7 @@
       "label": "퍼니테스트",
       "domain": "funnytest.noluga.com",
       "repo": "playskang-svg/funnytest",
-      "checkedAt": "2026-09-11T05:31:35.484Z",
+      "checkedAt": "2026-09-12T05:18:55.791Z",
       "health": "정지",
       "blockers": [
         "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -872,7 +872,7 @@
       "label": "수리위키",
       "domain": "suriwiki.com",
       "repo": "playskang-svg/rsuri",
-      "checkedAt": "2026-09-11T05:31:36.645Z",
+      "checkedAt": "2026-09-12T05:18:57.013Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://suriwiki.com → 403",
