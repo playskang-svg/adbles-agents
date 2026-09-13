@@ -1,0 +1,125 @@
+name: GitHub to Google Drive backup
+
+on:
+  workflow_dispatch:
+    inputs:
+      repositories:
+        description: "all 또는 쉼표로 구분한 저장소 이름"
+        required: true
+        default: "all"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gdrivebackup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Back up repositories
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OWNER: playskang-svg
+      CENTRAL_REPOSITORY: gdrivebackup
+      REPOSITORIES: ${{ inputs.repositories }}
+      OUTPUT_DIR: ${{ runner.temp }}/backup-output
+      RUN_LABEL: github-actions-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Check out central backup repository
+        uses: actions/checkout@v6
+
+      - name: Validate required Secrets
+        shell: bash
+        env:
+          BACKUP_GITHUB_TOKEN: ${{ secrets.BACKUP_GITHUB_TOKEN }}
+          RCLONE_CONFIG_SECRET: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BACKUP_GITHUB_TOKEN" ]]; then
+            echo "Missing BACKUP_GITHUB_TOKEN repository Secret." >&2
+            exit 1
+          fi
+          if [[ -z "$RCLONE_CONFIG_SECRET" ]]; then
+            echo "Missing RCLONE_CONFIG repository Secret." >&2
+            exit 1
+          fi
+
+      - name: Install backup dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes rclone
+          rclone version
+
+      - name: Prepare isolated Google Drive configuration
+        shell: bash
+        env:
+          RCLONE_CONFIG_SECRET: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          set -euo pipefail
+          umask 077
+          RCLONE_CONFIG_PATH="$RUNNER_TEMP/rclone.conf"
+          printf '%s' "$RCLONE_CONFIG_SECRET" > "$RCLONE_CONFIG_PATH"
+          echo "RCLONE_CONFIG=$RCLONE_CONFIG_PATH" >> "$GITHUB_ENV"
+          unset RCLONE_CONFIG_SECRET
+
+      - name: Verify destination access
+        shell: bash
+        run: |
+          set -euo pipefail
+          rclone lsd gdrive:dev_backup >/dev/null
+
+      - name: Create repository mirrors
+        shell: bash
+        env:
+          BACKUP_GITHUB_TOKEN: ${{ secrets.BACKUP_GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          chmod 700 scripts/backup-repositories.sh scripts/git-askpass.sh
+          scripts/backup-repositories.sh
+
+      - name: Upload new immutable backup run
+        shell: bash
+        run: |
+          set -euo pipefail
+          YEAR="$(date -u +%Y)"
+          MONTH="$(date -u +%m)"
+          DAY="$(date -u +%d)"
+          DESTINATION="gdrive:dev_backup/github/playskang-svg/$YEAR/$MONTH/$DAY/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          rclone copy "$OUTPUT_DIR" "$DESTINATION" \
+            --checksum \
+            --immutable \
+            --transfers 4 \
+            --checkers 8 \
+            --create-empty-src-dirs
+          rclone check "$OUTPUT_DIR" "$DESTINATION" \
+            --one-way \
+            --checksum
+
+      - name: Publish manifest for quick inspection
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backup-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/backup-output/manifest.json
+            ${{ runner.temp }}/backup-output/SHA256SUMS
+            ${{ runner.temp }}/backup-output/ERRORS.txt
+            ${{ runner.temp }}/backup-output/UNSAFE_REPOSITORIES.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail visibly if any repository was skipped
+        shell: bash
+        run: |
+          set -euo pipefail
+          FAILURES="$(jq -r '.failure_count + .unsafe_count' "$OUTPUT_DIR/manifest.json")"
+          if [[ "$FAILURES" -ne 0 ]]; then
+            echo "$FAILURES repository backup(s) were skipped. Read manifest.json and the safety/error reports." >&2
+            exit 1
+          fi

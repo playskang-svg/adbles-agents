@@ -1,0 +1,23 @@
+name: Test backup scripts
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Run backup safety and restore tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod 700 scripts/*.sh tests/*.sh
+          tests/test-backup.sh
