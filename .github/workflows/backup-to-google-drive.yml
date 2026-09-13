@@ -1,6 +1,9 @@
 name: GitHub to Google Drive backup
 
 on:
+  schedule:
+    # Every day at 00:00 Asia/Seoul (15:00 UTC on the previous day).
+    - cron: "0 15 * * *"
   workflow_dispatch:
     inputs:
       repositories:
@@ -24,7 +27,8 @@ jobs:
     env:
       OWNER: playskang-svg
       CENTRAL_REPOSITORY: gdrivebackup
-      REPOSITORIES: ${{ inputs.repositories }}
+      REPOSITORIES: ${{ github.event.inputs.repositories || 'all' }}
+      TZ: Asia/Seoul
       OUTPUT_DIR: ${{ runner.temp }}/backup-output
       RUN_LABEL: github-actions-${{ github.run_id }}-${{ github.run_attempt }}
 
@@ -72,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          rclone lsd gdrive:dev_backup >/dev/null
+          rclone lsd gdrive:dev_codespace_backup >/dev/null
 
       - name: Create repository mirrors
         shell: bash
@@ -87,10 +91,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          YEAR="$(date -u +%Y)"
-          MONTH="$(date -u +%m)"
-          DAY="$(date -u +%d)"
-          DESTINATION="gdrive:dev_backup/github/playskang-svg/$YEAR/$MONTH/$DAY/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          YEAR="$(date +%Y)"
+          MONTH="$(date +%m)"
+          DAY="$(date +%d)"
+          DESTINATION="gdrive:dev_codespace_backup/github/playskang-svg/$YEAR/$MONTH/$DAY/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           rclone copy "$OUTPUT_DIR" "$DESTINATION" \
             --checksum \
             --immutable \

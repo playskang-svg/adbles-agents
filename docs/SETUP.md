@@ -40,14 +40,14 @@ rclone config --config "$HOME/.config/gdrivebackup/rclone.conf"
 - remote 이름: `gdrive`
 - storage: `drive`
 - client_id / client_secret: 위에서 만든 Desktop app 값
-- scope: `drive` (기존 `dev_backup` 폴더를 찾아 쓰기 위해 필요)
+- scope: `drive` (기존 `dev_codespace_backup` 폴더를 찾아 쓰기 위해 필요)
 - 브라우저 인증: 본인의 Google Drive 계정으로 승인
 - Shared Drive: `No`
 
 대상 폴더를 읽을 수 있는지 로컬에서 확인합니다.
 
 ```bash
-rclone lsd gdrive:dev_backup \
+rclone lsd gdrive:dev_codespace_backup \
   --config "$HOME/.config/gdrivebackup/rclone.conf"
 ```
 
@@ -78,9 +78,11 @@ gh run watch --repo playskang-svg/gdrivebackup
 성공 기준:
 
 - Actions 실행이 성공합니다.
-- `내 드라이브/dev_backup/github/playskang-svg/YYYY/MM/DD/` 아래 새 실행 폴더가 생깁니다.
+- `내 드라이브/dev_codespace_backup/github/playskang-svg/YYYY/MM/DD/` 아래 새 실행 폴더가 생깁니다.
 - 실행 폴더에 저장소별 `*.git-mirror.tar.gz`, `manifest.json`, `SHA256SUMS`가 있습니다.
 - manifest의 저장소 수가 당시 백업 대상 수와 일치합니다.
+
+이후에는 매일 한국시간 00:00에 동일한 전체 백업이 자동 실행됩니다.
 
 ## Secret 교체
 

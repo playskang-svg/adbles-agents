@@ -7,13 +7,15 @@
 ```text
 Google Drive
 └── 내 드라이브
-    └── dev_backup
+    └── dev_codespace_backup
         └── github
             └── playskang-svg
                 └── YYYY/MM/DD/run-<GitHub Actions run ID>-<attempt>
 ```
 
-rclone 경로는 `gdrive:dev_backup/github/playskang-svg/...`입니다. `내 드라이브`는 Google Drive 화면에 표시되는 구분이므로 rclone 경로에 넣지 않습니다.
+rclone 경로는 `gdrive:dev_codespace_backup/github/playskang-svg/...`입니다. `내 드라이브`는 Google Drive 화면에 표시되는 구분이므로 rclone 경로에 넣지 않습니다.
+
+매일 한국시간 00:00에 전체 저장소를 자동 백업하며, 필요할 때 Actions 화면이나 `gh workflow run`으로 즉시 실행할 수도 있습니다.
 
 ## 백업 범위
 
@@ -26,6 +28,8 @@ rclone 경로는 `gdrive:dev_backup/github/playskang-svg/...`입니다. `내 드
 - Git 기록에서 `.env`, `.env.*`, `.dev.vars*`가 발견된 저장소는 압축·업로드하지 않고 안전 차단 목록에 기록합니다. `.env.example`, `.env.sample`, `.env.template`은 허용합니다.
 
 GitHub Issues, Pull Requests, Actions 실행 기록, Packages, Codespaces 자체는 이 소스 백업의 범위에 포함되지 않습니다.
+
+Codespace에만 있는 미커밋·미푸시 파일은 GitHub Actions에서 읽을 수 없습니다. 작업을 마칠 때 각 저장소를 commit·push하면 다음 자정 백업에 최신 코드가 포함됩니다.
 
 ## 사용 방법
 
