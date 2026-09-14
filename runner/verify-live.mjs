@@ -20,17 +20,20 @@ const UA = "Mozilla/5.0 (compatible; adbles-verify/1.0)";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function get(url, tries = 3) {
+async function get(url, tries = 12) {
+  let last = null;
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetch(url, { headers: { "user-agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) });
       const text = r.headers.get("content-type")?.includes("html") ? await r.text() : "";
-      return { status: r.status, ok: r.ok, text };
+      last = { status: r.status, ok: r.ok, text };
+      if (r.ok) return last;
     } catch (e) {
-      if (i === tries - 1) return { status: 0, ok: false, text: "", error: String(e.message || e) };
-      await sleep(3000);
+      last = { status: 0, ok: false, text: "", error: String(e.message || e) };
     }
+    if (i < tries - 1) await sleep(10000);
   }
+  return last;
 }
 
 if (wait) {

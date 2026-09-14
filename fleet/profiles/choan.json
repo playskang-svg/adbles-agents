@@ -7,7 +7,7 @@
     "primaryEngine": "naver"
   },
   "build": {
-    "install": "npm ci",
+    "install": "npm install --no-audit --no-fund",
     "typecheck": "",
     "build": "",
     "deploy": "npx wrangler deploy",

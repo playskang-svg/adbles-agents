@@ -9,7 +9,7 @@
   "build": {
     "install": "npm ci",
     "typecheck": "npx tsc --noEmit",
-    "build": "node scripts/gen-index.mjs && vite build && node scripts/build-content.mjs",
+    "build": "node scripts/gen-index.mjs && npx vite build && node scripts/build-content.mjs",
     "deploy": "npx wrangler deploy",
     "deployedBy": "agent",
     "note": "빌드가 3단계다. gen-index → vite build → build-content 순서를 바꾸지 않는다."
