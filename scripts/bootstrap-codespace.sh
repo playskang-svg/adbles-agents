@@ -346,6 +346,43 @@ install_vscode_extensions() {
   fi
 }
 
+patch_antigravity_promise_polyfill() {
+  # google-antigravity 1.3.0 은 extension.js 에서 Promise.withResolvers (Node 21+)를
+  # 사용하는데, 이 Codespace 컨테이너에는 Node 20 번들 VS Code 서버 빌드가 남아있는 경우가
+  # 있어 그 위에서 확장 호스트가 뜨면 활성화가 즉시 예외로 실패해 "ANTIGRAVITY" 로딩
+  # 화면에서 영구히 멈춘다. 마켓플레이스 쪽 수정 전까지는 로컬 폴리필로 막는다.
+  local ext_dir
+  ext_dir="$(find "$HOME/.vscode-remote/extensions" "$HOME/.vscode-server/extensions" \
+    -maxdepth 1 -iname "google.google-antigravity-*" -type d 2>/dev/null | head -n 1)"
+
+  if [ -z "$ext_dir" ] || [ ! -f "$ext_dir/extension.js" ]; then
+    return 0
+  fi
+
+  local target="$ext_dir/extension.js"
+  if grep -q "ANTIGRAVITY_NODE20_COMPAT_POLYFILL" "$target" 2>/dev/null; then
+    return 0
+  fi
+
+  log_info "google-antigravity: Promise.withResolvers 폴리필 적용 중 (구버전 Node 확장호스트 대응)..."
+  local tmp
+  tmp="$(mktemp)"
+  {
+    cat <<'POLYFILL_EOF'
+/* ANTIGRAVITY_NODE20_COMPAT_POLYFILL */
+if (typeof Promise.withResolvers !== "function") {
+  Promise.withResolvers = function () {
+    let resolve, reject;
+    const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+    return { promise, resolve, reject };
+  };
+}
+POLYFILL_EOF
+    cat "$target"
+  } > "$tmp" && mv "$tmp" "$target"
+  log_ok "google-antigravity 폴리필 적용 완료"
+}
+
 sync_extensions_to_config() {
   log_info "현재 설치된 VS Code 확장을 devcontainer.json 설정에 자동 동기화..."
   if ! command -v code >/dev/null 2>&1; then

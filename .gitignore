@@ -27,3 +27,7 @@ dist/
 # 재생성 가능한 대용량 덤프 — Actions가 매일 커밋하면 저장소가 부푼다
 agents/goldkey/data/**/candidates-*.json
 agents/goldkey/data/**/expanded-*raw*.json
+!.agents/skills/adbles_sh_supabse_vercel/
+!.agents/skills/adbles_sh_supabse_vercel/**
+!.agents/skills/auto_pub_vercel/
+!.agents/skills/auto_pub_vercel/**
