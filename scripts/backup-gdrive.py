@@ -70,9 +70,9 @@ def create_archive(root_dir: str, output_path: str):
 
 def get_drive_service():
     # 1. Check for OAuth 2.0 Refresh Token credentials (recommended for personal Google Drive)
-    client_id = os.environ.get("GDRIVE_CLIENT_ID")
-    client_secret = os.environ.get("GDRIVE_CLIENT_SECRET")
-    refresh_token = os.environ.get("GDRIVE_REFRESH_TOKEN")
+    client_id = (os.environ.get("GDRIVE_CLIENT_ID") or "").strip()
+    client_secret = (os.environ.get("GDRIVE_CLIENT_SECRET") or "").strip()
+    refresh_token = (os.environ.get("GDRIVE_REFRESH_TOKEN") or "").strip()
 
     if client_id and client_secret and refresh_token:
         try:
