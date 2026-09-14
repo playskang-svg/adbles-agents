@@ -29,3 +29,4 @@ node /workspaces/adbles-agents/agents/adbles_sh_supabse_vercel/scripts/deploy.mj
 1. **GitHub 연동**: 로컬에서 변경된 코드를 푸시합니다 (이 스킬은 푸시 후 실행되는 것이 권장됩니다).
 2. **동일 구조 복제 지원**: `deploy.mjs`는 현재 디렉토리의 git upstream 저장소를 동적으로 파악하여, 하드코딩된 특정 저장소가 아닌 **어떤 클론/복제 사이트에서든 동일하게 배포 워크플로를 트리거**할 수 있게 설계되었습니다.
 3. **Secret 독립성**: 로컬 Codespace에 토큰을 저장할 필요 없이 `gh workflow run` 방식으로 위임하여 보안과 확장성을 모두 만족합니다.
+
