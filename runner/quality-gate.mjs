@@ -73,6 +73,7 @@ const relatedInternal = [...all.matchAll(/relatedPostIds\s*:\s*\[([^\]]*)\]/gs)]
   .reduce((n, m) => n + (m[1].match(/['"][^'"]+['"]/g) || []).length, 0);
 const internal = (all.match(new RegExp(`https?://${domain.replace(/\./g, "\\.")}/[^\\s"'\`)]+`, "g")) || []).length
   + (all.match(/href=["']\/(?!\/)[^"']+/g) || []).length
+  + (all.match(/\burl\s*:\s*["']\/(?!\/)[^"']+/g) || []).length
   + relatedInternal;
 const externalLinks = [...all.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]).filter((h) => !h.includes(domain));
 const uniqueExternal = new Set(externalLinks);
