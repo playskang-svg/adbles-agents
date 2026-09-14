@@ -16,7 +16,8 @@ import { createHmac } from "node:crypto";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE_FILE = join(ROOT, "data", "coupang-cache.json");
-const A_FACTORY_FILE = "/Users/sgk/dev/A-factory/affiliate-links.json";
+const CS_BASE = "/workspaces/isatipsadbles/data";
+const A_FACTORY_FILE = existsSync(join(CS_BASE, "affiliate-links.json")) ? join(CS_BASE, "affiliate-links.json") : "/Users/sgk/dev/A-factory/affiliate-links.json";
 
 const API_HOST = "https://api-gateway.coupang.com";
 const SEARCH_PATH = "/v2/providers/affiliate_open_api/apis/openapi/products/search";

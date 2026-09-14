@@ -1,0 +1,32 @@
+{
+  "name": "playskang-svg-backup",
+  "version": "1.0.0",
+  "description": "A project for automating backups of GitHub repositories to Google Drive.",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "backup": "bash scripts/backup-all-github-repos.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/playskang-svg/playskang-svg-backup.git"
+  },
+  "keywords": [
+    "backup",
+    "github",
+    "google-drive",
+    "automation"
+  ],
+  "author": "playskang-svg",
+  "license": "MIT",
+  "dependencies": {
+    "@googleapis/drive": "^2.0.0",
+    "axios": "^0.21.1",
+    "dotenv": "^10.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^4.4.4",
+    "@types/node": "^16.11.7"
+  }
+}

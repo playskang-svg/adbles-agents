@@ -1,0 +1,24 @@
+{
+  "name": "adbles-agents",
+  "version": "1.0.0",
+  "description": "12개 사이트의 SEO·키워드·포스팅·링크 에이전트 **원본**과, 각 저장소에 파견되는 워크플로 **템플릿**이 여기 있다.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playskang-svg/adbles-agents.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/playskang-svg/adbles-agents/issues"
+  },
+  "homepage": "https://github.com/playskang-svg/adbles-agents#readme"
+}
