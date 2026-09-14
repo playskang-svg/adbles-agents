@@ -67,8 +67,13 @@ if (chars < minChars) failures.push(`분량 미달 — ${chars}자 (최소 ${min
 else notes.push(`분량 ${chars}자`);
 
 const domain = s.domain;
+// 데이터 모듈형 사이트는 URL 문자열 대신 relatedPostIds로 내부 글을 연결한다.
+// 렌더러가 이를 /blog/{id} 링크로 바꾸므로 실제 내부링크로 계산한다.
+const relatedInternal = [...all.matchAll(/relatedPostIds\s*:\s*\[([^\]]*)\]/gs)]
+  .reduce((n, m) => n + (m[1].match(/['"][^'"]+['"]/g) || []).length, 0);
 const internal = (all.match(new RegExp(`https?://${domain.replace(/\./g, "\\.")}/[^\\s"'\`)]+`, "g")) || []).length
-  + (all.match(/href=["']\/(?!\/)[^"']+/g) || []).length;
+  + (all.match(/href=["']\/(?!\/)[^"']+/g) || []).length
+  + relatedInternal;
 const externalLinks = [...all.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]).filter((h) => !h.includes(domain));
 const uniqueExternal = new Set(externalLinks);
 
