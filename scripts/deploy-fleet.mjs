@@ -23,7 +23,7 @@ const AGENTS_REPO = process.env.AGENTS_REPO || "playskang-svg/adbles-agents";
 const expand = (p) => p.replace(/^~/, homedir());
 
 const gh = (args) => {
-  try { return execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); }
+  try { return execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GITHUB_TOKEN: "" } }).trim(); }
   catch { return null; }
 };
 
@@ -179,7 +179,7 @@ function cmdPush() {
   console.log(`\n▶ 워크플로 푸시${dry ? " (미리보기)" : ""} — ${sites.length}개 저장소\n`);
 
   const git = (dir, args, allowFail = true) => {
-    try { return execFileSync("git", ["--no-optional-locks", ...args], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); }
+    try { return execFileSync("git", ["--no-optional-locks", ...args], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GITHUB_TOKEN: "" } }).trim(); }
     catch (e) { if (allowFail) return null; throw e; }
   };
 
@@ -309,7 +309,7 @@ function cmdPushWorktree() {
                 ".github/agents/fleet.agent.md", ".github/agents/fleet-reviewer.agent.md",
                 ".devcontainer/devcontainer.json", ".devcontainer/setup-fleet.sh"];
   const g = (cwd, args, allowFail = true) => {
-    try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); }
+    try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GITHUB_TOKEN: "" } }).trim(); }
     catch (e) { if (allowFail) return null; throw e; }
   };
 

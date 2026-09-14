@@ -4,9 +4,35 @@
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "bash scripts/bootstrap-codespace.sh",
+  "postCreateCommand": "bash scripts/bootstrap-codespace.sh --all-project-deps",
+  "postStartCommand": "bash scripts/bootstrap-codespace.sh --post-start",
+  "portsAttributes": {
+    "3000": {
+      "label": "Local web app",
+      "onAutoForward": "silent"
+    },
+    "4173": {
+      "label": "Vite preview",
+      "onAutoForward": "silent"
+    },
+    "5173": {
+      "label": "Vite dev server",
+      "onAutoForward": "silent"
+    },
+    "8080": {
+      "label": "Local preview",
+      "onAutoForward": "silent"
+    }
+  },
   "customizations": {
     "vscode": {
+      "settings": {
+        "files.hotExit": "onExitAndWindowClose",
+        "terminal.integrated.enablePersistentSessions": true,
+        "terminal.integrated.persistentSessionReviveProcess": "onExitAndWindowClose",
+        "window.restoreWindows": "all",
+        "workbench.startupEditor": "none"
+      },
       "extensions": [
         "anthropic.claude-code",
         "aryanthakur.ai-code-assit",

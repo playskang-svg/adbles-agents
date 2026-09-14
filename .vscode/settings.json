@@ -1,0 +1,8 @@
+{
+  "files.hotExit": "onExitAndWindowClose",
+  "terminal.integrated.enablePersistentSessions": true,
+  "terminal.integrated.persistentSessionReviveProcess": "onExitAndWindowClose",
+  "window.restoreWindows": "all",
+  "workbench.startupEditor": "none",
+  "window.title": "${dirty}${activeEditorShort}${separator}ADBLES-ALL.code-workspace${separator}${appName}"
+}

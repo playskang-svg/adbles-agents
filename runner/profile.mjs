@@ -18,6 +18,11 @@ export function fleet() {
   return JSON.parse(readFileSync(join(ROOT, "fleet", "fleet.json"), "utf8"));
 }
 
+export function globalRules() {
+  const p = join(ROOT, "fleet", "rules", "common-rules.json");
+  return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : {};
+}
+
 export function site(key) {
   key = key || arg("site") || process.env.SITE_KEY || die("--site <key> 또는 SITE_KEY 환경변수가 필요하다");
   const f = fleet().sites.find((s) => s.key === key);
@@ -29,7 +34,11 @@ export function site(key) {
   if (!existsSync(pp)) {
     die(`프로필이 없다: fleet/profiles/${key}.json\n있는 것: ${readdirSync(join(ROOT, "fleet", "profiles")).map((f) => f.replace(".json", "")).join(", ")}`);
   }
-  return { ...f, profile: JSON.parse(readFileSync(pp, "utf8")) };
+  const siteProfile = JSON.parse(readFileSync(pp, "utf8"));
+  const common = globalRules();
+  // 글로벌 공통 룰 위에 사이트 특화 프로필이 오버라이드되도록 병합
+  const mergedProfile = { ...common, ...siteProfile, rules: { ...(common.safetyGuardrails || {}), ...(siteProfile.rules || {}) } };
+  return { ...f, profile: mergedProfile, rawProfile: siteProfile, globalRules: common };
 }
 
 /**

@@ -12,11 +12,13 @@
 #      bash scripts/bootstrap-codespace.sh --sync-extensions
 #   4. 전체 저장소 의존성까지 일괄 설치:
 #      bash scripts/bootstrap-codespace.sh --all-project-deps
+#   5. Codespace 재시작 후 가벼운 상태 복구:
+#      bash scripts/bootstrap-codespace.sh --post-start
 # ==============================================================================
 
 set -euo pipefail
 
-MODE="default" # default, all-deps, verify, sync-extensions
+MODE="default" # default, all-deps, post-start, verify, sync-extensions
 
 for arg in "$@"; do
   case "$arg" in
@@ -29,17 +31,21 @@ for arg in "$@"; do
     --all-project-deps)
       MODE="all-deps"
       ;;
+    --post-start)
+      MODE="post-start"
+      ;;
     --help|-h)
-      echo "사용법: $0 [--verify | --sync-extensions | --all-project-deps]"
+      echo "사용법: $0 [--verify | --sync-extensions | --all-project-deps | --post-start]"
       echo "  (옵션 없음)       : 공용 개발도구(시스템 패키지, CLI, 런타임, VS Code 확장) 자동 복구"
       echo "  --verify          : 설치 상태 및 버전 점검만 수행 (설치 작업 없음)"
       echo "  --sync-extensions : 현재 설치된 최신 VS Code 확장을 devcontainer 설정에 자동 저장"
       echo "  --all-project-deps: 공용 개발도구 복구 + /workspaces 내 모든 프로젝트 의존성 설치"
+      echo "  --post-start      : 재시작 시 확장 및 핵심 명령만 빠르게 확인"
       exit 0
       ;;
     *)
       echo "[ERROR] 알 수 없는 옵션: $arg"
-      echo "사용법: $0 [--verify | --sync-extensions | --all-project-deps]"
+      echo "사용법: $0 [--verify | --sync-extensions | --all-project-deps | --post-start]"
       exit 1
       ;;
   esac
@@ -249,11 +255,11 @@ install_npm_global_tools() {
   log_info "npm 전역 CLI 도구 확인 중 (Firebase 포함)..."
 
   local npm_tools=(
-    "firebase:firebase-tools"
-    "vercel:vercel"
-    "wrangler:wrangler"
-    "bun:bun"
-    "supabase:supabase"
+    "firebase:firebase-tools@15.30.0"
+    "vercel:vercel@59.16.0"
+    "wrangler:wrangler@4.131.1"
+    "bun:bun@1.4.2"
+    "supabase:supabase@2.117.0"
   )
 
   local to_install=()
@@ -413,15 +419,21 @@ install_project_dependencies() {
 
     # 1. Bun 프로젝트 (bun.lock 존재 시)
     if [ -f "$repo_dir/bun.lock" ] || [ -f "$repo_dir/bun.lockb" ]; then
-      echo "  [Bun] bun install 실행..."
-      (cd "$repo_dir" && bun install) || log_warn "$repo_name: bun install 중 경고 발생"
+      echo "  [Bun] bun install --frozen-lockfile 실행..."
+      (cd "$repo_dir" && bun install --frozen-lockfile) || log_warn "$repo_name: bun install 중 경고 발생"
+    elif [ -f "$repo_dir/pnpm-lock.yaml" ]; then
+      echo "  [pnpm] pnpm install --frozen-lockfile 실행..."
+      (cd "$repo_dir" && pnpm install --frozen-lockfile) || log_warn "$repo_name: pnpm install 중 경고 발생"
+    elif [ -f "$repo_dir/yarn.lock" ]; then
+      echo "  [Yarn] yarn install --frozen-lockfile 실행..."
+      (cd "$repo_dir" && yarn install --frozen-lockfile) || log_warn "$repo_name: yarn install 중 경고 발생"
     # 2. Node.js 프로젝트 (package-lock.json 존재 시)
     elif [ -f "$repo_dir/package-lock.json" ]; then
-      echo "  [npm] npm ci (또는 npm install) 실행..."
-      (cd "$repo_dir" && (npm ci 2>/dev/null || npm install)) || log_warn "$repo_name: npm install 중 경고 발생"
+      echo "  [npm] npm ci 실행..."
+      (cd "$repo_dir" && npm ci) || log_warn "$repo_name: npm ci 중 경고 발생"
     elif [ -f "$repo_dir/package.json" ]; then
-      echo "  [npm] package.json 감지, npm install 실행..."
-      (cd "$repo_dir" && npm install) || log_warn "$repo_name: npm install 중 경고 발생"
+      echo "  [npm] lockfile 없음, npm install --no-package-lock 실행..."
+      (cd "$repo_dir" && npm install --no-package-lock) || log_warn "$repo_name: npm install 중 경고 발생"
     fi
 
     # 하위 디렉터리 내 독립 패키지
@@ -431,7 +443,11 @@ install_project_dependencies() {
         sub_dir="$(dirname "$sub_pkg")"
         if [[ "$sub_dir" != *"node_modules"* ]]; then
           echo "  [npm sub] $(basename "$sub_dir") 의존성 설치..."
-          (cd "$sub_dir" && (npm ci 2>/dev/null || npm install)) || true
+          if [ -f "$sub_dir/package-lock.json" ]; then
+            (cd "$sub_dir" && npm ci) || log_warn "$sub_dir: npm ci 중 경고 발생"
+          else
+            (cd "$sub_dir" && npm install --no-package-lock) || log_warn "$sub_dir: npm install 중 경고 발생"
+          fi
         fi
       fi
     done
@@ -450,6 +466,27 @@ install_project_dependencies() {
 }
 
 # ------------------------------------------------------------------------------
+# 5. Codespace 재시작 복구
+# ------------------------------------------------------------------------------
+restore_after_restart() {
+  echo "=================================================="
+  echo "🔄 Codespace 재시작 상태 복구"
+  echo "=================================================="
+
+  # 컨테이너 재시작에는 설치를 반복하지 않는다. 확장이 누락된 경우에만 복구하고,
+  # 재빌드 시에는 postCreateCommand가 전체 도구와 lockfile 의존성을 다시 설치한다.
+  install_vscode_extensions
+
+  if [ -n "${CODESPACES:-}" ]; then
+    log_ok "Codespaces 환경 주입 확인"
+  else
+    log_warn "Codespaces 환경 변수를 찾지 못했습니다. 로컬 컨테이너일 수 있습니다."
+  fi
+
+  log_ok "재시작 복구 완료"
+}
+
+# ------------------------------------------------------------------------------
 # 메인 실행 흐름
 # ------------------------------------------------------------------------------
 main() {
@@ -460,6 +497,11 @@ main() {
 
   if [ "$MODE" = "sync-extensions" ]; then
     sync_extensions_to_config
+    exit $?
+  fi
+
+  if [ "$MODE" = "post-start" ]; then
+    restore_after_restart
     exit $?
   fi
 
