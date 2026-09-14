@@ -75,5 +75,5 @@ done <<< "$REPOS"
 unset VALUE
 echo
 echo "등록 $ok · 실패 $fail"
-[ "$fail" -eq 0 ] && echo "다음: gh workflow run agents-publish.yml -R <저장소> -f dry_run=true 로 한 바퀴 확인하세요."
+[ "$fail" -eq 0 ] && echo "다음: gh workflow run agents-release.yml -R <저장소> -f dry_run=true 로 한 바퀴 확인하세요."
 echo

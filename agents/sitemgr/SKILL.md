@@ -31,7 +31,7 @@ description: 각 저장소에 파견되어 그 사이트의 자동화 파이프�
 | 축 | 판정 |
 |---|---|
 | **라이브** | 홈·robots.txt·sitemap.xml·IndexNow 키파일이 200인가 |
-| **파이프라인** | agents-daily / agents-publish / agents-linkfix 가 최근에 돌았고 성공했는가 |
+| **파이프라인** | agents-daily / agents-release / agents-linkfix 가 최근에 돌았고 성공했는가 |
 | **시크릿** | 그 사이트가 쓰는 단계에 필요한 시크릿이 등록되어 있는가 |
 | **산출물 신선도** | rankcheck·goldkey·linkfix 결과가 며칠 전 것인가 (2일 이내 정상 / 7일 지연 / 그 이상 정지) |
 | **링크·구조** | [[linkfix]] 최신 결과의 치명·높음 건수 |

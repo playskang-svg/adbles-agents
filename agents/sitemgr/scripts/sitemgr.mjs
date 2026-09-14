@@ -58,7 +58,6 @@ function freshness(agent, key) {
 
 const REQUIRED_SECRETS = {
   seo: ["NAVER_AD_API_KEY", "NAVER_AD_SECRET_KEY", "NAVER_AD_CUSTOMER_ID"],
-  publish: ["ANTHROPIC_API_KEY"],
   deploy: ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"],
   index: ["GOOGLE_SA_KEY"],
   agents: ["AGENTS_DEPLOY_KEY"],
@@ -101,7 +100,7 @@ async function check(key) {
     if (fails >= 3) blockers.push(`${name} 최근 5회 중 ${fails}회 실패 — 크론이 헛돌고 있다`);
     return { name, last: last.conclusion || last.status, days: daysAgo(last.createdAt), recentFailures: fails };
   });
-  const expected = [f.pipeline.seo && "agents-daily", f.pipeline.publish && "agents-publish", f.pipeline.linkfix && "agents-linkfix"].filter(Boolean);
+  const expected = [f.pipeline.seo && "agents-daily", f.pipeline.publish && "agents-release", f.pipeline.linkfix && "agents-linkfix"].filter(Boolean);
   for (const e of expected) {
     if (!Object.keys(byWf).some((n) => n.toLowerCase().includes(e.replace("agents-", "")))) {
       blockers.push(`${e} 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인`);
@@ -109,13 +108,15 @@ async function check(key) {
   }
 
   // 4. 시크릿 준비도 — 없는 시크릿은 워크플로를 조용히 건너뛰게 만든다
-  const have = new Set((gh(["secret", "list", "-R", f.repo]) || "").split("\n").map((l) => l.split(/\s+/)[0]).filter(Boolean));
+  const secretList = gh(["secret", "list", "-R", f.repo]);
+  const have = new Set((secretList || "").split("\n").map((l) => l.split(/\s+/)[0]).filter(Boolean));
   const need = [...REQUIRED_SECRETS.agents,
     ...(f.pipeline.seo ? REQUIRED_SECRETS.seo : []),
-    ...(f.pipeline.publish ? [...REQUIRED_SECRETS.publish, ...REQUIRED_SECRETS.deploy] : []),
-    ...REQUIRED_SECRETS.index];
-  const missing = [...new Set(need)].filter((s) => !have.has(s));
-  if (missing.length) blockers.push(`시크릿 미등록: ${missing.join(", ")} — 해당 단계가 통째로 건너뛰어진다`);
+    ...(f.pipeline.publish ? REQUIRED_SECRETS.deploy : []),
+    ...((f.pipeline.seo || f.pipeline.publish) ? REQUIRED_SECRETS.index : [])];
+  const missing = secretList === null ? [] : [...new Set(need)].filter((s) => !have.has(s));
+  if (secretList === null) warnings.push("현재 GitHub 토큰으로 시크릿 목록을 조회할 수 없어 등록 여부를 판정하지 않았다");
+  else if (missing.length) blockers.push(`시크릿 미등록: ${missing.join(", ")} — 해당 단계가 통째로 건너뛰어진다`);
 
   // 5. 에이전트 산출물 신선도
   const fresh = f.pipeline.seo
