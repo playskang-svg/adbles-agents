@@ -1,8 +1,6 @@
 # 자격증명 — 절대 커밋하지 않는다
 .env
 .env.*
-!.env.example
-!.env.sample
 .dev.vars*
 .secrets/
 *.pem
@@ -11,14 +9,11 @@ gsc-sa.json
 
 # 머신 로컬
 node_modules/
-.next/
 dist/
-build/
 .wrangler/
 .claude/
 .agents/
 .DS_Store
-*.log
 *.bak
 
 # 재생성 가능한 대용량 덤프 — Actions가 매일 커밋하면 저장소가 부푼다

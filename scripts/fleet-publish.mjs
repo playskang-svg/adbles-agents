@@ -88,11 +88,7 @@ function runOne(s) {
     console.log(`\n${"━".repeat(60)}\n▶ ${tag} — ${job.type}\n${"━".repeat(60)}`);
 
     if (job.type === "publish") {
-      // 한 번에 여러 제목을 맡기면 모델이 첫 글만 작성하고도 성공 종료할 수 있다.
-      // 한 편씩 처리하고, 성공한 제목만 대기열에서 제거해 나머지가 유실되지 않게 한다.
-      const currentTitles = (job.titles || []).slice(0, 1);
-      if (!currentTitles.length) { rmSync(file); continue; }
-      writeFileSync(join(dir, ".fleet", "titles.json"), JSON.stringify(currentTitles, null, 2));
+      writeFileSync(join(dir, ".fleet", "titles.json"), JSON.stringify(job.titles, null, 2));
       writeFileSync(join(dir, ".fleet", "links.json"), JSON.stringify(job.links || [], null, 2));
       execFileSync("node", [join(ROOT, "runner", "build-prompt.mjs"),
         "--site", s.key, "--stage", "postgen",
@@ -106,7 +102,7 @@ function runOne(s) {
       const gate = spawnSync("node", [join(ROOT, "runner", "quality-gate.mjs"), "--site", s.key,
         "--report", join(dir, ".fleet", "gate.json"), "--judge-via", "cli", "--model", MODEL],
         { cwd: dir, env: ENV, stdio: "inherit" });
-      for (const f of ["titles.json", "links.json", "prompt.md", "gate.json"]) {
+      for (const f of ["titles.json", "links.json", "prompt.md"]) {
         const p = join(dir, ".fleet", f); if (existsSync(p)) rmSync(p);
       }
       if (gate.status !== 0) {
@@ -125,13 +121,6 @@ function runOne(s) {
         { cwd: dir, stdio: "inherit" });
       if (st.status !== 0) return { site: s.key, failed: "재고 저장 실패" };
       stashed++;
-      const remaining = (job.titles || []).slice(currentTitles.length);
-      if (remaining.length) {
-        writeFileSync(file, JSON.stringify({ ...job, titles: remaining }, null, 2) + "\n");
-        done.push(job.type);
-        // 사이트당 한 편만 만든다. 다음 실행이 다음 제목을 이어서 처리한다.
-        break;
-      }
     } else if (job.type === "linkfix" || job.type === "affiliate") {
       // 링크 수정과 제휴 갱신은 재고로 미루지 않는다.
       // 깨진 링크나 품절 상품을 며칠 방치할 이유가 없다.

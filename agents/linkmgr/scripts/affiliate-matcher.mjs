@@ -15,11 +15,9 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const MAC_BASE = "/Users/sgk/dev/A-factory";
-const CS_BASE = "/workspaces/isatipsadbles/data";
-const A_FACTORY_FILE = existsSync(join(CS_BASE, "affiliate-links.json")) ? join(CS_BASE, "affiliate-links.json") : join(MAC_BASE, "affiliate-links.json");
-const JAPAN_LINKS_FILE = join(MAC_BASE, "japan-noluga-links-result.txt");
-const CHEONAN_LINKS_FILE = join(MAC_BASE, "cheonan-links-result.txt");
+const A_FACTORY_FILE = "/Users/sgk/dev/A-factory/affiliate-links.json";
+const JAPAN_LINKS_FILE = "/Users/sgk/dev/A-factory/japan-noluga-links-result.txt";
+const CHEONAN_LINKS_FILE = "/Users/sgk/dev/A-factory/cheonan-links-result.txt";
 
 export function loadAffiliateDatabase() {
   const db = {
