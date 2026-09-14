@@ -1,0 +1,44 @@
+name: gdrive-backup
+
+on:
+  schedule:
+    # 하루 3번 실행 (UTC 기준 00:00, 08:00, 16:00 / KST 기준 09:00, 17:00, 01:00)
+    - cron: "0 0,8,16 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: gdrive-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Google API Dependencies
+        run: |
+          pip install --no-cache-dir google-api-python-client google-auth
+
+      - name: Run Google Drive Backup
+        env:
+          GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
+          GDRIVE_FOLDER_ID: "1gCKxmsKwmZkoDBuowwjAN-NUyVJMvAJr"
+        run: |
+          python3 scripts/backup-gdrive.py
+
+      - name: Backup Job Summary
+        if: always()
+        run: |
+          echo "### 📦 Google Drive 정기 백업 결과" >> $GITHUB_STEP_SUMMARY
+          echo "- **실행 시간**: $(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> $GITHUB_STEP_SUMMARY
+          echo "- **대상 폴더**: [Google Drive Folder](https://drive.google.com/drive/folders/1gCKxmsKwmZkoDBuowwjAN-NUyVJMvAJr)" >> $GITHUB_STEP_SUMMARY
+          echo "- **상태**: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
+
