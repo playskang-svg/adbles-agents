@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fast Track 배포"
+  short_description: "저장소별 실제 운영 경로로 부분 변경을 빠르게 배포합니다"
+  default_prompt: "Use $fast-track-publish to publish this scoped repository update through its verified production route."

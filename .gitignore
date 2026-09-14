@@ -13,6 +13,14 @@ dist/
 .wrangler/
 .claude/
 .agents/
+!.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/codespaces-continuity/
+!.agents/skills/codespaces-continuity/**
+!.agents/skills/fast-track-publish/
+!.agents/skills/fast-track-publish/**
 .DS_Store
 *.bak
 

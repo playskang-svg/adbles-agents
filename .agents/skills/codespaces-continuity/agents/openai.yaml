@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codespaces 연속성"
+  short_description: "재시작과 리빌드 뒤 개발 환경과 화면을 복원합니다"
+  default_prompt: "Use $codespaces-continuity to preserve this repository environment across Codespaces restart and rebuild."
