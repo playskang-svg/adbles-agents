@@ -1,0 +1,35 @@
+{
+  "name": "adbles-agents · cloud tools",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "bash scripts/bootstrap-codespace.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "aryanthakur.ai-code-assit",
+        "continue.continue",
+        "davidanson.vscode-markdownlint",
+        "dbaeumer.vscode-eslint",
+        "eamodio.gitlens",
+        "github.codespaces",
+        "github.copilot",
+        "github.copilot-chat",
+        "github.vscode-github-actions",
+        "github.vscode-pull-request-github",
+        "google.google-antigravity",
+        "ms-ceintl.vscode-language-pack-ko",
+        "ms-python.debugpy",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "openai.chatgpt",
+        "ritwickdey.liveserver",
+        "techer.open-in-browser",
+        "vscodevim.vim",
+        "wscats.cors-browser"
+      ]
+    }
+  }
+}
