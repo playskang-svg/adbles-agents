@@ -71,10 +71,14 @@ const domain = s.domain;
 // 렌더러가 이를 /blog/{id} 링크로 바꾸므로 실제 내부링크로 계산한다.
 const relatedInternal = [...all.matchAll(/relatedPostIds\s*:\s*\[([^\]]*)\]/gs)]
   .reduce((n, m) => n + (m[1].match(/['"][^'"]+['"]/g) || []).length, 0);
+const relatedSlugInternal = [...all.matchAll(/related[A-Za-z]*Slugs["']?\s*[:=]\s*\[([^\]]*)\]/gs)]
+  .reduce((n, m) => n + (m[1].match(/['"][^'"]+['"]/g) || []).length, 0);
 const internal = (all.match(new RegExp(`https?://${domain.replace(/\./g, "\\.")}/[^\\s"'\`)]+`, "g")) || []).length
   + (all.match(/href=["']\/(?!\/)[^"']+/g) || []).length
+  + (all.match(/\]\(\/(?!\/)[^)]+\)/g) || []).length
   + (all.match(/\burl\s*:\s*["']\/(?!\/)[^"']+/g) || []).length
-  + relatedInternal;
+  + relatedInternal
+  + relatedSlugInternal;
 const externalLinks = [...all.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]).filter((h) => !h.includes(domain));
 const uniqueExternal = new Set(externalLinks);
 

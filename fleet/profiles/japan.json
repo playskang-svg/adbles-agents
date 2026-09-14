@@ -8,7 +8,7 @@
     "note": "IndexNow 기본키(ec0de9)로 쏘면 403이다. 전용키를 쓴다."
   },
   "build": {
-    "install": "npm ci",
+    "install": "npm install --no-audit --no-fund",
     "typecheck": "npm run lint",
     "build": "npm run build",
     "deploy": "npx wrangler deploy",
