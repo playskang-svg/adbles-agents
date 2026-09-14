@@ -30,6 +30,9 @@ jobs:
       - name: Run Google Drive Backup
         env:
           GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
           GDRIVE_FOLDER_ID: "1gCKxmsKwmZkoDBuowwjAN-NUyVJMvAJr"
         run: |
           python3 scripts/backup-gdrive.py

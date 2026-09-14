@@ -68,25 +68,52 @@ def create_archive(root_dir: str, output_path: str):
     size_mb = os.path.getsize(output_path) / (1024 * 1024)
     print(f"✅ Archive created: {output_path} ({size_mb:.2f} MB)")
 
-def get_drive_service(sa_json_raw: str):
-    try:
-        # Check if raw JSON string or file path
-        if sa_json_raw.strip().startswith('{'):
-            sa_info = json.loads(sa_json_raw)
-            credentials = service_account.Credentials.from_service_account_info(
-                sa_info, scopes=SCOPES
+def get_drive_service():
+    # 1. Check for OAuth 2.0 Refresh Token credentials (recommended for personal Google Drive)
+    client_id = os.environ.get("GDRIVE_CLIENT_ID")
+    client_secret = os.environ.get("GDRIVE_CLIENT_SECRET")
+    refresh_token = os.environ.get("GDRIVE_REFRESH_TOKEN")
+
+    if client_id and client_secret and refresh_token:
+        try:
+            from google.oauth2.credentials import Credentials
+            credentials = Credentials(
+                None,
+                refresh_token=refresh_token,
+                token_uri="https://oauth2.googleapis.com/token",
+                client_id=client_id,
+                client_secret=client_secret,
+                scopes=SCOPES
             )
-        elif os.path.isfile(sa_json_raw):
-            credentials = service_account.Credentials.from_service_account_file(
-                sa_json_raw, scopes=SCOPES
-            )
-        else:
-            raise ValueError("Provided GDRIVE_SA_KEY is neither a valid JSON string nor an existing file path.")
-        
-        return build('drive', 'v3', credentials=credentials)
-    except Exception as e:
-        print(f"❌ Failed to authenticate with Google Drive: {e}")
-        sys.exit(1)
+            return build('drive', 'v3', credentials=credentials)
+        except Exception as e:
+            print(f"❌ Failed to authenticate with OAuth 2.0: {e}")
+            sys.exit(1)
+
+    # 2. Check for Service Account JSON
+    sa_json_raw = os.environ.get("GDRIVE_SA_KEY")
+    if sa_json_raw:
+        try:
+            if sa_json_raw.strip().startswith('{'):
+                sa_info = json.loads(sa_json_raw)
+                credentials = service_account.Credentials.from_service_account_info(
+                    sa_info, scopes=SCOPES
+                )
+            elif os.path.isfile(sa_json_raw):
+                credentials = service_account.Credentials.from_service_account_file(
+                    sa_json_raw, scopes=SCOPES
+                )
+            else:
+                raise ValueError("Provided GDRIVE_SA_KEY is invalid.")
+            return build('drive', 'v3', credentials=credentials)
+        except Exception as e:
+            print(f"❌ Failed to authenticate with Service Account: {e}")
+            sys.exit(1)
+
+    print("❌ Error: No valid credentials found.")
+    print("   Please set either (GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN) for Personal Drive")
+    print("   or GDRIVE_SA_KEY for Shared Drive.")
+    sys.exit(1)
 
 def cleanup_old_backups(service, folder_id: str, keep_count: int):
     try:
@@ -120,7 +147,8 @@ def upload_file(service, file_path: str, folder_id: str):
     file_res = service.files().create(
         body=file_metadata,
         media_body=media,
-        fields='id, name, webViewLink, size'
+        fields='id, name, webViewLink, size',
+        supportsAllDrives=True
     ).execute()
     
     file_id = file_res.get('id')
@@ -132,12 +160,7 @@ def upload_file(service, file_path: str, folder_id: str):
 
 def main():
     folder_id = os.environ.get("GDRIVE_FOLDER_ID", DEFAULT_FOLDER_ID)
-    sa_key = os.environ.get("GDRIVE_SA_KEY")
-
-    if not sa_key:
-        print("❌ Error: GDRIVE_SA_KEY environment variable is not set.")
-        print("   Set GDRIVE_SA_KEY to your Service Account JSON content or file path.")
-        sys.exit(1)
+    service = get_drive_service()
 
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     timestamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -146,7 +169,6 @@ def main():
 
     try:
         create_archive(repo_root, output_archive_path)
-        service = get_drive_service(sa_key)
         upload_file(service, output_archive_path, folder_id)
         cleanup_old_backups(service, folder_id, MAX_KEEP_BACKUPS)
     finally:
