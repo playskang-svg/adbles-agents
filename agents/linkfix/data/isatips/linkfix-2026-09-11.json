@@ -1,0 +1,59 @@
+{
+  "site": "isatips",
+  "label": "이사팁스 (이사준비백서)",
+  "domain": "isatips.adbles.com",
+  "repo": "playskang-svg/isatipsadbles",
+  "scannedAt": "2026-09-11T12:58:34.388Z",
+  "pagesCrawled": 200,
+  "sitemapUrls": 676,
+  "externalChecked": 27,
+  "summary": {
+    "low": 3
+  },
+  "occurrences": 3,
+  "findings": [
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://isatips.adbles.com/articles/moving-preparation-checklist",
+      "href": "https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1000120619",
+      "status": 503,
+      "error": null,
+      "note": "503 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://isatips.adbles.com/articles/moving-company-quote-comparison",
+      "href": "https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1004458186",
+      "status": 503,
+      "error": null,
+      "note": "503 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://isatips.adbles.com/articles/gyeonggi-002-aircon-install",
+      "href": "https://www.kca.go.kr/odr/bj/br/osBjDecisionExamDetW.do?brdId=00000007&dataStts=Y&seq=1001243735",
+      "status": 503,
+      "error": null,
+      "note": "503 — 일시적일 수 있어 다음 회차에 다시 본다"
+    }
+  ],
+  "detail": {},
+  "autoFixable": [
+    "dead-anchor",
+    "empty-href",
+    "javascript-void",
+    "placeholder-url",
+    "http-to-https",
+    "double-slash"
+  ],
+  "reportOnly": [
+    "dead-external-link",
+    "external-unreachable",
+    "orphan-page",
+    "redirect-chain",
+    "noindex"
+  ]
+}
