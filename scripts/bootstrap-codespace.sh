@@ -505,6 +505,19 @@ install_project_dependencies() {
 # ------------------------------------------------------------------------------
 # 5. Codespace 재시작 복구
 # ------------------------------------------------------------------------------
+sync_claude_guidelines() {
+  # 공통 Claude 지침을 각 워크스페이스 CLAUDE.md와 프로젝트 메모리에 배포한다.
+  # 메모리는 컨테이너 홈에만 있어 재빌드 시 사라지므로 부팅마다 다시 깐다.
+  local script="/workspaces/adbles-agents/scripts/sync-claude-guidelines.mjs"
+  if [ ! -f "$script" ]; then
+    log_warn "Claude 지침 동기화 스크립트를 찾지 못했습니다: $script"
+    return 0
+  fi
+  echo ""
+  echo "🧠 Claude 공통 지침·메모리 배포"
+  node "$script" || log_warn "Claude 지침 동기화에 실패했습니다"
+}
+
 restore_after_restart() {
   echo "=================================================="
   echo "🔄 Codespace 재시작 상태 복구"
@@ -519,6 +532,8 @@ restore_after_restart() {
   else
     log_warn "Codespaces 환경 변수를 찾지 못했습니다. 로컬 컨테이너일 수 있습니다."
   fi
+
+  sync_claude_guidelines
 
   log_ok "재시작 복구 완료"
 }
@@ -555,6 +570,8 @@ main() {
   if [ "$MODE" = "all-deps" ]; then
     install_project_dependencies
   fi
+
+  sync_claude_guidelines
 
   echo ""
   verify_environment

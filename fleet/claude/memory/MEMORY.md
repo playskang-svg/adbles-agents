@@ -1,0 +1,6 @@
+- [사용자 프로필 — 3개 사업 축](user-profile-three-business-axes.md) — 재경물류 / 온라인 수익화 / 키워드 노출 사이트, 1인 다프로젝트 운영.
+- [응답 방식 — 한국어·결론 먼저](response-style-korean-concise.md) — 실행 가능한 초안을 바로, 볼드·불릿 남발 금지.
+- [업무별 태도 — 리스크·정책 우선](domain-stance-risk-and-policy-first.md) — 물류는 법률 리스크, 수익화는 약관, 사이트는 SEO+유지보수.
+- [제외된 주제 — 개인회생·건강정보](rejected-topics-personal-rehab-health.md) — 이미 걸러낸 주제, 다시 권하지 않는다.
+- [자동화·멀티디바이스 기본 전제](automation-and-multidevice-default.md) — 반복은 스크립트화, 산출물은 동기화되는 위치에.
+- [확정 사실은 메모리에 기록](record-confirmed-facts-to-memory.md) — 승인/반려·마감일·수익·배포·계약은 확정 즉시 기록.
