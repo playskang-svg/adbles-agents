@@ -1,0 +1,46 @@
+name: seo-auto-publish
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  commit-statuses: write
+  pull-requests: write
+
+jobs:
+  seo-publish:
+    if: contains(github.event.head_commit.message, '[SEO 발행]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          
+      - name: Deploy trigger
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -f "package.json" ] && grep -q '"deploy"' package.json; then
+            npm install --no-audit --no-fund
+            npm run deploy
+          else
+            echo "No deploy script found."
+          fi
+
+      - name: Post URL to Commit
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/commits/${{ github.sha }}/comments \
+            -f body="🚀 **SEO Agent 주입/배포 성공!** 방금 주입된 최신 커밋이 클라우드플레어에 라이브로 퍼블리싱되었습니다."

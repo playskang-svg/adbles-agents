@@ -70,6 +70,7 @@ function render(key) {
     f.pipeline.seo && "agents-daily.yml",
     f.pipeline.publish && "agents-release.yml",
     f.pipeline.linkfix && "agents-linkfix.yml",
+    f.pipeline.seo && "seo-auto-publish.yml",
   ].filter(Boolean);
 
   const files = {};
@@ -190,7 +191,7 @@ function cmdPush() {
     if (!existsSync(join(dir, ".git"))) { console.log(`  · ${tag} git 저장소 아님 — 건너뜀`); skipped++; continue; }
 
     const ours = [".github/workflows/agents-daily.yml", ".github/workflows/agents-release.yml",
-                  ".github/workflows/agents-linkfix.yml", ".fleet/state/.gitkeep",
+                  ".github/workflows/agents-linkfix.yml", ".github/workflows/seo-auto-publish.yml", ".fleet/state/.gitkeep",
                   ".github/agents/fleet.agent.md", ".github/agents/fleet-reviewer.agent.md",
                   ".devcontainer/devcontainer.json", ".devcontainer/setup-fleet.sh"]
       .filter((f) => existsSync(join(dir, f)));
@@ -305,7 +306,7 @@ function cmdPushWorktree() {
   console.log(`\n▶ 배치 푸시${dry ? " (미리보기)" : ""} — ${sites.length}개 저장소 (worktree 방식)\n`);
 
   const OURS = [".github/workflows/agents-daily.yml", ".github/workflows/agents-release.yml",
-                ".github/workflows/agents-linkfix.yml", ".fleet/state/.gitkeep",
+                ".github/workflows/agents-linkfix.yml", ".github/workflows/seo-auto-publish.yml", ".fleet/state/.gitkeep",
                 ".github/agents/fleet.agent.md", ".github/agents/fleet-reviewer.agent.md",
                 ".devcontainer/devcontainer.json", ".devcontainer/setup-fleet.sh"];
   const g = (cwd, args, allowFail = true) => {
