@@ -90,7 +90,11 @@ async function check(key) {
 
   // 3. 워크플로 실행 이력 — 크론이 실제로 돌았는가
   const runs = gh(["run", "list", "-R", f.repo, "--limit", "30", "--json", "name,status,conclusion,createdAt,workflowName"], { json: true }) || [];
-  const ours = runs.filter((r) => /agents-/.test(r.workflowName || ""));
+  // 폐기된 워크플로(예: agents-publish → agents-release로 대체)의 옛 실행 기록이 남아 있으면
+  // 파일이 지워진 뒤에도 그 그룹의 "마지막 실행"이 영원히 그 실패 시점에 고정돼 막힌 곳으로
+  // 잘못 보고된다. 현재 RETIRED 워크플로 이름은 제외한다.
+  const RETIRED_WF = ["agents-publish"];
+  const ours = runs.filter((r) => /agents-/.test(r.workflowName || "") && !RETIRED_WF.some((n) => (r.workflowName || "").toLowerCase().startsWith(n)));
   const byWf = {};
   for (const r of ours) (byWf[r.workflowName] ||= []).push(r);
   const wfState = Object.entries(byWf).map(([name, list]) => {
