@@ -23,6 +23,11 @@ fi
 
 cd "$CLAUDE_PROJECT_DIR"
 
+# Async: let the session start immediately while deps install in the
+# background. Trade-off vs. sync: faster session start, at the cost of a
+# race if Claude runs a script before npm install finishes.
+echo '{"async": true, "asyncTimeout": 300000}'
+
 echo "[session-start] root: npm install (no external deps declared today, kept for future-proofing)"
 npm install --no-audit --no-fund
 
