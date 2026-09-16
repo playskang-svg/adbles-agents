@@ -12,6 +12,11 @@ node_modules/
 dist/
 .wrangler/
 .claude/
+!.claude/
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+!.claude/hooks/**
 .agents/
 !.agents/
 .agents/*
