@@ -1,20 +1,20 @@
-# 함대 상태 — 2026-09-15
+# 함대 상태 — 2026-09-16
 
-정상 0 · 주의 5 · 정지 7 (전체 12)
+정상 0 · 주의 2 · 정지 10 (전체 12)
 
 | | 사이트 | 도메인 | 막힌 곳 | 주의 | 링크 치명 |
 |---|---|---|---|---|---|
 | 🔴 | [이사팁스](https://github.com/playskang-svg/isatipsadbles/issues) | `isatips.adbles.com` | 1 | 1 | 0 |
 | 🔴 | [일본여행](https://github.com/playskang-svg/japantravelsite/issues) | `japan.noluga.com` | 4 | 1 | 0 |
+| 🔴 | [VPN](https://github.com/playskang-svg/vpn/issues) | `vpn.adbles.com` | 2 | 1 | 0 |
 | 🔴 | [천안 동남구](https://github.com/playskang-svg/chonan-dongnamgu/issues) | `chonan-dongnamgu.noluga.com` | 4 | 1 | 0 |
 | 🔴 | [천안놀러가](https://github.com/playskang-svg/cheonan-noluga/issues) | `cheonan.noluga.com` | 4 | 1 | 0 |
+| 🔴 | [배터리콜](https://github.com/playskang-svg/baro-battery/issues) | `batterycall.kr` | 1 | 1 | 0 |
+| 🔴 | [가전비교연구소](https://github.com/playskang-svg/gajun-onesearch/issues) | `gajun.kr` | 1 | 1 | 0 |
 | 🔴 | [펫피디아](https://github.com/playskang-svg/pet-tipspedia/issues) | `pet.tipspedia.kr` | 4 | 1 | 0 |
 | 🔴 | [퍼니테스트](https://github.com/playskang-svg/funnytest/issues) | `funnytest.noluga.com` | 1 | 1 | 0 |
 | 🔴 | [수리위키](https://github.com/playskang-svg/rsuri/issues) | `suriwiki.com` | 1 | 1 | 0 |
-| 🟡 | [VPN](https://github.com/playskang-svg/vpn/issues) | `vpn.adbles.com` | 0 | 1 | 0 |
-| 🟡 | [배터리콜](https://github.com/playskang-svg/baro-battery/issues) | `batterycall.kr` | 0 | 1 | 0 |
 | 🟡 | [뉴트리핏](https://github.com/playskang-svg/nutrifit/issues) | `nutrifit.kr` | 0 | 1 | 0 |
-| 🟡 | [가전비교연구소](https://github.com/playskang-svg/gajun-onesearch/issues) | `gajun.kr` | 0 | 1 | 0 |
 | 🟡 | [애드블스 허브](https://github.com/psaksg-debug/teogisa/issues) | `adbles.com` | 0 | 1 | 0 |
 
 ### 🔴 이사팁스
@@ -25,6 +25,10 @@
 - agents-release 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
 - agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
 - 14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다
+
+### 🔴 VPN
+- agents-release (VPN) 마지막 실행 실패 (0일 전)
+- agents-release (VPN) 최근 5회 중 3회 실패 — 크론이 헛돌고 있다
 
 ### 🔴 천안 동남구
 - agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
@@ -37,6 +41,12 @@
 - agents-release 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
 - agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
 - 14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다
+
+### 🔴 배터리콜
+- agents-release (배터리콜) 마지막 실행 실패 (0일 전)
+
+### 🔴 가전비교연구소
+- agents-release (가전비교연구소) 마지막 실행 실패 (0일 전)
 
 ### 🔴 펫피디아
 - agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
