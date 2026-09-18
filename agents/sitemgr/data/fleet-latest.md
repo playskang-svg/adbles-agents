@@ -1,6 +1,6 @@
 # 함대 상태 — 2026-09-18
 
-정상 0 · 주의 5 · 정지 7 (전체 12)
+정상 0 · 주의 4 · 정지 7 (전체 11)
 
 | | 사이트 | 도메인 | 막힌 곳 | 주의 | 링크 치명 |
 |---|---|---|---|---|---|
@@ -12,7 +12,6 @@
 | 🔴 | [퍼니테스트](https://github.com/playskang-svg/funnytest/issues) | `funnytest.noluga.com` | 1 | 1 | 0 |
 | 🔴 | [수리위키](https://github.com/playskang-svg/rsuri/issues) | `suriwiki.com` | 1 | 1 | 0 |
 | 🟡 | [VPN](https://github.com/playskang-svg/vpn/issues) | `vpn.adbles.com` | 0 | 1 | 0 |
-| 🟡 | [배터리콜](https://github.com/playskang-svg/baro-battery/issues) | `batterycall.kr` | 0 | 1 | 0 |
 | 🟡 | [뉴트리핏](https://github.com/playskang-svg/nutrifit/issues) | `nutrifit.kr` | 0 | 1 | 0 |
 | 🟡 | [가전비교연구소](https://github.com/playskang-svg/gajun-onesearch/issues) | `gajun.kr` | 0 | 1 | 0 |
 | 🟡 | [애드블스 허브](https://github.com/psaksg-debug/teogisa/issues) | `adbles.com` | 0 | 1 | 0 |
