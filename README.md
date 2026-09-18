@@ -35,7 +35,6 @@ scripts/deploy-fleet.mjs 템플릿 → 각 저장소 배치
 | VPN | vpn.adbles.com | playskang-svg/vpn | ● | ● | ● |
 | 천안 동남구 | chonan-dongnamgu.noluga.com | playskang-svg/chonan-dongnamgu | ● | ● | ● |
 | 천안놀러가 | cheonan.noluga.com | playskang-svg/cheonan-noluga | ● | ● | ● |
-| 배터리콜 | batterycall.kr | playskang-svg/baro-battery | ● | ● | ● |
 | 뉴트리핏 | nutrifit.kr | playskang-svg/nutrifit | ● | ● | ● |
 | 가전비교연구소 | gajun.kr | playskang-svg/gajun-onesearch | ● | ● | ● |
 | 펫피디아 | pet.tipspedia.kr | playskang-svg/pet-tipspedia | ● | ● | ● |
