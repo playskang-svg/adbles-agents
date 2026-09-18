@@ -23,6 +23,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read   # sitemgr가 `gh run list`로 워크플로 실행 이력을 읽는 데 필요하다 — 없으면 "한 번도 안 돌았다"로 오탐한다
 
 concurrency:
   group: agents-linkfix-{{SITE_KEY}}

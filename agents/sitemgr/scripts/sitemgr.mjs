@@ -206,9 +206,13 @@ function markdown(r) {
 }
 
 /** 이슈를 새로 쌓지 않고 한 장을 계속 갱신한다. 매일 새 이슈를 열면 아무도 안 읽는다. */
-function upsertIssue(repo, title, body, labels = []) {
+function findOpenIssue(repo, title) {
   const found = gh(["issue", "list", "-R", repo, "--state", "open", "--search", `in:title "${title}"`, "--json", "number,title"], { json: true }) || [];
-  const hit = found.find((i) => i.title === title);
+  return found.find((i) => i.title === title) || null;
+}
+
+function upsertIssue(repo, title, body, labels = []) {
+  const hit = findOpenIssue(repo, title);
   const tmp = join(process.env.RUNNER_TEMP || "/tmp", `sitemgr-${Date.now()}.md`);
   writeFileSync(tmp, body);
   if (hit) {
@@ -223,6 +227,15 @@ function upsertIssue(repo, title, body, labels = []) {
   return url;
 }
 
+/** 막힌 곳이 해소되면 열려 있던 정지 이슈를 닫는다. 닫지 않으면 매 회차 새 이슈만 쌓인다. */
+function closeIssueIfOpen(repo, title, note) {
+  const hit = findOpenIssue(repo, title);
+  if (!hit) return;
+  gh(["issue", "comment", String(hit.number), "-R", repo, "--body", note]);
+  gh(["issue", "close", String(hit.number), "-R", repo]);
+  console.log(`  이슈 #${hit.number} 자동 종료`);
+}
+
 async function cmdCheck() {
   const key = arg("site") || die("--site <key> 가 필요하다");
   const r = await check(key);
@@ -232,14 +245,22 @@ async function cmdCheck() {
   return r;
 }
 
+// 날짜를 붙이지 않는다 — 날짜를 붙이면 막힌 채로 며칠 이어질 때마다 새 이슈가 쌓인다.
+// 같은 제목을 계속 갱신하다가, 막힌 곳이 사라지면 닫는다.
+const incidentTitle = (label) => `🔴 자동화 정지 — ${label}`;
+
 async function cmdReport() {
   const r = await cmdCheck();
   if (!flag("issue")) return;
   upsertIssue(r.repo, `🤖 자동화 상태 — ${r.label}`, markdown(r), []);
   // 막힌 곳이 새로 생기면 별도 이슈로 한 번 더 알린다. 상태판만 갱신하면 알림이 안 간다.
+  const t = incidentTitle(r.label);
   if (r.blockers.length) {
-    const t = `🔴 자동화 정지 — ${r.label} (${new Date().toISOString().slice(0, 10)})`;
-    upsertIssue(r.repo, t, `${r.label} 자동화가 멈췄습니다.\n\n${r.blockers.map((b) => `- ${b}`).join("\n")}\n\n전체 상태: 🤖 자동화 상태 이슈를 보세요.`);
+    const at = new Date().toISOString().replace("T", " ").slice(0, 16);
+    upsertIssue(r.repo, t, `${r.label} 자동화가 멈췄습니다. (마지막 확인 ${at} UTC)\n\n${r.blockers.map((b) => `- ${b}`).join("\n")}\n\n전체 상태: 🤖 자동화 상태 이슈를 보세요.`);
+  } else {
+    const at = new Date().toISOString().replace("T", " ").slice(0, 16);
+    closeIssueIfOpen(r.repo, t, `막힌 곳이 해소되어 자동으로 닫습니다. (확인 ${at} UTC)`);
   }
 }
 
