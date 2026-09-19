@@ -1,0 +1,1725 @@
+{
+  "$schema": "https://adbles.com/schema/affiliate-links-v1.json",
+  "version": "2026.09.05-04",
+  "build": "a35f977d",
+  "updated": "2026-09-11",
+  "link_count": 103,
+  "note": "A-Factory 제휴링크 단일 소스. 사람이 읽는 문서는 affiliate-link.md. 코드에서는 이 JSON을 import해서 link_key로 조회한다. 어느 키워드에 어느 링크를 붙일지는 각 링크의 keywords 필드와 isatipsadbles/lib/affiliate-match.ts의 매칭 규칙을 기준으로 한다.",
+  "partner_id": "A100702444",
+  "links": [
+    {
+      "key": "vpn-nordvpn",
+      "category": "vpn",
+      "label": "노드VPN",
+      "cta": "NordVPN 요금 확인하기",
+      "url": "https://lpweb.kr/click.php?m=nordvpn2&a=A100702444&l=0000",
+      "network": "lpweb.kr",
+      "status": "active",
+      "updated": "2026-09-05",
+      "keywords": [
+        "VPN 추천",
+        "노드VPN 요금",
+        "해외 VPN"
+      ]
+    },
+    {
+      "key": "vpn-expressvpn",
+      "category": "vpn",
+      "label": "익스프레스VPN",
+      "cta": "ExpressVPN 요금 확인하기",
+      "url": "https://lpweb.kr/click.php?m=exvpn&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.expressvpn.com%2Fkr%2Fpricing%3Fproduct_type%3Dvpn",
+      "network": "lpweb.kr",
+      "status": "active",
+      "updated": "2026-09-05",
+      "keywords": [
+        "VPN 추천",
+        "익스프레스VPN 요금",
+        "해외 VPN"
+      ]
+    },
+    {
+      "key": "vpn-surfshark",
+      "category": "vpn",
+      "label": "서프샤크",
+      "cta": "Surfshark 요금 확인하기",
+      "url": "https://linkmoa.kr/click.php?m=surfshark&a=A100702444&l=0000",
+      "network": "linkmoa.kr",
+      "status": "active",
+      "updated": "2026-09-05",
+      "keywords": [
+        "VPN 추천",
+        "서프샤크 요금",
+        "저렴한 VPN"
+      ]
+    },
+    {
+      "key": "move-compare-multi",
+      "category": "moving",
+      "label": "서경석의 이사방 청소서비스",
+      "cta": "서경석의 이사방 청소서비스 무료 견적 받기",
+      "url": "https://ocayn.info/t7rujwdigo",
+      "merchant": "서경석의 이사방 청소서비스",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2024071216400001",
+      "payout": "건당 8,333원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "60%",
+      "verify_period": "3영업일",
+      "status": "collected",
+      "keywords": [
+        "이사청소",
+        "입주청소 상담",
+        "청소서비스"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "aka": "이사방 청소서비스",
+      "issue": "캠페인 실체는 \"서경석의 이사방 청소서비스\"(청소 CPA, 8,333원). 이사업체 비교 앵커로 쓰면 키워드 불일치. 청소는 단가 높은 move-cleaning 사용."
+    },
+    {
+      "key": "move-compare-2",
+      "category": "moving",
+      "label": "이사마켓",
+      "cta": "이사마켓 무료 견적 받기",
+      "url": "https://ocayn.info/t8gy97bt69",
+      "merchant": "이사마켓",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2019062817160001",
+      "payout": "건당 20,750원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "60%",
+      "verify_period": "3영업일",
+      "status": "active",
+      "keywords": [
+        "이사견적",
+        "이사업체비교",
+        "이사비용",
+        "포장이사 견적",
+        "아파트 이사",
+        "빌라 이사"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "aka": "이사 2곳 견적 비교"
+    },
+    {
+      "key": "move-packing",
+      "category": "moving",
+      "label": "모두이사",
+      "cta": "모두이사 무료 견적 받기",
+      "url": "https://ocayn.info/t7rujwdigl",
+      "merchant": "모두이사",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2018121017390001",
+      "payout": "건당 19,200원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "60%",
+      "verify_period": "7영업일",
+      "status": "active",
+      "keywords": [
+        "포장이사",
+        "포장이사 비용",
+        "포장이사 견적",
+        "맞춤 비교견적",
+        "신축 입주이사"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "aka": "포장이사 전문"
+    },
+    {
+      "key": "move-cleaning",
+      "category": "moving",
+      "label": "청소대장 두식이",
+      "cta": "청소대장 두식이 무료 견적 받기",
+      "url": "https://ocayn.info/t8g28gdow0",
+      "merchant": "청소대장 두식이",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2026080417170001",
+      "payout": "건당 19,500원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "100%",
+      "verify_period": "3영업일",
+      "status": "active",
+      "keywords": [
+        "입주청소",
+        "이사청소",
+        "새집증후군",
+        "입주청소 비용",
+        "신축 입주청소"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "aka": "이사 청소 전문"
+    },
+    {
+      "key": "move-cleaning-compare",
+      "category": "moving",
+      "label": "이사·입주청소 견적 비교",
+      "cta": "이사·입주청소 견적 비교",
+      "url": "http://app.ac/vtGA0lM83",
+      "network": "app.ac",
+      "status": "retired",
+      "issue": "http + move-cleaning(청소대장 두식이, 19,500원)과 수요 중복. 2026-09-05 move-cleaning으로 통합.",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-install",
+      "category": "repair",
+      "label": "설치·수리 견적 비교",
+      "cta": "설치·수리 견적 비교",
+      "url": "http://app.ac/jjw6cka73",
+      "network": "app.ac",
+      "status": "retired",
+      "issue": "http. 2026-09-05 숨고 https 키워드 딥링크(repair-soomgo-*)로 전량 대체.",
+      "updated": "2026-09-05",
+      "keywords": [
+        "설치 수리 견적",
+        "집수리 견적",
+        "원상복구 견적",
+        "문 수리 업체",
+        "수전 교체 업체"
+      ]
+    },
+    {
+      "key": "repair-install-aircon",
+      "category": "repair",
+      "label": "에어컨·벽걸이TV 설치·수리",
+      "cta": "설치·수리 견적 확인",
+      "url": "http://app.ac/63MI0AJ93",
+      "network": "app.ac",
+      "status": "retired",
+      "issue": "http. 2026-09-05 repair-soomgo-aircon / repair-soomgo-tv-mount으로 대체.",
+      "updated": "2026-09-05",
+      "keywords": [
+        "에어컨 이전설치",
+        "에어컨 설치 비용",
+        "벽걸이TV 설치",
+        "실외기 설치"
+      ]
+    },
+    {
+      "key": "repair-move-defect",
+      "category": "repair",
+      "label": "집이사+하자보수 실시간 견적",
+      "cta": "집이사와 하자보수 실시간 견적",
+      "url": "http://app.ac/t3MIJPJ73",
+      "network": "app.ac",
+      "status": "retired",
+      "issue": "http. 2026-09-05 지역 페이지 원상복구는 repair-soomgo-leak/plumbing으로 대체.",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-interior",
+      "category": "repair",
+      "label": "인테리어 사례·견적",
+      "cta": "인테리어 사례·견적 확인",
+      "url": "https://ocayn.info/t8gcget9ab",
+      "network": "tenping",
+      "status": "active",
+      "updated": "2026-09-05",
+      "keywords": [
+        "인테리어 견적",
+        "인테리어 사례",
+        "셀프 인테리어",
+        "집 꾸미기"
+      ]
+    },
+    {
+      "key": "repair-ohouse-silicone",
+      "category": "repair",
+      "label": "오늘의집 실리콘 보수",
+      "cta": "실리콘 보수 보러가기",
+      "url": "https://ocayn.info/t8g3e0kr1f",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "실리콘 보수",
+        "욕실 실리콘",
+        "곰팡이 실리콘 교체"
+      ],
+      "product_count": 206,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-caulking-gun",
+      "category": "repair",
+      "label": "오늘의집 코킹건",
+      "cta": "코킹건 보러가기",
+      "url": "https://ocayn.info/t8g3e0mpg6",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "collected",
+      "keywords": [
+        "코킹건",
+        "실리콘건",
+        "코킹 시공"
+      ],
+      "product_count": 118,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-door-handle",
+      "category": "repair",
+      "label": "오늘의집 문손잡이",
+      "cta": "문손잡이 보러가기",
+      "url": "https://ocayn.info/t8g3e0mpg7",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "문손잡이",
+        "도어핸들",
+        "손잡이 교체"
+      ],
+      "product_count": 5842,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-doorlock",
+      "category": "repair",
+      "label": "오늘의집 도어락",
+      "cta": "도어락 보러가기",
+      "url": "https://ocayn.info/t8g3e0mw60",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "도어락",
+        "디지털도어락",
+        "현관 도어락 교체"
+      ],
+      "product_count": 1195,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-kitchen-faucet",
+      "category": "repair",
+      "label": "오늘의집 주방 수전",
+      "cta": "주방 수전 보러가기",
+      "url": "https://ocayn.info/t8g3e0nkb7",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "주방수전",
+        "싱크대 수전",
+        "수전 교체"
+      ],
+      "product_count": 1896,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-bath-faucet",
+      "category": "repair",
+      "label": "오늘의집 욕실수전",
+      "cta": "욕실수전 보러가기",
+      "url": "https://ocayn.info/t8g3e0mw61",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "욕실수전",
+        "세면대 수전",
+        "욕실 수전 교체"
+      ],
+      "product_count": 4412,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-showerhead",
+      "category": "repair",
+      "label": "오늘의집 샤워헤드",
+      "cta": "샤워헤드 보러가기",
+      "url": "https://ocayn.info/t8g3e0ncni",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "샤워헤드",
+        "샤워기 교체",
+        "절수 샤워헤드"
+      ],
+      "product_count": 2253,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-toilet-parts",
+      "category": "repair",
+      "label": "오늘의집 변기부속",
+      "cta": "변기부속 보러가기",
+      "url": "https://ocayn.info/t8g3e0mw62",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "변기부속",
+        "변기 물내림",
+        "변기 수리"
+      ],
+      "product_count": 426,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-wallpaper",
+      "category": "repair",
+      "label": "오늘의집 셀프도배 벽지",
+      "cta": "셀프도배 벽지 보러가기",
+      "url": "https://ocayn.info/t8g3e0mw63",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "collected",
+      "keywords": [
+        "셀프도배",
+        "벽지",
+        "도배 셀프시공"
+      ],
+      "product_count": 946,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-flooring",
+      "category": "repair",
+      "label": "오늘의집 장판 바닥재",
+      "cta": "장판 바닥재 보러가기",
+      "url": "https://ocayn.info/t8g3e0ncnj",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "collected",
+      "keywords": [
+        "장판",
+        "바닥재",
+        "셀프 바닥시공"
+      ],
+      "product_count": 334,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-paint",
+      "category": "repair",
+      "label": "오늘의집 셀프페인트",
+      "cta": "셀프페인트 보러가기",
+      "url": "https://ocayn.info/t8g3e0mhrk",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "collected",
+      "keywords": [
+        "셀프페인트",
+        "벽 페인트",
+        "페인트 시공"
+      ],
+      "product_count": 518,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-molding",
+      "category": "repair",
+      "label": "오늘의집 몰딩",
+      "cta": "몰딩 보러가기",
+      "url": "https://ocayn.info/t8g3e0nr2g",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "collected",
+      "keywords": [
+        "몰딩",
+        "걸레받이",
+        "몰딩 시공"
+      ],
+      "product_count": 2682,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-sheet",
+      "category": "repair",
+      "label": "오늘의집 시트지",
+      "cta": "시트지 보러가기",
+      "url": "https://ocayn.info/t8g3e0mhrl",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "시트지",
+        "인테리어 필름",
+        "셀프 필름시공"
+      ],
+      "product_count": 6867,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-grout",
+      "category": "repair",
+      "label": "오늘의집 줄눈",
+      "cta": "줄눈 보러가기",
+      "url": "https://ocayn.info/t8g3e0m4wq",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "collected",
+      "keywords": [
+        "줄눈",
+        "줄눈 시공",
+        "타일 줄눈"
+      ],
+      "product_count": 345,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-screen-door",
+      "category": "repair",
+      "label": "오늘의집 방충망",
+      "cta": "방충망 보러가기",
+      "url": "https://ocayn.info/t8g3e0ncnh",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "active",
+      "keywords": [
+        "방충망",
+        "방충망 교체",
+        "창문 방충망"
+      ],
+      "product_count": 1782,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-ohouse-draft-strip",
+      "category": "repair",
+      "label": "오늘의집 문풍지",
+      "cta": "문풍지 보러가기",
+      "url": "https://ocayn.info/t8g3e0mw65",
+      "merchant": "오늘의집",
+      "network": "tenping",
+      "payout": "최대 3.2% (구매확정 당일 검증)",
+      "status": "collected",
+      "keywords": [
+        "문풍지",
+        "외풍차단",
+        "창문 단열"
+      ],
+      "product_count": 464,
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "move-cpa-isastory",
+      "category": "moving",
+      "label": "이사스토리",
+      "cta": "이사스토리 무료 견적 받기",
+      "url": "https://ocayn.info/t8g3e0q7ih",
+      "merchant": "이사스토리",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2019012309580003",
+      "payout": "건당 20,750원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "60%",
+      "verify_period": "7영업일",
+      "status": "collected",
+      "keywords": [
+        "이사비용",
+        "이사업체 추천",
+        "이사 상담",
+        "우수업체 비교"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "move-cpa-isatime",
+      "category": "moving",
+      "label": "이사타임",
+      "cta": "이사타임 무료 견적 받기",
+      "url": "https://ocayn.info/t8g3e0qkda",
+      "merchant": "이사타임",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2024112614160001",
+      "payout": "건당 19,200원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "100%",
+      "verify_period": "2영업일",
+      "status": "collected",
+      "keywords": [
+        "이사견적비교",
+        "이사업체 3곳",
+        "이사견적플랫폼"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "move-cpa-wematch",
+      "category": "moving",
+      "label": "위매치다이사",
+      "cta": "위매치다이사 무료 견적 받기",
+      "url": "https://ocayn.info/t7rt9471u7",
+      "merchant": "위매치다이사",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2018112615050001",
+      "payout": "건당 18,000원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "65%",
+      "verify_period": "3영업일",
+      "status": "active",
+      "keywords": [
+        "이사업체 비교",
+        "나쁜이사 피하기",
+        "내주변 이사업체",
+        "에어컨 설치업체"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "move-cpa-isabang-main",
+      "category": "moving",
+      "label": "서경석의 이사방",
+      "cta": "서경석의 이사방 무료 견적 받기",
+      "url": "https://ocayn.info/t7rujwdign",
+      "merchant": "서경석의 이사방",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2019050216000001",
+      "payout": "건당 15,400원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "60%",
+      "verify_period": "3영업일",
+      "status": "collected",
+      "keywords": [
+        "이사방",
+        "서경석 이사방",
+        "이사 우수지점 견적"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "move-cpa-cleandays",
+      "category": "moving",
+      "label": "클린데이즈",
+      "cta": "클린데이즈 무료 견적 받기",
+      "url": "https://ocayn.info/t73brwzpph",
+      "merchant": "클린데이즈",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2021101813230001",
+      "payout": "건당 7,200원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "60%",
+      "verify_period": "3영업일",
+      "status": "collected",
+      "keywords": [
+        "청소비용",
+        "무료 청소견적",
+        "공간살균"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "move-cpa-isabang-oneroom",
+      "category": "moving",
+      "label": "이사방 (원룸/용달)",
+      "cta": "이사방 (원룸/용달) 무료 견적 받기",
+      "url": "https://ocayn.info/t8g3e0qzsq",
+      "merchant": "이사방 (원룸/용달)",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2019121013160001",
+      "payout": "건당 7,000원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "60%",
+      "verify_period": "3영업일",
+      "status": "active",
+      "keywords": [
+        "원룸이사",
+        "용달이사",
+        "소형이사",
+        "1인가구 이사",
+        "오피스텔 이사"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "move-cpa-cleanmania",
+      "category": "moving",
+      "label": "청소매니아",
+      "cta": "청소매니아 무료 견적 받기",
+      "url": "https://ocayn.info/t8g3e0q7ig",
+      "merchant": "청소매니아",
+      "network": "tenping",
+      "campaign_type": "CPA 참여형",
+      "campaign_id": "2019091914030001",
+      "payout": "건당 6,000원",
+      "conversion": "견적/상담 신청 완료",
+      "min_approval": "70%",
+      "verify_period": "3영업일",
+      "status": "collected",
+      "keywords": [
+        "청소업체",
+        "무료견적",
+        "청소 플랫폼"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-door-repair",
+      "category": "repair",
+      "label": "숨고 문 설치 및 수리",
+      "cta": "문 설치 및 수리 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EB%25AC%25B8-%25EC%2584%25A4%25EC%25B9%2598-%25EC%2588%2598%25EB%25A6%25AC%3Ffrom%3D%25EC%259D%25BC%25EB%25B0%2598%2520%25EC%259A%2594%25EC%25B2%25AD%25EC%2584%259C",
+      "dest": "https://soomgo.com/hire/%EB%AC%B8-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "문수리",
+        "방문수리",
+        "문 교체",
+        "문짝 수리"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "verified": "사용자 실측 (링크프라이스 직접 생성)"
+    },
+    {
+      "key": "repair-soomgo-door-build",
+      "category": "repair",
+      "label": "숨고 도어 시공",
+      "cta": "도어 시공 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EB%258F%2584%25EC%2596%25B4-%25EC%258B%259C%25EA%25B3%25B5",
+      "dest": "https://soomgo.com/hire/%EB%8F%84%EC%96%B4-%EC%8B%9C%EA%B3%B5",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "도어시공",
+        "현관문 시공",
+        "문 시공"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-middle-door",
+      "category": "repair",
+      "label": "숨고 중문 시공",
+      "cta": "중문 시공 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%25A4%2591%25EB%25AC%25B8-%25EC%258B%259C%25EA%25B3%25B5",
+      "dest": "https://soomgo.com/hire/%EC%A4%91%EB%AC%B8-%EC%8B%9C%EA%B3%B5",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "중문",
+        "중문 시공",
+        "중문 설치 비용"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-doorlock",
+      "category": "repair",
+      "label": "숨고 열쇠·도어락 설치 및 수리",
+      "cta": "열쇠·도어락 설치 및 수리 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%2597%25B4%25EC%2587%25A0-%25EB%258F%2584%25EC%2596%25B4%25EB%259D%25BD-%25EC%2584%25A4%25EC%25B9%2598-%25EC%2588%2598%25EB%25A6%25AC",
+      "dest": "https://soomgo.com/hire/%EC%97%B4%EC%87%A0-%EB%8F%84%EC%96%B4%EB%9D%BD-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "도어락 교체",
+        "디지털도어락 설치",
+        "열쇠 수리"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-doorlock-urgent",
+      "category": "repair",
+      "label": "숨고 (긴급) 도어락 고장",
+      "cta": "(긴급) 도어락 고장 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EA%25B8%25B4%25EA%25B8%2589-%25EB%258F%2584%25EC%2596%25B4%25EB%259D%25BD-%25EA%25B3%25A0%25EC%259E%25A5",
+      "dest": "https://soomgo.com/hire/%EA%B8%B4%EA%B8%89-%EB%8F%84%EC%96%B4%EB%9D%BD-%EA%B3%A0%EC%9E%A5",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "도어락 고장",
+        "도어락 긴급출동",
+        "문 안열림"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-screen-door",
+      "category": "repair",
+      "label": "숨고 방충망 설치 및 수리",
+      "cta": "방충망 설치 및 수리 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EB%25B0%25A9%25EC%25B6%25A9%25EB%25A7%259D-%25EC%2584%25A4%25EC%25B9%2598-%25EC%2588%2598%25EB%25A6%25AC",
+      "dest": "https://soomgo.com/hire/%EB%B0%A9%EC%B6%A9%EB%A7%9D-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "방충망 교체",
+        "방충망 수리",
+        "창문 방충망"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-sash",
+      "category": "repair",
+      "label": "숨고 샷시 설치 및 수리",
+      "cta": "샷시 설치 및 수리 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%25B0%25BD%25EB%25AC%25B8-%25EC%2584%25A4%25EC%25B9%2598-%25EC%2588%2598%25EB%25A6%25AC",
+      "dest": "https://soomgo.com/hire/%EC%B0%BD%EB%AC%B8-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "샷시 교체",
+        "창호 시공",
+        "창문 수리"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-glass",
+      "category": "repair",
+      "label": "숨고 유리 제작 및 시공",
+      "cta": "유리 제작 및 시공 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%259C%25A0%25EB%25A6%25AC-%25EC%25A0%259C%25EC%259E%2591%25EB%25B0%258F%25EC%258B%259C%25EA%25B3%25B5",
+      "dest": "https://soomgo.com/hire/%EC%9C%A0%EB%A6%AC-%EC%A0%9C%EC%9E%91%EB%B0%8F%EC%8B%9C%EA%B3%B5",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "유리 교체",
+        "거울 시공",
+        "강화유리 제작"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-plumbing",
+      "category": "repair",
+      "label": "숨고 수도 관련 설치 및 수리",
+      "cta": "수도 관련 설치 및 수리 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%2588%2598%25EB%258F%2584-%25EC%2584%25A4%25EC%25B9%2598-%25EC%2588%2598%25EB%25A6%25AC",
+      "dest": "https://soomgo.com/hire/%EC%88%98%EB%8F%84-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "수전 교체",
+        "싱크대 수도",
+        "수도 수리"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-leak",
+      "category": "repair",
+      "label": "숨고 누수 탐지·공사",
+      "cta": "누수 탐지·공사 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EB%2588%2584%25EC%2588%2598-%25ED%2583%2590%25EC%25A7%2580",
+      "dest": "https://soomgo.com/hire/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "누수 탐지",
+        "천장 누수",
+        "누수 공사 비용"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-washer",
+      "category": "repair",
+      "label": "숨고 세탁기 설치 및 수리",
+      "cta": "세탁기 설치 및 수리 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%2584%25B8%25ED%2583%2581%25EA%25B8%25B0-%25EC%2584%25A4%25EC%25B9%2598-%25EB%25B0%258F-%25EC%2588%2598%25EB%25A6%25AC",
+      "dest": "https://soomgo.com/hire/%EC%84%B8%ED%83%81%EA%B8%B0-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EC%88%98%EB%A6%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "세탁기 설치",
+        "건조기 설치",
+        "세탁기 이전설치"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-aircon",
+      "category": "repair",
+      "label": "숨고 에어컨 설치 및 수리",
+      "cta": "에어컨 설치 및 수리 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%2597%2590%25EC%2596%25B4%25EC%25BB%25A8-%25EC%2584%25A4%25EC%25B9%2598-%25EC%2588%2598%25EB%25A6%25AC",
+      "dest": "https://soomgo.com/hire/%EC%97%90%EC%96%B4%EC%BB%A8-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "에어컨 설치",
+        "에어컨 이전설치",
+        "에어컨 수리"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-tv-mount",
+      "category": "repair",
+      "label": "숨고 벽걸이TV 설치 및 철거",
+      "cta": "벽걸이TV 설치 및 철거 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EB%25B2%25BD%25EA%25B1%25B8%25EC%259D%25B4TV-%25EC%2584%25A4%25EC%25B9%2598-%25EC%25B2%25A0%25EA%25B1%25B0",
+      "dest": "https://soomgo.com/hire/%EB%B2%BD%EA%B1%B8%EC%9D%B4TV-%EC%84%A4%EC%B9%98-%EC%B2%A0%EA%B1%B0",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "벽걸이TV 설치",
+        "TV 벽걸이 시공",
+        "TV 철거"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-light",
+      "category": "repair",
+      "label": "숨고 전등 교체·설치",
+      "cta": "전등 교체·설치 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%25A0%2584%25EB%2593%25B1%25EA%25B5%2590%25EC%25B2%25B4-%25EC%2584%25A4%25EC%25B9%2598",
+      "dest": "https://soomgo.com/hire/%EC%A0%84%EB%93%B1%EA%B5%90%EC%B2%B4-%EC%84%A4%EC%B9%98",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "collected",
+      "keywords": [
+        "전등 교체",
+        "조명 설치",
+        "LED 교체"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-boiler",
+      "category": "repair",
+      "label": "숨고 보일러 설치 및 수리",
+      "cta": "보일러 설치 및 수리 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EB%25B3%25B4%25EC%259D%25BC%25EB%259F%25AC-%25EC%2584%25A4%25EC%25B9%2598-%25EC%2588%2598%25EB%25A6%25AC",
+      "dest": "https://soomgo.com/hire/%EB%B3%B4%EC%9D%BC%EB%9F%AC-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "collected",
+      "keywords": [
+        "보일러 교체",
+        "보일러 수리",
+        "지역난방"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "repair-soomgo-draft",
+      "category": "repair",
+      "label": "숨고 외풍차단·틈막이 시공",
+      "cta": "외풍차단·틈막이 시공 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%2599%25B8%25ED%2592%258D%25EC%25B0%25A8%25EB%258B%25A8%25ED%258B%2588%25EB%25A7%2589%25EC%259D%25B4-%25EC%258B%259C%25EA%25B3%25B5",
+      "dest": "https://soomgo.com/hire/%EC%99%B8%ED%92%8D%EC%B0%A8%EB%8B%A8%ED%8B%88%EB%A7%89%EC%9D%B4-%EC%8B%9C%EA%B3%B5",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "active",
+      "keywords": [
+        "외풍차단",
+        "틈막이 시공",
+        "창문 단열"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05"
+    },
+    {
+      "key": "move-soomgo-home",
+      "category": "moving",
+      "label": "숨고 가정이사 (투룸 이상)",
+      "cta": "가정이사 (투룸 이상) 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EA%25B0%2580%25EC%25A0%2595-%25EC%259D%25B4%25EC%2582%25AC-%25ED%2588%25AC%25EB%25A3%25B8-%25EC%2593%25B0%25EB%25A6%25AC%25EB%25A3%25B8",
+      "dest": "https://soomgo.com/hire/%EA%B0%80%EC%A0%95-%EC%9D%B4%EC%82%AC-%ED%88%AC%EB%A3%B8-%EC%93%B0%EB%A6%AC%EB%A3%B8",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "collected",
+      "keywords": [
+        "가정이사",
+        "포장이사",
+        "투룸 이사",
+        "쓰리룸 이사"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "issue": "보류: 같은 수요를 텐핑 건당 정액 CPA(이사마켓 20,750원 등)가 이미 받고 있어 중복. 텐핑 승인율이 떨어질 때 교체 후보."
+    },
+    {
+      "key": "move-soomgo-oneroom",
+      "category": "moving",
+      "label": "숨고 원룸·소형 이사",
+      "cta": "원룸·소형 이사 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%259B%2590%25EB%25A3%25B8-%25EC%2586%258C%25ED%2598%2595-%25EC%259D%25B4%25EC%2582%25AC",
+      "dest": "https://soomgo.com/hire/%EC%9B%90%EB%A3%B8-%EC%86%8C%ED%98%95-%EC%9D%B4%EC%82%AC",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "collected",
+      "keywords": [
+        "원룸이사",
+        "소형이사",
+        "1인가구 이사"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "issue": "보류: 같은 수요를 텐핑 건당 정액 CPA(이사마켓 20,750원 등)가 이미 받고 있어 중복. 텐핑 승인율이 떨어질 때 교체 후보."
+    },
+    {
+      "key": "move-soomgo-truck",
+      "category": "moving",
+      "label": "숨고 용달·화물 운송",
+      "cta": "용달·화물 운송 견적 받기",
+      "url": "https://lpweb.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%259A%25A9%25EB%258B%25AC-%25EC%259A%25B4%25EC%2586%25A1",
+      "dest": "https://soomgo.com/hire/%EC%9A%A9%EB%8B%AC-%EC%9A%B4%EC%86%A1",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "collected",
+      "keywords": [
+        "용달이사",
+        "화물운송",
+        "짐 옮기기"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "issue": "보류: 같은 수요를 텐핑 건당 정액 CPA(이사마켓 20,750원 등)가 이미 받고 있어 중복. 텐핑 승인율이 떨어질 때 교체 후보."
+    },
+    {
+      "key": "move-soomgo-movein-clean",
+      "category": "moving",
+      "label": "숨고 이사·입주 청소업체",
+      "cta": "이사·입주 청소업체 견적 받기",
+      "url": "https://linkmoa.kr/click.php?m=soomgo&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsoomgo.com%2Fhire%2F%25EC%259D%25B4%25EC%2582%25AC-%25EC%259E%2585%25EC%25A3%25BC-%25EC%25B2%25AD%25EC%2586%258C-%25EC%2597%2585%25EC%25B2%25B4",
+      "dest": "https://soomgo.com/hire/%EC%9D%B4%EC%82%AC-%EC%9E%85%EC%A3%BC-%EC%B2%AD%EC%86%8C-%EC%97%85%EC%B2%B4",
+      "merchant": "숨고",
+      "network": "linkprice",
+      "campaign_type": "CPS 딥링크",
+      "payout": "최대 44.1%",
+      "conversion": "견적 요청 완료",
+      "status": "collected",
+      "keywords": [
+        "입주청소",
+        "이사청소",
+        "새집 청소"
+      ],
+      "collected_at": "2026-09-05",
+      "updated": "2026-09-05",
+      "issue": "보류: 같은 수요를 텐핑 건당 정액 CPA(이사마켓 20,750원 등)가 이미 받고 있어 중복. 텐핑 승인율이 떨어질 때 교체 후보."
+    },
+    {
+      "key": "hotel-urbanstay-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 어반스테이 (여기어때)",
+      "cta": "천안 어반스테이 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686503",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 어반스테이"
+      ]
+    },
+    {
+      "key": "hotel-oncity-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 오엔시티 호텔 (야놀자)",
+      "cta": "천안 오엔시티 호텔 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686504",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 오엔시티 호텔"
+      ]
+    },
+    {
+      "key": "resort-sonobelle-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "소노벨 천안 (여기어때)",
+      "cta": "소노벨 천안 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686507",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "소노벨 천안"
+      ]
+    },
+    {
+      "key": "resort-sonobelle-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "소노벨 천안 (야놀자)",
+      "cta": "소노벨 천안 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686537",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "소노벨 천안"
+      ]
+    },
+    {
+      "key": "hotel-mansion-bridge-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 맨션브릿지 호텔 (여기어때)",
+      "cta": "천안 맨션브릿지 호텔 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686509",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 맨션브릿지 호텔"
+      ]
+    },
+    {
+      "key": "hotel-mansion-bridge-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 맨션브릿지 호텔 (야놀자)",
+      "cta": "천안 맨션브릿지 호텔 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686539",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 맨션브릿지 호텔"
+      ]
+    },
+    {
+      "key": "hotel-pognan-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 호텔 포그난 (여기어때)",
+      "cta": "천안 호텔 포그난 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686518",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 호텔 포그난"
+      ]
+    },
+    {
+      "key": "hotel-pognan-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 호텔 포그난 (야놀자)",
+      "cta": "천안 호텔 포그난 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686540",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 호텔 포그난"
+      ]
+    },
+    {
+      "key": "hotel-rium-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 호텔리움 (여기어때)",
+      "cta": "천안 호텔리움 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686519",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 호텔리움"
+      ]
+    },
+    {
+      "key": "hotel-dongbaek-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 동백호텔 (여기어때)",
+      "cta": "천안 동백호텔 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686520",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 동백호텔"
+      ]
+    },
+    {
+      "key": "hotel-nox-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 녹스호텔 (여기어때)",
+      "cta": "천안 녹스호텔 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686523",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 녹스호텔"
+      ]
+    },
+    {
+      "key": "hotel-yosuguri-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 요수구리 아늑료칸 호텔 (여기어때)",
+      "cta": "천안 요수구리 아늑료칸 호텔 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686524",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 요수구리 아늑료칸 호텔"
+      ]
+    },
+    {
+      "key": "hotel-yosuguri-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 요수구리 아늑료칸 호텔 (야놀자)",
+      "cta": "천안 요수구리 아늑료칸 호텔 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686541",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 요수구리 아늑료칸 호텔"
+      ]
+    },
+    {
+      "key": "hotel-view-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 뷰 호텔 (여기어때)",
+      "cta": "천안 뷰 호텔 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686526",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 뷰 호텔"
+      ]
+    },
+    {
+      "key": "hotel-view-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 뷰 호텔 (야놀자)",
+      "cta": "천안 뷰 호텔 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686542",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 뷰 호텔"
+      ]
+    },
+    {
+      "key": "hotel-havenue-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 H 에비뉴 호텔 (야놀자)",
+      "cta": "천안 H 에비뉴 호텔 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686543",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 H 에비뉴 호텔"
+      ]
+    },
+    {
+      "key": "hotel-jtop-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 제이탑 호텔 (여기어때)",
+      "cta": "천안 제이탑 호텔 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686527",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 제이탑 호텔"
+      ]
+    },
+    {
+      "key": "hotel-justsleep-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 저스트슬립호텔 천안역점 (여기어때)",
+      "cta": "천안 저스트슬립호텔 천안역점 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686529",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 저스트슬립호텔 천안역점"
+      ]
+    },
+    {
+      "key": "hotel-justsleep-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 저스트슬립호텔 천안역점 (야놀자)",
+      "cta": "천안 저스트슬립호텔 천안역점 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686544",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 저스트슬립호텔 천안역점"
+      ]
+    },
+    {
+      "key": "hotel-nu-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 NU(엔유) 호텔 (야놀자)",
+      "cta": "천안 NU(엔유) 호텔 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686545",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 NU(엔유) 호텔"
+      ]
+    },
+    {
+      "key": "hotel-urbant-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 어반트 모텔/온화호텔 (여기어때)",
+      "cta": "천안 어반트 모텔/온화호텔 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686532",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 어반트 모텔/온화호텔"
+      ]
+    },
+    {
+      "key": "hotel-urbant-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 어반트 모텔/온화호텔 (야놀자)",
+      "cta": "천안 어반트 모텔/온화호텔 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686548",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 어반트 모텔/온화호텔"
+      ]
+    },
+    {
+      "key": "hotel-hound-buldang-yeogi",
+      "category": "accommodation",
+      "label": "천안 하운드호텔 불당점 (여기어때)",
+      "cta": "천안 하운드호텔 불당점 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686534",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 하운드호텔 불당점"
+      ]
+    },
+    {
+      "key": "hotel-hound-buldang-yanolja",
+      "category": "accommodation",
+      "label": "천안 하운드호텔 불당점 (야놀자)",
+      "cta": "천안 하운드호텔 불당점 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686549",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 하운드호텔 불당점"
+      ]
+    },
+    {
+      "key": "hotel-loge-cheonan-yeogi",
+      "category": "accommodation",
+      "label": "천안 아산 로지호텔 (여기어때)",
+      "cta": "천안 아산 로지호텔 여기어때 실시간 가격 조회",
+      "url": "https://3ha.in/r/686535",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 아산 로지호텔"
+      ]
+    },
+    {
+      "key": "hotel-loge-cheonan-yanolja",
+      "category": "accommodation",
+      "label": "천안 아산 로지호텔 (야놀자)",
+      "cta": "천안 아산 로지호텔 야놀자 실시간 가격 조회",
+      "url": "https://3ha.in/r/686550",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 모텔",
+        "천안 아산 로지호텔"
+      ]
+    },
+    {
+      "key": "hotel-sonobelle-cheonan-agoda",
+      "category": "accommodation",
+      "label": "소노벨 천안 (아고다)",
+      "cta": "소노벨 천안 아고다 실시간 가격 조회",
+      "url": "https://3ha.in/r/687229",
+      "network": "3hoursahead.com (아고다)",
+      "status": "active",
+      "updated": "2026-09-07",
+      "keywords": [
+        "천안 숙소",
+        "천안 호텔",
+        "천안 리조트",
+        "소노벨 천안",
+        "아고다 천안"
+      ]
+    },
+    {
+      "key": "coupon-agoda-global",
+      "category": "travel_coupon",
+      "label": "아고다 전세계 5% 할인코드",
+      "cta": "아고다 5% 즉시할인 받기",
+      "url": "https://3ha.in/r/684222",
+      "network": "3hoursahead.com (아고다)",
+      "status": "active",
+      "updated": "2026-09-10",
+      "keywords": [
+        "아고다 할인코드",
+        "아고다 5%",
+        "호텔 할인쿠폰"
+      ]
+    },
+    {
+      "key": "coupon-tripcom-mega",
+      "category": "travel_coupon",
+      "label": "트립닷컴 메가세일 70% 특가",
+      "cta": "트립닷컴 메가세일 확인하기",
+      "url": "https://3ha.in/r/684441",
+      "network": "3hoursahead.com (트립닷컴)",
+      "status": "active",
+      "updated": "2026-09-10",
+      "keywords": [
+        "트립닷컴 할인코드",
+        "트립닷컴 메가세일",
+        "트립닷컴 항공권"
+      ]
+    },
+    {
+      "key": "coupon-klook-tours",
+      "category": "travel_coupon",
+      "label": "클룩 투어 6% 할인코드",
+      "cta": "클룩 액티비티 할인받기",
+      "url": "https://3ha.in/r/684262",
+      "network": "3hoursahead.com (클룩)",
+      "status": "active",
+      "updated": "2026-09-10",
+      "keywords": [
+        "클룩 할인코드",
+        "클룩 6%",
+        "유니버설 재팬 티켓"
+      ]
+    },
+    {
+      "key": "coupon-yeogi-domestic",
+      "category": "travel_coupon",
+      "label": "여기어때 국내 숙소 10% 특가",
+      "cta": "여기어때 숙소 예약하기",
+      "url": "https://3ha.in/r/686503",
+      "network": "3hoursahead.com (여기어때)",
+      "status": "active",
+      "updated": "2026-09-10",
+      "keywords": [
+        "여기어때 할인코드",
+        "국내 숙소 할인",
+        "호캉스 특가"
+      ]
+    },
+    {
+      "key": "coupon-yanolja-stay",
+      "category": "travel_coupon",
+      "label": "야놀자 호캉스 15% 할인코드",
+      "cta": "야놀자 15% 쿠폰 받기",
+      "url": "https://3ha.in/r/686504",
+      "network": "3hoursahead.com (야놀자)",
+      "status": "active",
+      "updated": "2026-09-10",
+      "keywords": [
+        "야놀자 할인코드",
+        "야놀자 쿠폰",
+        "레저 특가"
+      ]
+    }
+  ],
+  "slug_map": {
+    "entrance-door-lock-replacement-guide": "repair-soomgo-doorlock",
+    "washbasin-replacement-drain-repair-guide": "repair-soomgo-plumbing",
+    "bathroom-tile-grout-repair-guide": "repair-ohouse-grout",
+    "bathroom-silicone-replacement-guide": "repair-ohouse-silicone",
+    "window-screen-frame-replacement-guide": "repair-soomgo-screen-door",
+    "moving-preparation-checklist": "move-compare-2",
+    "moving-company-quote-comparison": "move-compare-2",
+    "moving-day-checklist": "move-compare-2",
+    "rental-deposit-moving-out-checklist": "move-compare-2",
+    "son-eomneun-nal-moving-guide": "move-compare-2",
+    "moving-ladder-truck-cost-guide": "move-compare-2",
+    "elevator-moving-cost-conditions": "move-compare-2",
+    "packing-moving-cost-factors": "move-packing",
+    "studio-moving-service-comparison": "move-cpa-isabang-oneroom",
+    "moving-cleaning-guide": "move-cleaning",
+    "easy-interior-ideas-for-beginners": "repair-interior",
+    "interior-door-hole-repair-guide": "repair-soomgo-door-repair",
+    "interior-door-replacement-cost-guide": "repair-soomgo-door-repair",
+    "fire-door-repair-replacement-guide": "repair-soomgo-door-repair",
+    "door-handle-hinge-sagging-repair": "repair-soomgo-doorlock",
+    "sliding-middle-door-repair-installation": "repair-soomgo-middle-door",
+    "entrance-steel-gate-repair-cost": "repair-soomgo-door-build",
+    "custom-door-installation-construction-guide": "repair-soomgo-door-build",
+    "commercial-glass-automatic-door-repair-cost": "repair-soomgo-glass",
+    "custom-mirror-glass-installation-guide": "repair-soomgo-glass",
+    "kitchen-sink-faucet-replacement-guide": "repair-soomgo-plumbing",
+    "bathroom-toilet-shower-renovation-guide": "repair-soomgo-plumbing",
+    "window-sash-folding-door-repair-guide": "repair-soomgo-sash",
+    "home-repair-plumbing-estimate-guide": "repair-soomgo-leak",
+    "washer-dryer-moving-installation-cost": "repair-soomgo-washer",
+    "air-conditioner-moving-installation-cost": "repair-soomgo-aircon",
+    "wall-mounted-tv-moving-installation-cost": "repair-soomgo-tv-mount",
+    "no-drill-wall-mounted-tv-installation": "repair-soomgo-tv-mount"
+  },
+  "schema_note": {
+    "status": {
+      "active": "콘텐츠에 사용 중",
+      "collected": "미리 수집만 해둔 링크. 아직 어느 사이트에서도 안 씀",
+      "review": "문제 있음 (issue 필드 참조)",
+      "retired": "사용 중단. 이력 보존용"
+    },
+    "optional_fields": {
+      "merchant": "제휴사/광고주 이름",
+      "network": "제휴 네트워크 (tenping, dbvence, lpweb, linkmoa, ocayn, coupang 등)",
+      "payout": "단가 (예: 'CPA 15000원', 'CPS 5%')",
+      "conversion": "전환 조건 (예: '무료상담 신청 완료')",
+      "keywords": "이 링크를 붙일 키워드 배열",
+      "collected_at": "수집일"
+    }
+  },
+  "_secrets_excluded_note": "이 저장소 사본에서는 coupang/threads 실 API 키 블록을 의도적으로 제외했다. 원본(비밀 포함)은 /Users/sgk/.local/share/adbles-env/dev/A-factory/affiliate-links.json 에만 둔다. 실제 배포 시 COUPANG_ACCESS_KEY/COUPANG_SECRET_KEY 환경변수로 주입할 것.",
+  "topic_map": {
+    "_note": "repair-keyword-*/regional-repair-* 슬러그 끝의 토픽 id → 링크. 규칙 구현은 isatipsadbles/lib/affiliate-match.ts.",
+    "quote": {
+      "door-hole": "repair-soomgo-door-repair",
+      "fire-door": "repair-soomgo-door-repair",
+      "interior-door": "repair-soomgo-door-repair",
+      "bathroom-door": "repair-soomgo-door-repair",
+      "door-hardware": "repair-soomgo-doorlock",
+      "sliding-middle-door": "repair-soomgo-middle-door",
+      "entrance-steel-gate": "repair-soomgo-door-build",
+      "custom-door-install": "repair-soomgo-door-build",
+      "automatic-glass-door": "repair-soomgo-glass",
+      "custom-glass-mirror": "repair-soomgo-glass",
+      "sink-faucet": "repair-soomgo-plumbing",
+      "bathroom-fixture": "repair-soomgo-plumbing",
+      "sash-folding-door": "repair-soomgo-sash",
+      "home-repair-plumbing": "repair-soomgo-leak"
+    },
+    "supply": {
+      "door-hardware": "repair-ohouse-door-handle",
+      "interior-door": "repair-ohouse-door-handle",
+      "entrance-steel-gate": "repair-ohouse-doorlock",
+      "sink-faucet": "repair-ohouse-kitchen-faucet",
+      "bathroom-fixture": "repair-ohouse-bath-faucet",
+      "bathroom-door": "repair-ohouse-silicone",
+      "sash-folding-door": "repair-ohouse-screen-door",
+      "door-hole": "repair-ohouse-sheet"
+    },
+    "regional_moving_quote": {
+      "_rule": "지역 페이지 1순위 키워드 기준",
+      "원룸/오피스텔/용달/소형": "move-cpa-isabang-oneroom",
+      "업체 비교": "move-cpa-wematch",
+      "포장이사": "move-packing",
+      "그 외": "move-compare-2"
+    }
+  }
+}
