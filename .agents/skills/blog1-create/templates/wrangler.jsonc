@@ -1,0 +1,18 @@
+// dist/(Astro 정적 빌드)를 Workers 정적 에셋으로만 서빙한다 — Worker 스크립트 없음.
+// 헤더·리다이렉트는 public/_headers·public/_redirects(빌드 때 dist/로 복사됨)가 맡는다.
+// __WORKER_NAME__과 __DOMAIN__을 실제 값으로 바꿀 것.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "__WORKER_NAME__",
+  "compatibility_date": "2026-09-01",
+  // workers.dev 주소가 색인되면 정본과 중복 문서가 된다 — 커스텀 도메인만 연다.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "__DOMAIN__", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    // 테마가 trailingSlash:true(내부 주소가 전부 "/"로 끝남)라면 유지, 아니면 지운다.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}
