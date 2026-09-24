@@ -1,9 +1,7 @@
 name: gdrive-backup
 
+# 자동 실행(schedule) 중지: 반복 실패로 인해 정지. 필요 시 Actions 탭에서 수동 실행(workflow_dispatch)만 가능.
 on:
-  schedule:
-    # 하루 3번 실행 (UTC 기준 00:00, 08:00, 16:00 / KST 기준 09:00, 17:00, 01:00)
-    - cron: "0 0,8,16 * * *"
   workflow_dispatch:
 
 concurrency:
