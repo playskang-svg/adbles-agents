@@ -1,17 +1,19 @@
 ---
 name: project-jaekyung-business-plan
-description: 재경물류 2026 사업계획서(웹+PPT) 배포 완료 기록과 내용 기준·미확인 사항
+description: 재경물류 회사소개서(웹+PPT, 구 2026 사업계획서) 배포 이력과 내용 기준·미확인 사항
 metadata:
   type: project
 ---
 
-## 배포 완료 — 2026-09-28
+## 배포 이력
 
-- 웹: https://jeakyung.com/business-plan/ (15쪽, 16:9 페이지형, PDF 인쇄 지원)
-- PPT: https://jeakyung.com/business-plan/jaekyung-business-plan-2026.pptx (15장)
-- 저장소 playskang-svg/jeakyung-assets PR #114 squash 머지(1d774f0), Cloudflare Workers Builds success, 실도메인 200 확인
-- 홈 회사소개 "2026 사업계획서 보기" 버튼, 푸터 "사업계획서 · PPT" 링크, sitemap 등록
-- PPT 재생성: `scripts/business-plan/build-pptx.cjs` (웹 문구 수정 시 함께 수정)
+- 2026-09-28 1차: 2026 사업계획서 /business-plan/ (15쪽, PPT 15장) — jeakyung-assets PR #114
+- 2026-09-28 2차: 사용자 요청으로 **외부 홍보·영업용 회사소개서로 전환** — jeakyung-assets PR #115 (2aa0a76)
+  - 웹: https://jeakyung.com/company-profile/ (14쪽)
+  - PPT: https://jeakyung.com/company-profile/jaekyung-company-profile-2026.pptx (14장)
+  - /business-plan/ 은 /company-profile/ 로 이동(noindex). 내부용 로드맵은 제거
+  - 홈 "회사소개서 보기" 버튼, 푸터 "회사소개서 · PPT", sitemap 반영
+  - PPT 재생성: `scripts/company-profile/build-pptx.cjs` (웹 문구 수정 시 함께 수정)
 
 ## 내용 기준
 
