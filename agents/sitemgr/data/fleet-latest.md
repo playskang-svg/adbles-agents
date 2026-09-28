@@ -1,10 +1,10 @@
-# 함대 상태 — 2026-09-27
+# 함대 상태 — 2026-09-28
 
 정상 0 · 주의 5 · 정지 7 (전체 12)
 
 | | 사이트 | 도메인 | 막힌 곳 | 주의 | 링크 치명 |
 |---|---|---|---|---|---|
-| 🔴 | [이사팁스](https://github.com/playskang-svg/isatipsadbles/issues) | `isatips.adbles.com` | 1 | 1 | 0 |
+| 🔴 | [이사팁스](https://github.com/playskang-svg/isatipsadbles/issues) | `isatips.adbles.com` | 2 | 1 | 0 |
 | 🔴 | [일본여행](https://github.com/playskang-svg/japantravelsite/issues) | `japan.noluga.com` | 4 | 1 | 0 |
 | 🔴 | [천안 동남구](https://github.com/playskang-svg/chonan-dongnamgu/issues) | `chonan-dongnamgu.noluga.com` | 4 | 1 | 0 |
 | 🔴 | [천안놀러가](https://github.com/playskang-svg/cheonan-noluga/issues) | `cheonan.noluga.com` | 4 | 1 | 0 |
@@ -19,6 +19,7 @@
 
 ### 🔴 이사팁스
 - 사이트가 열리지 않는다 — https://isatips.adbles.com → 403
+- 14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다
 
 ### 🔴 일본여행
 - agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
