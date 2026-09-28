@@ -10,7 +10,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, WORKSPACE, site, arg, warn, setOutput } from "./profile.mjs";
+import { ROOT, WORKSPACE, site, arg, warn, setOutput, autopostingStopped } from "./profile.mjs";
 
 const s = site();
 const stage = arg("stage", "publish");
@@ -18,6 +18,11 @@ const blockers = [];
 const warnings = [];
 
 const has = (n) => Boolean(process.env[n]);
+
+if ((stage === "release" || stage === "publish") && autopostingStopped()) {
+  console.log("\n  ⏸ 자동 발행 중지됨 (fleet/AUTOPOSTING_STOPPED) — 이번 회차는 쉽니다. 재고는 보존됩니다.\n");
+  setOutput("go", "false"); process.exit(0);
+}
 
 if (stage === "publish") {
   if (!has("ANTHROPIC_API_KEY")) blockers.push("ANTHROPIC_API_KEY 없음 — 글을 쓸 수 없다");

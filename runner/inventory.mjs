@@ -20,7 +20,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { WORKSPACE, site, arg, die, setOutput } from "./profile.mjs";
+import { WORKSPACE, site, arg, die, setOutput, autopostingStopped } from "./profile.mjs";
 
 const s = site();
 const INV = join(WORKSPACE, ".fleet", "inventory");
@@ -91,6 +91,7 @@ function list() {
  * 하나가 막혔다고 재고 전체가 멈추면 안 된다.
  */
 function release() {
+  if (autopostingStopped()) { console.log("\n⏸ 자동 발행 중지됨 (fleet/AUTOPOSTING_STOPPED) — 방출하지 않습니다.\n"); setOutput("released", "0"); return; }
   const want = Number(arg("n", 1));
   const list = items();
   if (!list.length) { console.log(`\n${s.label} 재고 없음 — 발행할 것이 없습니다.\n`); setOutput("released", "0"); return; }
