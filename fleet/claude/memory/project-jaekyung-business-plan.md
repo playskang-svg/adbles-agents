@@ -14,6 +14,12 @@ metadata:
   - /business-plan/ 은 /company-profile/ 로 이동(noindex). 내부용 로드맵은 제거
   - 홈 "회사소개서 보기" 버튼, 푸터 "회사소개서 · PPT", sitemap 반영
   - PPT 재생성: `scripts/company-profile/build-pptx.cjs` (웹 문구 수정 시 함께 수정)
+- 2026-09-29 3차: jeakyung-assets PR #116
+  - 서비스 카드 4장 실제 현장 동작 사진으로 교체(img/svc-*.webp, 번호판·타사로고·인물 블러). 컨설팅 카드는 기존 유지
+  - 파트너사에 푸드나무 추가(홈 PartnersSection + 회사소개서·PPT 강조)
+  - **대표 연락처 변경(사용자 지시): 010-5516-0301 / sk@jeakyung.com** — 홈·서비스·뉴스·개인정보 푸터·위치, 회사소개서, PPT. 사용자 입력은 "01005516-0301"(자릿수 초과)이라 010-5516-0301로 해석
+  - 본사 062-952-9794 · Fax 062-962-9795 는 유지(삭제 여부 미확인). 그룹웨어 명함 placeholder는 미변경
+  - 이 환경엔 Supabase env가 없어 npm run release 불가 → 산출물(루트 html, assets)에 동일 변경 직접 패치. 다음 정식 빌드 때 source 기준으로 재생성됨
 
 ## 내용 기준
 
