@@ -1,12 +1,12 @@
 {
-  "at": "2026-10-04T06:34:54.076Z",
+  "at": "2026-10-05T06:29:04.362Z",
   "rows": [
     {
       "key": "isatips",
       "label": "이사팁스",
       "domain": "isatips.adbles.com",
       "repo": "playskang-svg/isatipsadbles",
-      "checkedAt": "2026-10-04T06:34:25.700Z",
+      "checkedAt": "2026-10-05T06:28:35.696Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://isatips.adbles.com → 403"
@@ -111,7 +111,7 @@
       "label": "일본여행",
       "domain": "japan.noluga.com",
       "repo": "playskang-svg/japantravelsite",
-      "checkedAt": "2026-10-04T06:34:27.304Z",
+      "checkedAt": "2026-10-05T06:28:37.088Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -174,7 +174,7 @@
       "label": "천안 동남구",
       "domain": "chonan-dongnamgu.noluga.com",
       "repo": "playskang-svg/chonan-dongnamgu",
-      "checkedAt": "2026-10-04T06:34:30.413Z",
+      "checkedAt": "2026-10-05T06:28:40.509Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -237,7 +237,7 @@
       "label": "천안놀러가",
       "domain": "cheonan.noluga.com",
       "repo": "playskang-svg/cheonan-noluga",
-      "checkedAt": "2026-10-04T06:34:31.499Z",
+      "checkedAt": "2026-10-05T06:28:41.479Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -296,11 +296,90 @@
       }
     },
     {
+      "key": "batterycall",
+      "label": "배터리콜",
+      "domain": "batterycall.kr",
+      "repo": "playskang-svg/baro-battery",
+      "checkedAt": "2026-10-05T06:28:44.603Z",
+      "health": "정지",
+      "blockers": [
+        "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
+      ],
+      "warnings": [
+        "현재 GitHub 토큰으로 시크릿 목록을 조회할 수 없어 등록 여부를 판정하지 않았다"
+      ],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [
+        {
+          "name": "agents-release (배터리콜)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        },
+        {
+          "name": "agents-linkfix (배터리콜)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        },
+        {
+          "name": "agents-daily (배터리콜)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        }
+      ],
+      "secrets": {
+        "missing": [],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        }
+      ],
+      "linkfix": null,
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 0,
+        "target": 2
+      }
+    },
+    {
       "key": "petpedia",
       "label": "펫피디아",
       "domain": "pet.tipspedia.kr",
       "repo": "playskang-svg/pet-tipspedia",
-      "checkedAt": "2026-10-04T06:34:38.834Z",
+      "checkedAt": "2026-10-05T06:28:49.625Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -363,7 +442,7 @@
       "label": "퍼니테스트",
       "domain": "funnytest.noluga.com",
       "repo": "playskang-svg/funnytest",
-      "checkedAt": "2026-10-04T06:34:52.831Z",
+      "checkedAt": "2026-10-05T06:29:03.125Z",
       "health": "정지",
       "blockers": [
         "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인"
@@ -407,7 +486,7 @@
       "label": "수리위키",
       "domain": "suriwiki.com",
       "repo": "playskang-svg/rsuri",
-      "checkedAt": "2026-10-04T06:34:54.076Z",
+      "checkedAt": "2026-10-05T06:29:04.361Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://suriwiki.com → 403"
@@ -531,7 +610,7 @@
       "label": "VPN",
       "domain": "vpn.adbles.com",
       "repo": "playskang-svg/vpn",
-      "checkedAt": "2026-10-04T06:34:29.331Z",
+      "checkedAt": "2026-10-05T06:28:39.320Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -604,88 +683,11 @@
       }
     },
     {
-      "key": "batterycall",
-      "label": "배터리콜",
-      "domain": "batterycall.kr",
-      "repo": "playskang-svg/baro-battery",
-      "checkedAt": "2026-10-04T06:34:33.724Z",
-      "health": "주의",
-      "blockers": [],
-      "warnings": [
-        "현재 GitHub 토큰으로 시크릿 목록을 조회할 수 없어 등록 여부를 판정하지 않았다"
-      ],
-      "live": {
-        "home": {
-          "status": 200,
-          "ok": true
-        },
-        "robots": {
-          "status": 200,
-          "ok": true
-        },
-        "sitemap": {
-          "status": 200,
-          "ok": true
-        }
-      },
-      "indexnow": null,
-      "workflows": [
-        {
-          "name": "agents-release (배터리콜)",
-          "last": "success",
-          "days": 0,
-          "recentFailures": 0
-        },
-        {
-          "name": "agents-linkfix (배터리콜)",
-          "last": "success",
-          "days": 0,
-          "recentFailures": 0
-        },
-        {
-          "name": "agents-daily (배터리콜)",
-          "last": "success",
-          "days": 0,
-          "recentFailures": 0
-        }
-      ],
-      "secrets": {
-        "missing": [],
-        "present": []
-      },
-      "freshness": [
-        {
-          "agent": "rankcheck",
-          "state": "없음",
-          "days": null,
-          "note": "산출물 디렉터리가 없다"
-        },
-        {
-          "agent": "goldkey",
-          "state": "없음",
-          "days": null,
-          "note": "산출물 디렉터리가 없다"
-        },
-        {
-          "agent": "linkfix",
-          "state": "없음",
-          "days": null,
-          "note": "산출물 디렉터리가 없다"
-        }
-      ],
-      "linkfix": null,
-      "cadence": {
-        "days": 14,
-        "publishedCommits": 2,
-        "target": 2
-      }
-    },
-    {
       "key": "nutrifit",
       "label": "뉴트리핏",
       "domain": "nutrifit.kr",
       "repo": "playskang-svg/nutrifit",
-      "checkedAt": "2026-10-04T06:34:35.741Z",
+      "checkedAt": "2026-10-05T06:28:46.611Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -777,7 +779,7 @@
       "label": "가전비교연구소",
       "domain": "gajun.kr",
       "repo": "playskang-svg/gajun-onesearch",
-      "checkedAt": "2026-10-04T06:34:37.599Z",
+      "checkedAt": "2026-10-05T06:28:48.427Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -845,7 +847,7 @@
       "linkfix": null,
       "cadence": {
         "days": 14,
-        "publishedCommits": 1,
+        "publishedCommits": 4,
         "target": 2
       }
     },
@@ -854,7 +856,7 @@
       "label": "애드블스 허브",
       "domain": "adbles.com",
       "repo": "psaksg-debug/teogisa",
-      "checkedAt": "2026-10-04T06:34:51.940Z",
+      "checkedAt": "2026-10-05T06:29:02.539Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
