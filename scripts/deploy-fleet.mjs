@@ -254,12 +254,12 @@ Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>`;
  *
  * 원본이 두 곳으로 갈라지는 것을 막는 장치다.
  *   기존 6종(goldkey·rankcheck·autoindex·linkmgr·postgen·titlegen) → 원본은 ~/dev/Agent
- *   신규 2종(linkfix·sitemgr)                                    → 원본은 이 저장소
+ *   신규 3종(linkfix·sitemgr·keyword-site-builder)                                 → 원본은 이 저장소
  * 신규 2종은 ~/dev/Agent 에 심볼릭 링크로 걸어 로컬 스킬 탐색이 되게 한다.
  */
 function cmdPullAgents() {
   const VENDORED = ["goldkey", "rankcheck", "autoindex", "linkmgr", "postgen", "titlegen"];
-  const OWNED = ["linkfix", "sitemgr"];
+  const OWNED = ["linkfix", "sitemgr", "keyword-site-builder"];
   const SRC = join(homedir(), "dev", "Agent");
   const dry = flag("dry-run");
   console.log(`\n▶ 에이전트 원본 동기화${dry ? " (미리보기)" : ""}\n`);
@@ -287,7 +287,7 @@ function cmdPullAgents() {
     console.log(`  → ${a.padEnd(11)} ~/dev/Agent/${a} ${already ? "이미 연결됨" : "링크 생성"} (원본은 이 저장소)`);
   }
   console.log(`\n기존 6종은 ~/dev/Agent 가 원본이다. 거기서 고치고 이 명령으로 끌어온다.`);
-  console.log(`신규 2종은 이 저장소가 원본이다. 여기서 고치면 링크를 통해 로컬에도 반영된다.\n`);
+  console.log(`신규 3종은 이 저장소가 원본이다. 여기서 고치면 링크를 통해 로컬에도 반영된다.\n`);
 }
 
 
