@@ -4,3 +4,5 @@
 - [제외된 주제 — 개인회생·건강정보](rejected-topics-personal-rehab-health.md) — 이미 걸러낸 주제, 다시 권하지 않는다.
 - [자동화·멀티디바이스 기본 전제](automation-and-multidevice-default.md) — 반복은 스크립트화, 산출물은 동기화되는 위치에.
 - [확정 사실은 메모리에 기록](record-confirmed-facts-to-memory.md) — 승인/반려·마감일·수익·배포·계약은 확정 즉시 기록.
+- [재경 회사소개서](project-jaekyung-business-plan.md) — 2026-09-28 jeakyung.com/company-profile/ 웹+PPT 배포(사업계획서에서 전환), 미확인 사항 포함.
+- [재경 관리감독자 교육](project-jaekyung-safety-training.md) — 2026-10-16 비대면, 이혜원 과장, 80,000원. 입금 여부 미확인.
