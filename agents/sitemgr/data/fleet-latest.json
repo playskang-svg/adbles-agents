@@ -1,12 +1,12 @@
 {
-  "at": "2026-10-22T05:39:37.792Z",
+  "at": "2026-10-23T05:39:52.552Z",
   "rows": [
     {
       "key": "isatips",
       "label": "이사팁스",
       "domain": "isatips.adbles.com",
       "repo": "playskang-svg/isatipsadbles",
-      "checkedAt": "2026-10-22T05:39:20.715Z",
+      "checkedAt": "2026-10-23T05:39:33.736Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://isatips.adbles.com → 403"
@@ -111,7 +111,7 @@
       "label": "일본여행",
       "domain": "japan.noluga.com",
       "repo": "playskang-svg/japantravelsite",
-      "checkedAt": "2026-10-22T05:39:21.901Z",
+      "checkedAt": "2026-10-23T05:39:35.408Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -174,7 +174,7 @@
       "label": "천안 동남구",
       "domain": "chonan-dongnamgu.noluga.com",
       "repo": "playskang-svg/chonan-dongnamgu",
-      "checkedAt": "2026-10-22T05:39:25.178Z",
+      "checkedAt": "2026-10-23T05:39:39.107Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -237,7 +237,7 @@
       "label": "천안놀러가",
       "domain": "cheonan.noluga.com",
       "repo": "playskang-svg/cheonan-noluga",
-      "checkedAt": "2026-10-22T05:39:26.229Z",
+      "checkedAt": "2026-10-23T05:39:40.361Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -300,7 +300,7 @@
       "label": "배터리콜",
       "domain": "batterycall.kr",
       "repo": "playskang-svg/baro-battery",
-      "checkedAt": "2026-10-22T05:39:28.375Z",
+      "checkedAt": "2026-10-23T05:39:42.786Z",
       "health": "정지",
       "blockers": [
         "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
@@ -379,7 +379,7 @@
       "label": "펫피디아",
       "domain": "pet.tipspedia.kr",
       "repo": "playskang-svg/pet-tipspedia",
-      "checkedAt": "2026-10-22T05:39:33.915Z",
+      "checkedAt": "2026-10-23T05:39:48.353Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -442,7 +442,7 @@
       "label": "퍼니테스트",
       "domain": "funnytest.noluga.com",
       "repo": "playskang-svg/funnytest",
-      "checkedAt": "2026-10-22T05:39:36.378Z",
+      "checkedAt": "2026-10-23T05:39:51.038Z",
       "health": "정지",
       "blockers": [
         "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인"
@@ -486,7 +486,7 @@
       "label": "수리위키",
       "domain": "suriwiki.com",
       "repo": "playskang-svg/rsuri",
-      "checkedAt": "2026-10-22T05:39:37.791Z",
+      "checkedAt": "2026-10-23T05:39:52.552Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://suriwiki.com → 403"
@@ -610,7 +610,7 @@
       "label": "VPN",
       "domain": "vpn.adbles.com",
       "repo": "playskang-svg/vpn",
-      "checkedAt": "2026-10-22T05:39:24.066Z",
+      "checkedAt": "2026-10-23T05:39:37.806Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -678,7 +678,7 @@
       "linkfix": null,
       "cadence": {
         "days": 14,
-        "publishedCommits": 9,
+        "publishedCommits": 6,
         "target": 2
       }
     },
@@ -687,7 +687,7 @@
       "label": "뉴트리핏",
       "domain": "nutrifit.kr",
       "repo": "playskang-svg/nutrifit",
-      "checkedAt": "2026-10-22T05:39:30.505Z",
+      "checkedAt": "2026-10-23T05:39:44.890Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -779,7 +779,7 @@
       "label": "가전비교연구소",
       "domain": "gajun.kr",
       "repo": "playskang-svg/gajun-onesearch",
-      "checkedAt": "2026-10-22T05:39:32.648Z",
+      "checkedAt": "2026-10-23T05:39:46.969Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -856,7 +856,7 @@
       "label": "애드블스 허브",
       "domain": "adbles.com",
       "repo": "psaksg-debug/teogisa",
-      "checkedAt": "2026-10-22T05:39:35.578Z",
+      "checkedAt": "2026-10-23T05:39:50.125Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
