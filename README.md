@@ -127,6 +127,7 @@ node agents/sitemgr/scripts/sitemgr.mjs fleet
 |---|---|---|
 | goldkey · rankcheck · autoindex · linkmgr · postgen · titlegen | `~/dev/Agent/<이름>` | 거기서 고치고 `node scripts/deploy-fleet.mjs pull-agents` |
 | **linkfix · sitemgr** | **이 저장소** `agents/<이름>` | 여기서 고친다. `~/dev/Agent/` 에 심볼릭 링크가 걸려 있어 로컬 스킬 탐색도 된다 |
+| **keyword-site-builder** | **이 저장소** `agents/keyword-site-builder` | 키워드 홈페이지 빌더(rsuri `bizhelp/`) 운영 스킬. 코드는 rsuri, 여기엔 구조·절차·함정만. `bash agents/keyword-site-builder/scripts/bootstrap.sh` |
 
 ```bash
 node scripts/deploy-fleet.mjs pull-agents            # ~/dev/Agent → 이 저장소
