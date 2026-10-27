@@ -1,0 +1,10 @@
+# 전자책유입봇 설정. 빈 값이 있으면 에이전트는 글을 쓰지 않고 질문만 남긴다
+title:            # 전자책 제목
+sales_url:        # 판매 페이지 주소 (링크 글에 넣을 주소)
+price:            # 가격·할인 (적힌 값만 글에 쓴다)
+account:          # 게시할 Threads 계정 (예: specialyjounsai 또는 별도 계정)
+queue:            # 큐 폴더 (specialyjounsai 와 같은 계정이면 queue/pinda)
+source:           # 전자책 원고·목차 파일 경로 (선택)
+cover:            # 표지 이미지 경로 (선택)
+reviews: []       # 실제 받은 후기만 (선택)
+daily_drafts: 3   # 하루 초안 수
