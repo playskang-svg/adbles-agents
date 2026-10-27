@@ -15,6 +15,7 @@ devices:
     access: 로컬 PowerShell (Claude Code 세션에서 직접 실행)
     os: Windows 11
     spec: i7-1195G7 / 16GB / Intel Iris Xe (전용 GPU 없음)
+    browser: ego-browser   # 로그인·API 키 발급 등 인증 작업용. 사용자 로그인 세션을 쓰므로 데스크톱 모드에서만
     note: PC가 꺼지거나 절전이면 큐 동기화·봇 상태 확인은 중단된다
     # 다른 PC 없음: ~/.ssh/config 에 등록된 호스트가 없다
 
