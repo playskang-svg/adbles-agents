@@ -7,7 +7,6 @@ github:
   allowed_repos:                  # 토큰은 계정 전체 저장소에 접근 가능하나, 봇은 아래만 허용
     - playskang-svg/adbles-agents # 중앙저장소 — 읽기·커밋·푸시
     - playskang-svg/pindaai       # 핀다AI 사이트(private) — 읽기
-    - playskang-svg/threads-agent # 스레드 예약 앱(Firebase, private) — 읽기
     - playskang-svg/threads-media # 스레드용 공개 미디어 저장소(public) — 이미지 호스팅 후보
 
 devices:
@@ -24,7 +23,7 @@ apis:
     via: gh CLI (keyring 로그인)
     env: []
   - name: threads
-    status: 미연결                 # 이 PC .env/환경변수에 Threads 토큰이 없다. threads-agent 는 토큰을 Firebase 에 암호화 저장한다
+    status: 미연결                 # 이 PC .env/환경변수에 Threads 토큰이 없다. 게시는 Cloudflare Worker 로 할 예정(미구성)
     env: [THREADS_TOKEN, THREADS_USER_ID]   # 직접 게시하려면 .env 에 추가 필요
   - name: image_generation
     status: 미연결                 # Higgsfield·Unsplash 등은 Claude 세션의 MCP 커넥터라 스크립트·서브에이전트에서 호출 불가
