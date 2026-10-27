@@ -10,7 +10,6 @@
     "QUEUE_REPO": "playskang-svg/adbles-agents",
     "QUEUE_BRANCH": "main"
   },
-  // wrangler kv namespace create THREADS_KV 로 만든 id 로 바꾼다
-  "kv_namespaces": [{ "binding": "THREADS_KV", "id": "REPLACE_WITH_KV_ID" }]
+  "kv_namespaces": [{ "binding": "THREADS_KV", "id": "8695f911cbda4c87bb682aa2d06855cb" }]
   // 시크릿(wrangler secret put): GITHUB_TOKEN, THREADS_TOKEN, 선택 THREADS_USER_ID, NOTIFY_WEBHOOK
 }
