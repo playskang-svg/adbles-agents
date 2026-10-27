@@ -5,7 +5,7 @@
 ## 사용법 (랩탑)
 
 ```bash
-cd ~/adbles-agents && git fetch origin handoff/insta-traffic && git checkout handoff/insta-traffic
+cd ~/adbles-agents && git checkout main && git pull
 ```
 
 그다음 pinda-traffic이 있는 프로젝트 폴더에서 Claude Code를 열고 아래처럼 지시한다.
