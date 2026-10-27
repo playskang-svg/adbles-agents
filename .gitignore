@@ -11,7 +11,9 @@ gsc-sa.json
 node_modules/
 dist/
 .wrangler/
-.claude/
+.claude/*
+!.claude/agents/
+!.claude/agents/**
 .agents/
 !.agents/
 .agents/*
