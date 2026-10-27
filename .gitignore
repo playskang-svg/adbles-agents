@@ -35,3 +35,6 @@ agents/goldkey/data/**/expanded-*raw*.json
 !.agents/skills/auto_pub_vercel/**
 !.agents/skills/blog1-create/
 !.agents/skills/blog1-create/**
+
+!.env.example
+backup/
