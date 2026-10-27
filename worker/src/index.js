@@ -1,17 +1,22 @@
-// 핀다 스레드 게시 Worker — GitHub 큐(queue/pinda)에서 도래한 글을 Threads API 로 게시하고 결과를 커밋한다.
-// PC 가 꺼져 있어도 Cloudflare 에서 돈다. 글 작성은 pinda-traffic 에이전트, 게시는 이 Worker 가 맡는다.
-import { parse, isDue, setFields, kstNow, bytesToB64, b64encode, b64decode } from './queue.js';
+// 핀다·스레드1호 게시 Worker — @specialyjounsai 계정의 GitHub 큐(queue/pinda)를 검수 시트와 맞추고, 승인된 글만 게시한다.
+//   draft  → 시트에 검수대기로 올리고 review 로 바꾼다
+//   review → 시트에서 승인되면 문구 반영 + 예약 시각 배정(33→72→69분) 후 queued, 보류면 rejected
+//   queued → 시각이 되면 Threads 에 게시하고 posted/failed 를 파일과 시트에 적는다
+// PC 가 꺼져 있어도 Cloudflare 에서 돈다.
+import { parse, isDue, setFields, setBody, nextSlot, sheetRow, kstNow, bytesToB64, b64encode, b64decode } from './queue.js';
+import { readSheet, appendRows, updateCells } from './sheets.js';
 
 const GH = 'https://api.github.com';
 const TH = 'https://graph.threads.net/v1.0';
 const MEDIA_REPO = 'playskang-svg/threads-media';
 const REFRESH_CRON = '0 18 * * *'; // 매일 03:00 KST
+const INTERVALS = [33, 72, 69]; // config/pinda.yml 의 intervals 와 같게 유지
 
 export default {
   async scheduled(event, env) {
     try {
       if (event.cron === REFRESH_CRON) await refreshToken(env);
-      else await postDue(env);
+      else await run(env);
     } catch (e) {
       await notify(env, `[핀다 Worker] ${e.message}`);
       throw e;
@@ -19,26 +24,71 @@ export default {
   },
 };
 
-async function postDue(env) {
+async function run(env) {
+  const files = await loadQueue(env);
+  if (!files.length) return;
+  // 시트 연결 전(키·시트 ID 없음)에는 검수 단계를 건너뛰고 기존 queued 글만 게시한다
+  // 시트 오류(공유 해제 등)가 나도 이미 승인된 글의 게시는 계속한다
+  const sheet = env.GOOGLE_SA_KEY && env.SHEET_ID ? await readSheet(env).catch((e) => (console.error(e.message), null)) : null;
+  if (sheet) {
+    await pushDrafts(env, files, sheet);
+    await applyReview(env, files, sheet);
+  }
+  await postDue(env, files, sheet);
+}
+
+// shortcut: 실행마다 큐 파일을 모두 읽는다(무료 플랜 서브요청 50개 한도). 큐가 30개를 넘으면 posted·rejected 글을 보관 폴더로 옮길 것
+async function loadQueue(env) {
   const { QUEUE_REPO: repo, QUEUE_BRANCH: ref } = env;
   const res = await gh(env, `/repos/${repo}/contents/queue/pinda?ref=${ref}`, {}, [404]);
-  if (!res.ok) return; // 큐 폴더가 아직 없다
+  if (!res.ok) return []; // 큐 폴더가 아직 없다
   const list = await res.json();
-  if (!Array.isArray(list)) return;
-  const now = Date.now();
-  const due = [];
-  // shortcut: 실행마다 큐 파일을 모두 읽는다(무료 플랜 서브요청 50개 한도). 큐가 40개를 넘으면 posted 글을 보관 폴더로 옮길 것
-  for (const f of list) {
+  const files = [];
+  for (const f of Array.isArray(list) ? list : []) {
     if (f.type !== 'file' || !f.name.endsWith('.md')) continue;
-    const text = b64decode((await (await gh(env, `/repos/${repo}/contents/${f.path}?ref=${ref}`)).json()).content);
-    const q = parse(text);
-    if (q && isDue(q.meta, now)) due.push({ path: f.path, ...q });
+    const q = parse(b64decode((await (await gh(env, `/repos/${repo}/contents/${f.path}?ref=${ref}`)).json()).content));
+    if (q) files.push({ path: f.path, id: f.name.slice(0, -3), ...q });
   }
-  if (!due.length) return;
+  return files;
+}
 
+async function pushDrafts(env, files, sheet) {
+  const drafts = files.filter((f) => f.meta.status === 'draft');
+  const fresh = drafts.filter((f) => !sheet.byId.has(f.id)); // 이미 시트에 있으면(지난 실행에서 커밋만 실패) 상태만 고친다
+  if (fresh.length) await appendRows(env, sheet, fresh.map((f) => sheetRow(f.id, f)));
+  for (const f of drafts) await commitFile(env, f.path, (t) => setFields(t, { status: 'review' }), 'review');
+}
+
+async function applyReview(env, files, sheet) {
+  const byId = new Map(files.map((f) => [f.id, f]));
+  let base = Math.max(Date.now(), ...files.filter((f) => /^(queued|posted)$/.test(f.meta.status)).map((f) => Date.parse(f.meta.scheduled_at) || 0));
+  let idx = Number((await env.THREADS_KV?.get('interval_index')) ?? 0) || 0;
+  const cells = [];
+  for (const row of sheet.rows) {
+    const f = byId.get(row.id);
+    if (!f || f.meta.status !== 'review') continue;
+    if (row.status === '승인') {
+      const [, , topic, hook, body, link, image] = row.cells;
+      base = nextSlot(base, INTERVALS[idx % INTERVALS.length]);
+      idx += 1;
+      const at = kstNow(base);
+      await commitFile(env, f.path, (t) => setBody(setFields(t, {
+        topic: topic ?? f.meta.topic, hook: hook ?? f.meta.hook, link: link || 'false', image: image || 'none', scheduled_at: at, status: 'queued',
+      }), body || f.body), 'queued');
+      cells.push([row.n, 'B', '예약됨'], [row.n, 'H', at]);
+    } else if (row.status === '보류') {
+      await commitFile(env, f.path, (t) => setFields(t, { status: 'rejected' }), 'rejected');
+    }
+  }
+  await env.THREADS_KV?.put('interval_index', String(idx % INTERVALS.length));
+  await updateCells(env, sheet, cells);
+}
+
+async function postDue(env, files, sheet) {
+  const now = Date.now();
   // 장애 뒤 밀린 글이 한꺼번에 나가 간격 규칙이 깨지지 않도록 실행당 1개(가장 이른 글)만 게시
-  due.sort((a, b) => Date.parse(a.meta.scheduled_at) - Date.parse(b.meta.scheduled_at));
-  const p = due[0];
+  const p = files.filter((f) => isDue(f.meta, now)).sort((a, b) => Date.parse(a.meta.scheduled_at) - Date.parse(b.meta.scheduled_at))[0];
+  if (!p) return;
   let fields;
   try {
     fields = { status: 'posted', posted_at: kstNow(), thread_id: await publish(env, p) };
@@ -46,26 +96,27 @@ async function postDue(env) {
     fields = { status: 'failed', failed_reason: e.message };
     await notify(env, `[핀다 Worker] 게시 실패 ${p.path}: ${e.message}`);
   }
-  await commitFields(env, p.path, fields);
+  await commitFile(env, p.path, (t) => setFields(t, fields), fields.status);
+  const row = sheet?.byId.get(p.id);
+  if (row) await updateCells(env, sheet, [
+    [row.n, 'B', fields.status === 'posted' ? '게시됨' : '실패'],
+    [row.n, 'I', fields.posted_at ?? ''],
+    [row.n, 'J', fields.thread_id ?? fields.failed_reason],
+  ]);
 }
 
-// 게시 결과 기록. 사이에 다른 쪽이 파일을 바꿨으면 최신본을 다시 받아 한 번 더 시도한다 — 기록이 빠지면 같은 글이 또 게시된다
-async function commitFields(env, path, fields) {
+// 파일을 최신본 기준으로 고쳐 커밋한다. 사이에 다른 쪽이 바꿨으면 한 번 더 시도 — 기록이 빠지면 같은 글이 또 게시될 수 있다
+async function commitFile(env, path, mutate, label) {
   const { QUEUE_REPO: repo, QUEUE_BRANCH: ref } = env;
   for (let i = 0; i < 2; i++) {
     const file = await (await gh(env, `/repos/${repo}/contents/${path}?ref=${ref}`)).json();
     const res = await gh(env, `/repos/${repo}/contents/${path}`, {
       method: 'PUT',
-      body: JSON.stringify({
-        message: `chore(pinda): ${fields.status} ${path}`,
-        content: b64encode(setFields(b64decode(file.content), fields)),
-        sha: file.sha,
-        branch: ref,
-      }),
+      body: JSON.stringify({ message: `chore(pinda): ${label} ${path}`, content: b64encode(mutate(b64decode(file.content))), sha: file.sha, branch: ref }),
     }, [409, 422]);
     if (res.ok) return;
   }
-  throw new Error(`게시 결과 커밋 실패(중복 게시 위험): ${path} ${JSON.stringify(fields)}`);
+  throw new Error(`큐 커밋 실패(중복 게시 위험): ${path} → ${label}`);
 }
 
 async function publish(env, p) {

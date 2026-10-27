@@ -49,18 +49,17 @@ access.yml 에 없는 자원은 쓰지 않는다. 필요하면 "확인 요청"�
 
 ## 매일 작업 ("오늘 분량 진행해")
 1. pending/questions.md 에 답변이 달린 항목이 있으면 먼저 반영한다.
-2. queue/pinda/ 에서 status: queued 글과 마지막 scheduled_at 을 확인한다.
+2. queue/pinda/ 에서 오늘 이후 핀다 글(target: pinda.kr)의 draft·review·queued 개수를 확인한다.
 3. 하루 핀다 글은 config/threads-1.yml 의 pinda_daily 개수까지만 작성한다. 같은 계정(@specialyjounsai)의 일반 글은 스레드1호(threads-1) 몫이므로 큐를 혼자 채우지 않는다.
-4. scheduled_at 을 간격 규칙으로 배정한다.
+4. 글은 status: draft 로 쓰고 scheduled_at 은 비워 둔다. Worker 가 검수 시트에 올리고, 사람이 승인하면 예약 시각을 정한다.
 5. 필요한 글에는 실사 이미지를 생성해 함께 저장한다.
 6. 접근 허용된 PC가 있으면 큐를 동기화하고 봇 가동 상태를 확인한다. 멈춰 있으면 재시작을 시도하고 결과를 알림으로 보낸다.
 7. 전날 게시 글의 조회·클릭 지표를 가져올 수 있으면 logs/pinda-metrics.md 에 기록하고, 상위 20% 글의 패턴을 다음 글에 반영한다.
 8. logs/pinda-daily.md 에 날짜, 생성 개수, 주제, 이미지 수, 확인 요청 건수를 기록한다.
 
 ## 예약 간격 규칙
-- 직전 글 기준 33분 → 72분 → 69분 → 33분 … 순환한다.
-- 순환 위치는 config/pinda.yml 의 interval_index 에 저장하고 매번 갱신한다.
-- 배정 시각이 window 밖이면 다음 날 window 시작 시각으로 넘기고 순환은 이어간다.
+- 예약은 Worker 가 승인 시점에 한다. 계정 전체(스레드1호 글 포함) 기준 직전 글로부터 33분 → 72분 → 69분 순환, 07:00~24:00 KST.
+- 순환 위치는 Worker KV(interval_index)에 있다. config/pinda.yml 의 interval_index 는 쓰지 않는다.
 
 ## 글 작성 원칙
 - 첫 줄은 후킹: 궁금증, 반전, 공감
@@ -85,8 +84,8 @@ topic: <주제>
 hook: <첫 줄>
 link: true|false
 image: img/YYYY-MM-DD-NN.jpg | none
-scheduled_at: YYYY-MM-DDTHH:MM+09:00
-status: queued
+scheduled_at:
+status: draft
 ---
 <본문>
 

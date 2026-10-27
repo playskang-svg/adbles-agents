@@ -25,6 +25,23 @@ export function setFields(text, fields) {
   return head + text.slice(end);
 }
 
+// front matter 는 두고 본문만 바꾼다
+export const setBody = (text, body) =>
+  text.replace(/^(---\r?\n[\s\S]*?\r?\n---)(\r?\n)?[\s\S]*$/, (_, head) => `${head}\n${body.trim()}\n`);
+
+// 직전 글 시각(base) + 간격(분). KST 00:00~06:59 에 걸리면 그날 07:00 으로 민다
+export function nextSlot(base, minutes) {
+  const t = base + minutes * 60e3;
+  const k = new Date(t + 9 * 3600e3);
+  if (k.getUTCHours() >= 7) return t;
+  k.setUTCHours(7, 0, 0, 0);
+  return k.getTime() - 9 * 3600e3;
+}
+
+// 검수 시트 한 줄: id 상태 주제 후킹 본문 링크 이미지 예약시각 게시시각 결과 메모
+export const sheetRow = (id, { meta, body }) =>
+  [id, '검수대기', meta.topic ?? '', meta.hook ?? '', body, meta.link ?? 'false', meta.image ?? 'none', '', '', '', ''];
+
 // 큐의 scheduled_at 과 같은 KST 표기
 export const kstNow = (now = Date.now()) => new Date(now + 9 * 3600e3).toISOString().slice(0, 16) + '+09:00';
 
