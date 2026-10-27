@@ -2,6 +2,9 @@
   "name": "pinda-threads-poster",
   "main": "src/index.js",
   "compatibility_date": "2026-09-01",
+  // cron 전용이라 공개 URL 은 끈다
+  "workers_dev": false,
+  "preview_urls": false,
   "triggers": {
     // 5분마다 도래한 글 1개 게시, 매일 18:00 UTC(03:00 KST) 토큰 갱신
     "crons": ["*/5 * * * *", "0 18 * * *"]
