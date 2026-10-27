@@ -12,9 +12,8 @@ PC 와 무관하게 5분마다 돌며, 실행당 가장 이른 글 1개만 게�
 
 ```
 cd worker
-wrangler kv namespace create THREADS_KV     # 나온 id 를 wrangler.jsonc 에 넣는다
 wrangler secret put GITHUB_TOKEN            # adbles-agents·threads-media 의 Contents 읽기/쓰기 권한
-wrangler secret put THREADS_TOKEN           # Threads 장기 토큰
+# Threads 장기 토큰은 KV(THREADS_KV)의 token 키에 들어 있다 (2026-10-27 발급, 앱 pinda-poster)
 wrangler secret put NOTIFY_WEBHOOK          # 선택
 wrangler deploy
 ```
