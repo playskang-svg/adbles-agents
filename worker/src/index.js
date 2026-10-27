@@ -21,8 +21,10 @@ export default {
 
 async function postDue(env) {
   const { QUEUE_REPO: repo, QUEUE_BRANCH: ref } = env;
-  const list = await (await gh(env, `/repos/${repo}/contents/queue/pinda?ref=${ref}`)).json();
-  if (!Array.isArray(list)) return; // 큐 폴더가 아직 없다
+  const res = await gh(env, `/repos/${repo}/contents/queue/pinda?ref=${ref}`, {}, [404]);
+  if (!res.ok) return; // 큐 폴더가 아직 없다
+  const list = await res.json();
+  if (!Array.isArray(list)) return;
   const now = Date.now();
   const due = [];
   // shortcut: 실행마다 큐 파일을 모두 읽는다(무료 플랜 서브요청 50개 한도). 큐가 40개를 넘으면 posted 글을 보관 폴더로 옮길 것
