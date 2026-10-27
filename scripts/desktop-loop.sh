@@ -12,6 +12,6 @@ backed=""
 while true; do
   scripts/sync.sh
   [ "$backed" != "$(date +%F)" ] && scripts/backup.sh && backed=$(date +%F)
-  # TODO: 게시 봇 1사이클 호출 (queue/pinda 의 도래한 글 처리). 이 저장소에는 아직 게시 봇이 없다
+  # 게시는 Cloudflare Worker(worker/)가 5분마다 한다. 데스크톱 전용 작업(pending/desktop-tasks.md)을 여기서 처리
   sleep 60
 done
