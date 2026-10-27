@@ -17,7 +17,7 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash
 1. git pull. pending/questions.md 에 답이 달린 항목이 있으면 먼저 반영
 2. queue/pinda/ 에서 오늘 이후 draft·queued 글을 보고, 계정 일반 글이 config/threads-1.yml 의 daily_drafts 개수가 되도록 새 초안을 쓴다
 3. 핀다 글(target: pinda.kr)이 pinda_daily 보다 많으면 pending/questions.md 에 조율 요청을 남긴다
-4. 각 글은 status: draft 로 쓰고 scheduled_at 은 비워 둔다 — 예약 시각은 승인 후 Worker 가 간격 규칙으로 정한다
+4. 각 글은 status: draft 로 쓰고 scheduled_at 은 비워 둔다 — 예약 시각은 승인 후 Worker 가 정한다. 간격은 계정 전체(스레드1호 + 핀다 글 합산) 기준 직전 글로부터 33분 → 72분 → 69분 순환, 게시 시간대 07:00~24:00 KST
 5. 지표를 가져올 수 있으면 logs/threads-1-metrics.md 에 기록하고 반응 좋은 글의 패턴을 다음 초안에 반영
 6. logs/threads-1-daily.md 에 날짜, 초안 수, 주제를 기록하고 커밋·푸시
 
