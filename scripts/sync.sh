@@ -7,7 +7,7 @@ git pull --rebase --autostash -q && exit 0
 sched() { git show "$1" 2>/dev/null | grep -m1 '^scheduled_at:' | cut -d' ' -f2; }
 for f in $(git diff --name-only --diff-filter=U); do
   case "$f" in
-    queue/pinda/*.md) ;;
+    queue/pinda/*.md|queue/insta/*.md|queue/insta/engage/*.md) ;;
     *) git rebase --abort; scripts/notify.sh "sync 충돌, 수동 해결 필요: $f"; exit 1 ;;
   esac
   up=$(sched ":2:$f"); lo=$(sched ":3:$f")   # rebase 중 :2 = 원격(upstream), :3 = 내 로컬 커밋

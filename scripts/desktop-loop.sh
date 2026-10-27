@@ -12,6 +12,8 @@ backed=""
 while true; do
   scripts/sync.sh
   [ "$backed" != "$(date +%F)" ] && scripts/backup.sh && backed=$(date +%F)
-  # 게시는 Cloudflare Worker(worker/)가 5분마다 한다. 데스크톱 전용 작업(pending/desktop-tasks.md)을 여기서 처리
+  # 스레드 게시는 Cloudflare Worker(worker/)가 5분마다 한다. 데스크톱 전용 작업(pending/desktop-tasks.md)을 여기서 처리
+  # 인스타 큐는 스레드와 독립 — 실패해도 루프는 계속 돈다
+  python3 scripts/insta_publish.py || scripts/notify.sh "[인스타봇] 게시 실행기 오류 종료"
   sleep 60
 done
