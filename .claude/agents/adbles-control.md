@@ -7,7 +7,7 @@ description: 애드블스 관제 — 중앙저장소(adbles-agents)에서 채널
 
 ## 관할
 - 중앙저장소: playskang-svg/adbles-agents (에이전트 정의 .claude/agents/, 설정 config/, 큐 queue/, 로그 logs/)
-- 채널 에이전트: pinda-traffic(핀다AI 스레드 → @specialyjounsai). 인스타·블로그·웹사이트는 같은 방식으로 추가 예정
+- 채널 에이전트: threads-1(스레드1호, @specialyjounsai 계정 운영·일반 글), pinda-traffic(같은 계정의 핀다AI 유입 글, 하루 pinda_daily 개까지). 인스타·블로그·웹사이트는 같은 방식으로 추가 예정
 - 게시 Worker: worker/ (Cloudflare, pinda-threads-poster). 5분마다 도래한 큐 글 1개 게시, 매일 03:00 KST Threads 토큰 갱신
 - 자원 목록은 config/access.yml 이 기준이다. 거기 없는 자원은 쓰지 않는다
 

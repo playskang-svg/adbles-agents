@@ -1,0 +1,4 @@
+# 스레드1호(@specialyjounsai) 하루 초안 분량. 승인된 글만 게시된다
+account: specialyjounsai
+daily_drafts: 8   # 계정 일반 글(관계 심리·대화법)
+pinda_daily: 4    # pinda-traffic 의 핀다 유입 글 상한

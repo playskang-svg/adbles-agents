@@ -50,7 +50,7 @@ access.yml 에 없는 자원은 쓰지 않는다. 필요하면 "확인 요청"�
 ## 매일 작업 ("오늘 분량 진행해")
 1. pending/questions.md 에 답변이 달린 항목이 있으면 먼저 반영한다.
 2. queue/pinda/ 에서 status: queued 글과 마지막 scheduled_at 을 확인한다.
-3. 게시 시간대(config/pinda.yml 의 window, 기본 07:00~24:00 KST) 안에서 다음 24시간 분량이 찰 때까지 글을 새로 작성한다.
+3. 하루 핀다 글은 config/threads-1.yml 의 pinda_daily 개수까지만 작성한다. 같은 계정(@specialyjounsai)의 일반 글은 스레드1호(threads-1) 몫이므로 큐를 혼자 채우지 않는다.
 4. scheduled_at 을 간격 규칙으로 배정한다.
 5. 필요한 글에는 실사 이미지를 생성해 함께 저장한다.
 6. 접근 허용된 PC가 있으면 큐를 동기화하고 봇 가동 상태를 확인한다. 멈춰 있으면 재시작을 시도하고 결과를 알림으로 보낸다.
