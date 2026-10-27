@@ -13,8 +13,11 @@
     "QUEUE_REPO": "playskang-svg/adbles-agents",
     "QUEUE_BRANCH": "main",
     // 검수 시트 "핀다 스레드 검수" (playskang@gmail.com 소유, 서비스 계정 review-worker@adbles-review-sheets 편집자)
-    "SHEET_ID": "1lTfUXEF5uaMfGkE5ArHagpZeQBe4rzpSC_OCzQ6HtGw"
+    "SHEET_ID": "1lTfUXEF5uaMfGkE5ArHagpZeQBe4rzpSC_OCzQ6HtGw",
+    // 검수·게시용 이미지 공개 주소 (R2 review-media 의 r2.dev 주소)
+    "MEDIA_BASE": "https://pub-395d9a80c1504fb8891c23de8be6f096.r2.dev"
   },
-  "kv_namespaces": [{ "binding": "THREADS_KV", "id": "8695f911cbda4c87bb682aa2d06855cb" }]
+  "kv_namespaces": [{ "binding": "THREADS_KV", "id": "8695f911cbda4c87bb682aa2d06855cb" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "review-media" }]
   // 시크릿(wrangler secret put): GITHUB_TOKEN, THREADS_TOKEN, 선택 THREADS_USER_ID, NOTIFY_WEBHOOK
 }

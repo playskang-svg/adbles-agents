@@ -54,10 +54,30 @@ async function loadQueue(env) {
 
 async function pushDrafts(env, files, sheet) {
   const drafts = files.filter((f) => f.meta.status === 'draft');
+  // 이미지는 R2 로 옮겨 공개 URL 로 바꾼다 — 시트 미리보기와 Threads 게시가 같은 주소를 쓴다
+  for (const f of drafts) f.meta.image = await moveImageToR2(env, f);
   const fresh = drafts.filter((f) => !sheet.byId.has(f.id)); // 이미 시트에 있으면(지난 실행에서 커밋만 실패) 상태만 고친다
   if (fresh.length) await appendRows(env, sheet, fresh.map((f) => sheetRow(f.id, f)));
-  for (const f of drafts) await commitFile(env, f.path, (t) => setFields(t, { status: 'review' }), 'review');
+  for (const f of drafts) await commitFile(env, f.path, (t) => setFields(t, { status: 'review', image: f.meta.image ?? 'none' }), 'review');
 }
+
+// 큐 저장소의 img/ 파일을 R2(review-media)에 올리고 저장소에서는 지운다. R2 가 없거나 이미 URL 이면 그대로 둔다
+async function moveImageToR2(env, f) {
+  const img = f.meta.image;
+  if (!env.MEDIA || !env.MEDIA_BASE || !img || img === 'none' || /^https?:/.test(img)) return img;
+  const src = f.path.replace(/[^/]+$/, '') + img;
+  const { QUEUE_REPO: repo, QUEUE_BRANCH: ref } = env;
+  const raw = await gh(env, `/repos/${repo}/contents/${src}?ref=${ref}`, { headers: { accept: 'application/vnd.github.raw' } }, [404]);
+  if (!raw.ok) return 'none'; // 파일이 없으면 이미지 없이 검수
+  const ext = (img.match(/\.\w+$/) ?? ['.jpg'])[0];
+  const key = `pinda/${f.id}-${crypto.randomUUID().slice(0, 8)}${ext}`; // 추측 못 하는 이름 — 승인 전 이미지도 주소만 알면 열리기 때문
+  await env.MEDIA.put(key, await raw.arrayBuffer(), { httpMetadata: { contentType: ext === '.png' ? 'image/png' : 'image/jpeg' } });
+  const meta = await (await gh(env, `/repos/${repo}/contents/${src}?ref=${ref}`)).json();
+  await gh(env, `/repos/${repo}/contents/${src}`, { method: 'DELETE', body: JSON.stringify({ message: `chore(pinda): move ${src} to R2`, sha: meta.sha, branch: ref }) }, [404, 409, 422]);
+  return `${env.MEDIA_BASE}/${key}`;
+}
+
+const r2Key = (env, url) => (env.MEDIA_BASE && url?.startsWith(`${env.MEDIA_BASE}/`) ? url.slice(env.MEDIA_BASE.length + 1) : null);
 
 async function applyReview(env, files, sheet) {
   const byId = new Map(files.map((f) => [f.id, f]));
@@ -78,6 +98,8 @@ async function applyReview(env, files, sheet) {
       cells.push([row.n, 'B', '예약됨'], [row.n, 'H', at]);
     } else if (row.status === '보류') {
       await commitFile(env, f.path, (t) => setFields(t, { status: 'rejected' }), 'rejected');
+      const key = r2Key(env, f.meta.image);
+      if (key) await env.MEDIA.delete(key); // 게시 안 할 이미지는 공개 위치에 남기지 않는다
     }
   }
   await env.THREADS_KV?.put('interval_index', String(idx % INTERVALS.length));
@@ -125,7 +147,10 @@ async function publish(env, p) {
   const user = env.THREADS_USER_ID || 'me';
   const params = { media_type: 'TEXT', text: p.body, access_token: token };
   const img = p.meta.image;
-  if (img && img !== 'none') Object.assign(params, { media_type: 'IMAGE', image_url: await hostImage(env, p.path, img) });
+  if (img && img !== 'none') {
+    // R2 공개 URL 은 그대로 쓰고, 예전 방식(큐 저장소 경로)만 threads-media 로 옮긴다
+    Object.assign(params, { media_type: 'IMAGE', image_url: /^https?:/.test(img) ? img : await hostImage(env, p.path, img) });
+  }
 
   const { id: creation } = await threads(`${TH}/${user}/threads`, params);
   if (params.media_type === 'IMAGE') await waitReady(creation, token);
