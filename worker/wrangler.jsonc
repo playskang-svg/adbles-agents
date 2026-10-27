@@ -1,0 +1,15 @@
+{
+  "name": "pinda-threads-poster",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "triggers": {
+    // 5분마다 도래한 글 1개 게시, 매일 18:00 UTC(03:00 KST) 토큰 갱신
+    "crons": ["*/5 * * * *", "0 18 * * *"]
+  },
+  "vars": {
+    "QUEUE_REPO": "playskang-svg/adbles-agents",
+    "QUEUE_BRANCH": "main"
+  },
+  "kv_namespaces": [{ "binding": "THREADS_KV", "id": "8695f911cbda4c87bb682aa2d06855cb" }]
+  // 시크릿(wrangler secret put): GITHUB_TOKEN, THREADS_TOKEN, 선택 THREADS_USER_ID, NOTIFY_WEBHOOK
+}

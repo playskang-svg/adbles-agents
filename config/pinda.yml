@@ -1,0 +1,4 @@
+window: "07:00-24:00"
+interval_index: 0
+intervals: [33, 72, 69]
+backup_dir: "backup"   # 외장 저장소를 쓰려면 절대경로로 바꾼다
