@@ -38,3 +38,4 @@ agents/goldkey/data/**/expanded-*raw*.json
 
 !.env.example
 backup/
+__pycache__/

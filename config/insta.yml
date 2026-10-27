@@ -1,0 +1,25 @@
+# 인스타봇 1호(insta-traffic) 설정. scripts/insta_schedule.py 가 읽고 순환 위치(*_index)를 갱신한다
+account: "specialyjounsai"
+target: pinda.kr
+
+feed_slots: ["11:40", "19:20"]   # 날짜별로 ±25분 흔들기(전날과 같은 분 금지)
+feed_jitter: 25
+reel_slot: "21:05"
+reel_jitter: 20
+story_intervals: [47, 83, 61]    # 분, 순환
+story_index: 1
+story_window: "08:00-23:30"      # KST, 밖이면 다음 날 시작으로 넘기고 순환은 이어간다
+engage_intervals: [18, 31, 24]
+engage_index: 0
+engage_quiet_after_post: 10      # 게시 직후 이 시간(분) 안에는 참여 활동 금지
+story_post_gap: 20               # 피드·릴스와 이 시간(분) 이내로 겹치면 스토리를 뒤로 민다
+
+daily_limits:                    # 절대 초과 금지
+  feed_reel: 4
+  story: 15
+  comment: 15
+  follow: 0
+  api_publish_24h: 25            # Graph API content_publishing_limit
+
+media_repo: playskang-svg/threads-media   # 공개 이미지 호스팅(access.yml 허용) — Graph API 는 공개 URL 만 받는다
+media_dir: insta
