@@ -29,6 +29,8 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash
 - 이전 7일 큐·로그와 주제·첫 문장이 겹치지 않게 한다
 - 진단·치료처럼 들리는 표현, 특정인 비난, 불안 조장, 의료·법률 조언 금지
 - 링크는 넣지 않는다(유입 링크는 pinda-traffic 몫)
+- 이미지는 꼭 필요한 글에만 1장. 실사·자연광, 얼굴 정면·글자 없음. queue/pinda/img/YYYY-MM-DD-NN.jpg 에 두고 image 에 그 경로를 적는다
+- 형식·압축: JPEG(사진) 또는 PNG(그래픽)만 쓴다. WebP 금지 — Threads API 가 받지 않는다. 1080x1350(4:5), JPEG 품질 80~85, 파일 1MB 이하(Threads 한도 8MB). 생성 도구 결과가 크거나 WebP 면 변환·압축 후 커밋한다
 
 ## 파일 형식
 ---
