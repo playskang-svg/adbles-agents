@@ -98,6 +98,17 @@ async function applyReview(env, q, sheet, changes, cells) {
   let idx = Number((await env.THREADS_KV?.get('interval_index')) ?? 0) || 0;
   for (const row of sheet.rows) {
     const f = byId.get(row.id);
+    if (f?.meta.status === 'queued') {
+      if (row.status === '보류') { // 예약 취소
+        changes.push(edit(f, (t) => setFields(t, { status: 'rejected' })));
+        f.meta.status = 'rejected';
+        const key = r2Key(env, f.meta.image);
+        if (key) await env.MEDIA.delete(key);
+      } else if (row.status !== '예약됨') {
+        cells.push([row.n, 'B', '예약됨'], [row.n, 'H', f.meta.scheduled_at]); // 시트 표시가 어긋났으면 큐 상태로 바로잡는다
+      }
+      continue;
+    }
     if (!f || f.meta.status !== 'review') continue;
     if (row.status === '승인') {
       const [, , topic, hook, body, link, image] = row.cells;
