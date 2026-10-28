@@ -165,14 +165,16 @@ h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.5rem}
 .hero h1{font-size:clamp(1.75rem,4.2vw,2.9rem);font-weight:700;max-width:22ch;margin-bottom:1rem}
 .hero .lead{font-size:1.05rem}
 .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.4rem}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--card)}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--card)}
 .fact{padding:.9rem 1rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-width:0}
 .fact-v{font-family:var(--mono);font-size:1.6rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.1}
 .fact-u{font-size:.85rem;margin-left:.15rem;color:var(--ink-2)}
+@media (max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}.fact:last-child{grid-column:1/-1}}
 .fact-l{font-size:.82rem;color:var(--ink-2);margin-top:.25rem}
 
 /* 근거 */
-.proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.proofs{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media (max-width:720px){.proofs{grid-template-columns:1fr}}
 .proof{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.2rem;min-width:0}
 .proof h3{font-size:1.08rem;margin-bottom:.5rem}
 .proof p{margin:0 0 .8rem;color:var(--ink-2);font-size:.95rem}

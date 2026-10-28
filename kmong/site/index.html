@@ -58,14 +58,16 @@ h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.5rem}
 .hero h1{font-size:clamp(1.75rem,4.2vw,2.9rem);font-weight:700;max-width:22ch;margin-bottom:1rem}
 .hero .lead{font-size:1.05rem}
 .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.4rem}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--card)}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--card)}
 .fact{padding:.9rem 1rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-width:0}
 .fact-v{font-family:var(--mono);font-size:1.6rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.1}
 .fact-u{font-size:.85rem;margin-left:.15rem;color:var(--ink-2)}
+@media (max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}.fact:last-child{grid-column:1/-1}}
 .fact-l{font-size:.82rem;color:var(--ink-2);margin-top:.25rem}
 
 /* 근거 */
-.proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.proofs{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media (max-width:720px){.proofs{grid-template-columns:1fr}}
 .proof{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.2rem;min-width:0}
 .proof h3{font-size:1.08rem;margin-bottom:.5rem}
 .proof p{margin:0 0 .8rem;color:var(--ink-2);font-size:.95rem}
@@ -239,7 +241,7 @@ h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.5rem}
   <article class="group">
     <header>
       <h3>블로그 운영 자동화</h3>
-      <p>키워드 고르는 기준(02)을 배우고, 대행으로 받고(05), 보드에 쌓고(03), 발행 설계(01)와 상태판(04)으로 운영하다가, 색인 기록(07)과 사이트 감시(08)는 서버 없이 자동으로 돌립니다. 교차: 05→B-11 집수리 키워드 조사, 08→B-12 색인 점검, A-01→C-15 스레드 전자책.</p>
+      <p>키워드를 고르는 기준부터 배우고, 직접 하기 번거로우면 조사를 맡기고, 고른 키워드는 노션 보드에 쌓습니다. 발행이 돌기 시작하면 색인 기록과 사이트 감시는 서버 없이 매일 자동으로 돌립니다.</p>
     </header>
     <div class="lanes">
       
@@ -262,7 +264,7 @@ h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.5rem}
   <article class="group">
     <header>
       <h3>지역 업체 검색 노출</h3>
-      <p>시군 1곳의 공종별 검색량 표(11)로 시작해 경쟁 사이트 구조(13)를 보고, 검사를 통과한 지역 페이지만 올리는 홈페이지(14)로 갑니다. 기존 홈페이지는 색인 점검(12)부터. 교차: 12→A-07 색인 기록, 14→C-18 문의 알림·C-20 월 유지보수.</p>
+      <p>시군 한 곳의 공종별 검색량 표로 시작해 경쟁 사이트 구조를 보고, 검사를 통과한 지역 페이지만 올리는 홈페이지로 갑니다. 이미 홈페이지가 있다면 색인 점검부터 하시면 됩니다.</p>
     </header>
     <div class="lanes">
       
@@ -285,7 +287,7 @@ h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.5rem}
   <article class="group">
     <header>
       <h3>유입·문의 관리</h3>
-      <p>스레드 운영 순서(15)와 검수 보드(16)로 시작해 승인 글만 올라가는 예약 발행(19)으로 올리는 일을 없애고, 받을 랜딩페이지(20)와 문의 알림(18)으로 문의를 놓치지 않게 합니다. 크몽 판매자는 17로 문의·작업일을 관리합니다. 교차: 20→B-11 지역 키워드 조사, 17→20 판매자 소개 페이지, 15→A-01.</p>
+      <p>스레드 운영 순서와 검수 보드로 시작해 승인한 글만 올라가는 예약 발행으로 올리는 일을 없앱니다. 들어온 사람은 랜딩페이지와 문의 알림으로 놓치지 않게 받습니다.</p>
     </header>
     <div class="lanes">
       

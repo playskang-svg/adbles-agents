@@ -46,8 +46,8 @@ const services = final.services.map(s => {
   return out
 })
 
-const groups = final.package_groups.map(g => ({ name: g.name, members: g.members, bundle_pitch: g.bundle_pitch }))
-const { faq, process: steps, ...sellerRest } = seller
+const groups = final.package_groups.map(g => ({ name: g.name, members: g.members, bundle_pitch: seller.group_pitches?.[g.name] || g.bundle_pitch }))
+const { faq, process: steps, group_pitches, ...sellerRest } = seller
 const data = { _note: '생성물 — make-services.mjs 가 만든다. 원본은 services.final.json · site/seller.json · site/prices.json', seller: sellerRest, groups, services, faq, process: steps }
 writeFileSync(join(kmong, 'services.json'), JSON.stringify(data, null, 2) + '\n')
 console.log(`services.json — ${services.length}개 (가격 확정 ${Object.keys(prices).length}개)`)
