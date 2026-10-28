@@ -1,0 +1,86 @@
+# 검색 색인 기록 — 구매자 저장소의 .github/workflows/index-log.yml 로 넣는다.
+#
+# 판매자 함대의 fleet-report.yml(매일 롤업 → 기록 커밋 → 이슈 갱신)과 같은 뼈대다.
+# 판매자 함대는 사이트 9개의 일일 작업을 03:00부터 20분 간격으로 나눠 돌린다(fleet/fleet.json).
+# 이 예시는 사이트 5개를 한 번에 돌리며, 한 회 실행은 사이트당 URL 40개 검사 기준 수 분 안에 끝난다.
+#
+# 저장소 구성
+#   index-log.mjs           기록 스크립트
+#   sites.json              사이트 목록 (sites.example.json 참고)
+#   keywords/<사이트키>.txt   월간 검색량을 볼 키워드, 한 줄에 하나 (PREMIUM)
+#   data/state.json         URL별 마지막 색인 상태 (이 워크플로가 커밋한다)
+#
+# 시크릿 (Settings > Secrets and variables > Actions)
+#   GOOGLE_SA_JSON, SHEET_ID                         필수
+#   NAVER_AD_API_KEY, NAVER_AD_SECRET_KEY, NAVER_AD_CUSTOMER_ID  선택
+#   INDEXNOW_KEY                                     선택
+#
+# 끄는 법: Settings > Variables 에 INDEX_LOG_ENABLED=false 를 넣으면 다음 실행부터 건너뛴다.
+name: index-log
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # 03:00 KST. GitHub 예약 실행은 몇 분~수십 분 늦게 시작될 수 있다
+  workflow_dispatch:
+    inputs:
+      extra:
+        description: "추가 작업 (비우면 평소대로)"
+        type: choice
+        options: ["", "--weekly", "--volume", "--dry-run"]
+        default: ""
+
+permissions:
+  contents: write # data/state.json 커밋
+  issues: write   # 미색인 알림 이슈
+
+concurrency:
+  group: index-log
+  cancel-in-progress: false # 기록 도중 끊기면 state.json이 어긋나므로 앞 실행을 기다린다
+
+jobs:
+  log:
+    if: vars.INDEX_LOG_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 색인·노출 기록
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
+          NAVER_AD_SECRET_KEY: ${{ secrets.NAVER_AD_SECRET_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node index-log.mjs ${{ inputs.extra }}
+
+      # 스크립트가 일부 사이트에서 실패해도 그날 확인한 상태는 남긴다
+      - name: 상태 파일 커밋
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain data/state.json)" ]; then
+            git config user.name "index-log[bot]"
+            git config user.email "index-log@users.noreply.github.com"
+            git add data/state.json
+            git commit -m "chore(index-log): 색인 상태 $(TZ=Asia/Seoul date +%F)"
+            git push
+          fi
+
+      # 새 미색인 URL이 있으면 '색인 알림' 이슈 하나에 댓글로 쌓는다.
+      # 저장소를 Watch 하고 있으면 GitHub가 이슈·댓글 알림을 메일로 보낸다(알림 설정에 따름).
+      - name: 미색인 알림
+        if: always() && hashFiles('data/alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --state open --search "색인 알림 in:title" --json number -q '.[0].number')
+          if [ -z "$num" ]; then
+            gh issue create --title "색인 알림" --body-file data/alert.md
+          else
+            gh issue comment "$num" --body-file data/alert.md
+          fi

@@ -34,7 +34,8 @@ const services = final.services.map(s => {
     target_buyer: s.target_buyer,
     pain: s.pain,
     offer: s.offer,
-    why_this_seller: s.why_this_seller,
+    // 공개 페이지에는 저장소 경로를 적은 문장을 빼고 싣는다
+    why_this_seller: s.why_this_seller.split(/(?<=[.다])\s+/).filter(x => !/kmong\//.test(x)).join(' '),
     price_tiers: s.price_tiers,
     upsell_to: s.upsell_to,
     hook: p?.one_liner || s.hook,

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>검색 색인 기록 자동화</title>
+<meta name="description" content="사이트 1~5개의 노출·클릭·색인 상태를 매일 03시 구글시트에 쌓는 GitHub Actions 예약 실행. 구매자 본인 자격증명, 공식 API만 사용.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* kmong/site/build.mjs 의 운행표 토큰을 그대로 쓴다 */
+:root{
+  --paper:#f5f6f3; --card:#ffffff; --ink:#16211c; --ink-2:#55655d; --rule:#d7ddd8;
+  --green:#0f5a3d; --green-ink:#ffffff; --green-soft:#e2eee7; --amber:#b9771a; --amber-soft:#f6ecd9;
+  --display:"Hahmlet","Noto Serif KR",serif; --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0f1512; --card:#161d19; --ink:#e7ece8; --ink-2:#9fada5; --rule:#2a352f;
+  --green:#5fc496; --green-ink:#0b1a13; --green-soft:#15281f; --amber:#e0a94f; --amber-soft:#2d2415;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#0f1512; --card:#161d19; --ink:#e7ece8; --ink-2:#9fada5; --rule:#2a352f;
+  --green:#5fc496; --green-ink:#0b1a13; --green-soft:#15281f; --amber:#e0a94f; --amber-soft:#2d2415;
+  color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.6rem,5.2vw,2.5rem);font-weight:700}
+h2{font-size:clamp(1.25rem,3.6vw,1.6rem);font-weight:700;margin-bottom:.9rem}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0 0 .8rem}
+a{color:var(--green)}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--green);text-transform:uppercase;margin-bottom:.4rem}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-2)}
+header.top{border-bottom:1px solid var(--rule);background:var(--card)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.02rem;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;background:var(--green);color:var(--green-ink);text-decoration:none;font-weight:600;border-radius:8px;padding:.7rem 1.1rem;min-height:44px;line-height:1.5}
+.btn-sm{padding:.45rem .8rem;font-size:.9rem;min-height:40px}
+.hero{padding:2.4rem 0 1.6rem}
+.hero p.lead{font-size:1.06rem;max-width:40rem;margin-top:.9rem}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:1.4rem 0 0;padding:0;list-style:none}
+@media (min-width:720px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:.8rem .9rem}
+.fact-v{font-family:var(--mono);font-size:1.4rem;font-weight:500;color:var(--green);line-height:1.15;font-variant-numeric:tabular-nums}
+.fact-k{font-size:.84rem;color:var(--ink-2);margin-top:.25rem}
+section{padding:1.8rem 0;border-top:1px solid var(--rule)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.1rem}
+.pains{display:grid;gap:.7rem;grid-template-columns:1fr}
+@media (min-width:720px){.pains{grid-template-columns:repeat(2,1fr)}}
+.pains .card p{margin:0}
+.pains .card h3{margin-bottom:.35rem}
+.board{width:100%;border-collapse:collapse;font-size:.92rem}
+.board th,.board td{border-bottom:1px solid var(--rule);padding:.55rem .5rem;text-align:left;vertical-align:top}
+.board th{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;color:var(--ink-2);font-weight:500}
+.board td.t{font-family:var(--mono);white-space:nowrap;color:var(--green);font-weight:500}
+.board tr.you td{background:var(--amber-soft)}
+.board tr.you td.t{color:var(--amber)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.scroll .board{min-width:560px}
+.scroll .board th:first-child,.scroll .board td:first-child{padding-left:.9rem}
+.diagram{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1rem;display:flex;justify-content:center}
+.diagram svg{width:100%;max-width:560px;height:auto;display:block}
+.diagram .box{fill:var(--paper);stroke:var(--rule);stroke-width:1.5}
+.diagram .box-g{fill:var(--green-soft);stroke:var(--green);stroke-width:1.5}
+.diagram .box-a{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5;stroke-dasharray:5 4}
+.diagram .lbl{font-family:var(--body);font-size:13px;fill:var(--ink);font-weight:600}
+.diagram .sub{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2)}
+.diagram .arr{stroke:var(--green);stroke-width:1.6;fill:none;marker-end:url(#ah)}
+.diagram .arr-a{stroke:var(--amber);stroke-width:1.6;fill:none;stroke-dasharray:4 3;marker-end:url(#aha)}
+.diagram .tag{font-family:var(--mono);font-size:10px;fill:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.84rem;color:var(--ink-2);margin-top:.7rem}
+.sw{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.3rem}
+.tiers{display:grid;gap:.8rem;grid-template-columns:1fr}
+@media (min-width:860px){.tiers{grid-template-columns:repeat(3,1fr)}}
+.tier{display:flex;flex-direction:column}
+.tier .price{font-family:var(--mono);font-size:1.5rem;color:var(--green);font-weight:500;margin:.2rem 0}
+.tier .meta{font-family:var(--mono);font-size:.8rem;color:var(--ink-2);margin-bottom:.6rem}
+.tier ul{margin:0;padding-left:1.1rem}
+.tier li{margin-bottom:.3rem}
+.tier.main{border-color:var(--green);border-width:2px}
+.note{background:var(--green-soft);border-radius:10px;padding:.8rem 1rem;font-size:.93rem}
+.warn{background:var(--amber-soft);border-radius:10px;padding:.8rem 1rem;font-size:.93rem}
+ol.prep{margin:0;padding-left:1.3rem}
+ol.prep li{margin-bottom:.55rem}
+details.faq{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:.2rem 1rem;margin-bottom:.5rem}
+details.faq summary{cursor:pointer;font-weight:600;padding:.7rem 0;min-height:44px;list-style-position:outside}
+details.faq p{margin:0 0 .8rem;color:var(--ink)}
+ul.not{margin:0;padding-left:1.1rem}
+ul.not li{margin-bottom:.4rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font-size:.86rem;color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">물류 운영자의 자동화 가게</a>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="hero" style="border-top:0">
+  <div class="eyebrow">업무자동화 · 서비스 07</div>
+  <h1>검색 색인 기록 자동화</h1>
+  <p class="lead">사이트 1~5개의 노출·클릭·색인 상태가 매일 03:00 KST 구글시트에 한 줄씩 쌓입니다. 구매자 GitHub 저장소의 예약 실행이 구글 서치콘솔 공식 API를 부릅니다. DELUXE부터는 월요일에 주간요약 탭 한 장을 보시면 됩니다.</p>
+  <ul class="facts">
+    <li class="fact"><div class="fact-v">03:00</div><div class="fact-k">매일 실행 시각(KST)</div></li>
+    <li class="fact"><div class="fact-v">12열</div><div class="fact-k">사이트 탭 기록 항목</div></li>
+    <li class="fact"><div class="fact-v">40개/일</div><div class="fact-k">사이트당 URL 색인 검사(조정 가능)</div></li>
+    <li class="fact"><div class="fact-v">0원</div><div class="fact-k">월 구독료(무료 할당량 기준)</div></li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">지금 겪는 일</div>
+  <h2>서치콘솔은 결국 안 보게 됩니다</h2>
+  <div class="pains">
+    <div class="card"><h3>사이트마다 따로 로그인</h3><p>속성 다섯 개를 하나씩 열어 기간을 바꾸고 숫자를 옮겨 적는 일은 두세 주면 끊깁니다.</p></div>
+    <div class="card"><h3>색인 빠진 글을 늦게 압니다</h3><p>새 글이 '발견됨 - 현재 색인이 생성되지 않음'에 머문 것을 몇 주 뒤에야 봅니다. 그 사이 같은 구조의 글을 더 씁니다.</p></div>
+    <div class="card"><h3>노출이 줄어든 검색어가 안 보입니다</h3><p>합계만 보면 비슷해 보여도, 잘 나오던 검색어 하나가 반으로 줄어든 것은 전주와 나란히 놓아야 보입니다.</p></div>
+    <div class="card"><h3>순위 도구는 월 구독입니다</h3><p>사이트 수가 늘면 요금도 늘어납니다. 필요한 것은 매일 같은 시각에 남는 기록 한 줄입니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">세팅 후 하루</div>
+  <h2>사람이 하는 일은 노란 줄뿐입니다</h2>
+  <div class="scroll">
+    <table class="board">
+      <thead><tr><th>시각</th><th>무엇이</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td class="t">03:00</td><td>GitHub Actions 예약 실행 시작</td><td>저장소 Actions 탭에 실행 1건(예약 실행은 수 분 늦게 시작될 수 있음)</td></tr>
+        <tr><td class="t">03:0x</td><td>사이트별 검색 성과 1일치 조회</td><td>집계가 끝난 3일 전 하루의 노출·클릭·CTR·평균 순위</td></tr>
+        <tr><td class="t">03:0x</td><td>sitemap.xml 읽기 → 새 URL 먼저 색인 검사</td><td>사이트당 40개, 120ms 간격, 한도에 걸리면 다음 날 이어서</td></tr>
+        <tr><td class="t">03:1x</td><td>구글시트 기록</td><td>사이트 탭 1행, 상태가 바뀐 미색인 URL은 미색인 탭에</td></tr>
+        <tr><td class="t">03:1x</td><td>상태 파일 커밋, 새 미색인 알림(DELUXE 이상)</td><td>새로 발견한 미색인 URL이 있으면 '색인 알림' 이슈 댓글 → GitHub 알림 메일</td></tr>
+        <tr class="you"><td class="t">알림이 온 날(DELUXE 이상)</td><td>메일의 URL 목록을 봅니다</td><td>크롤링 후 제외인지, 발견만 됐는지에 따라 손볼 곳이 다릅니다</td></tr>
+        <tr><td class="t">월요일</td><td>주간요약 탭 기록(DELUXE 이상)</td><td>전주 대비 노출·클릭 증감, 노출 줄어든 검색어 3개, 지난 7일 새 미색인 수</td></tr>
+        <tr class="you"><td class="t">월요일 아침</td><td>주간요약 탭을 엽니다(DELUXE 이상)</td><td>사이트 5개가 5줄로 보입니다</td></tr>
+        <tr><td class="t">매월 1일</td><td>키워드 월간 검색량 기록(PREMIUM)</td><td>네이버 검색광고 API, 키워드 100개 PC·모바일·경쟁도</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">구조도</div>
+  <h2>어디서 받아 어디에 쓰는가</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 360 640" role="img" aria-labelledby="dg-t dg-d">
+      <title id="dg-t">검색 색인 기록 데이터 흐름</title>
+      <desc id="dg-d">GitHub Actions가 매일 03시 index-log.mjs를 실행하고, 스크립트가 sitemap.xml, 구글 서치콘솔 API, 네이버 검색광고 API에서 값을 받아 구글시트 네 탭에 기록한다. 상태 파일은 저장소에 커밋되고, 새 미색인 URL은 GitHub 이슈와 메일 알림으로 간다. PREMIUM은 새 URL을 IndexNow와 사이트맵 제출로 알린다.</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker>
+        <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--amber)"/></marker>
+      </defs>
+
+      <!-- 1. 예약 실행 -->
+      <rect class="box-g" x="80" y="10" width="200" height="54" rx="8"/>
+      <text class="lbl" x="180" y="33" text-anchor="middle">GitHub Actions</text>
+      <text class="sub" x="180" y="51" text-anchor="middle">cron 0 18 * * * = 03:00 KST</text>
+      <path class="arr" d="M180 64 V96"/>
+
+      <!-- 2. 스크립트 -->
+      <rect class="box-g" x="80" y="98" width="200" height="54" rx="8"/>
+      <text class="lbl" x="180" y="121" text-anchor="middle">index-log.mjs</text>
+      <text class="sub" x="180" y="139" text-anchor="middle">구매자 저장소 · 외부 패키지 없음</text>
+
+      <!-- 3. 입력 세 갈래 -->
+      <rect class="box" x="6" y="196" width="108" height="66" rx="8"/>
+      <text class="lbl" x="60" y="220" text-anchor="middle">sitemap.xml</text>
+      <text class="sub" x="60" y="238" text-anchor="middle">새 URL 찾기</text>
+      <text class="sub" x="60" y="252" text-anchor="middle">GET</text>
+
+      <rect class="box" x="126" y="196" width="108" height="66" rx="8"/>
+      <text class="lbl" x="180" y="220" text-anchor="middle">서치콘솔 API</text>
+      <text class="sub" x="180" y="238" text-anchor="middle">검색 성과</text>
+      <text class="sub" x="180" y="252" text-anchor="middle">URL 검사</text>
+
+      <rect class="box-a" x="246" y="196" width="108" height="66" rx="8"/>
+      <text class="lbl" x="300" y="220" text-anchor="middle">검색광고 API</text>
+      <text class="sub" x="300" y="238" text-anchor="middle">월간 검색량</text>
+      <text class="tag" x="300" y="252" text-anchor="middle">PREMIUM · 매월 1일</text>
+
+      <path class="arr" d="M120 152 L72 194"/>
+      <path class="arr" d="M180 152 V194"/>
+      <path class="arr-a" d="M240 152 L288 194"/>
+
+      <!-- 4. 구글시트 -->
+      <path class="arr" d="M60 262 L150 318"/>
+      <path class="arr" d="M180 262 V318"/>
+      <path class="arr-a" d="M300 262 L210 318"/>
+      <rect class="box-g" x="30" y="320" width="300" height="134" rx="8"/>
+      <text class="lbl" x="180" y="343" text-anchor="middle">구글시트 (구매자 소유)</text>
+      <rect class="box" x="44" y="356" width="130" height="40" rx="6"/>
+      <text class="sub" x="109" y="374" text-anchor="middle">사이트 탭 × N</text>
+      <text class="sub" x="109" y="388" text-anchor="middle">매일 1행 · 12열</text>
+      <rect class="box" x="186" y="356" width="130" height="40" rx="6"/>
+      <text class="sub" x="251" y="374" text-anchor="middle">미색인</text>
+      <text class="sub" x="251" y="388" text-anchor="middle">상태 바뀐 URL만</text>
+      <rect class="box" x="44" y="404" width="130" height="40" rx="6"/>
+      <text class="sub" x="109" y="422" text-anchor="middle">주간요약</text>
+      <text class="sub" x="109" y="436" text-anchor="middle">월요일 · DELUXE+</text>
+      <rect class="box-a" x="186" y="404" width="130" height="40" rx="6"/>
+      <text class="sub" x="251" y="422" text-anchor="middle">검색량</text>
+      <text class="sub" x="251" y="436" text-anchor="middle">매월 1일 · PREMIUM</text>
+
+      <!-- 5. 부산물 -->
+      <path class="arr" d="M100 454 L70 498"/>
+      <path class="arr" d="M180 454 V498"/>
+      <path class="arr-a" d="M260 454 L290 498"/>
+
+      <rect class="box" x="6" y="500" width="108" height="62" rx="8"/>
+      <text class="lbl" x="60" y="524" text-anchor="middle">state.json</text>
+      <text class="sub" x="60" y="542" text-anchor="middle">URL별 마지막 상태</text>
+      <text class="sub" x="60" y="555" text-anchor="middle">저장소에 커밋</text>
+
+      <rect class="box" x="126" y="500" width="108" height="62" rx="8"/>
+      <text class="lbl" x="180" y="524" text-anchor="middle">색인 알림 이슈</text>
+      <text class="sub" x="180" y="542" text-anchor="middle">새 미색인 URL</text>
+      <text class="sub" x="180" y="555" text-anchor="middle">→ GitHub 메일</text>
+
+      <rect class="box-a" x="246" y="500" width="108" height="62" rx="8"/>
+      <text class="lbl" x="300" y="524" text-anchor="middle">IndexNow</text>
+      <text class="sub" x="300" y="542" text-anchor="middle">+ 사이트맵 제출</text>
+      <text class="tag" x="300" y="555" text-anchor="middle">PREMIUM · 새 URL</text>
+
+      <text class="sub" x="180" y="598" text-anchor="middle">자격증명은 전부 구매자 저장소 시크릿에만 있습니다</text>
+      <text class="sub" x="180" y="614" text-anchor="middle">검색결과 화면 수집 없음 · 구글 Indexing API 미사용</text>
+    </svg>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--green-soft);border:1px solid var(--green)"></span>모든 패키지(주간요약·알림은 DELUXE 이상)</span>
+    <span><span class="sw" style="background:var(--amber-soft);border:1px dashed var(--amber)"></span>PREMIUM에서만</span>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">납품 범위</div>
+  <h2>세 가지 구성</h2>
+  <div class="tiers">
+    <div class="card tier">
+      <h3>STANDARD</h3>
+      <div class="price">99,000원</div>
+      <div class="meta">작업일 3일 · 수정 1회 · 사이트 1개</div>
+      <ul>
+        <li>사이트 탭(노출·클릭·CTR·평균 순위·색인 수 등 12열)</li>
+        <li>미색인 탭</li>
+        <li>매일 03:00 KST 예약 실행</li>
+        <li>자격증명 발급 안내 영상·문서</li>
+        <li>인수 후 7일 오류 무상 수정</li>
+      </ul>
+    </div>
+    <div class="card tier main">
+      <h3>DELUXE</h3>
+      <div class="price">199,000원</div>
+      <div class="meta">작업일 5일 · 수정 2회 · 사이트 5개</div>
+      <ul>
+        <li>STANDARD 구성 전부</li>
+        <li>주간요약 탭: 전주 대비 증감, 노출 줄어든 검색어 3개, 새 미색인 수</li>
+        <li>새 미색인 URL GitHub 이슈 알림 메일</li>
+        <li>인수 후 7일 오류 무상 수정</li>
+      </ul>
+    </div>
+    <div class="card tier">
+      <h3>PREMIUM</h3>
+      <div class="price">390,000원</div>
+      <div class="meta">작업일 7일 · 수정 3회 · 사이트 5개</div>
+      <ul>
+        <li>DELUXE 구성 전부</li>
+        <li>키워드 100개 월간 검색량 탭(네이버 검색광고 API)</li>
+        <li>새 URL IndexNow 알림 + 서치콘솔 사이트맵 제출</li>
+        <li>인수 후 30일 유지(실패 원인 확인·수정)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:.9rem">작업일은 자격증명(서비스 계정 키, 서치콘솔 권한, 시트 공유, 저장소 초대)을 받은 날부터 셉니다. 사이트 추가는 1개 30,000원(최대 10개), 월 유지보수는 월 50,000원입니다.</p>
+</section>
+
+<section>
+  <div class="eyebrow">구매자가 준비할 것</div>
+  <h2>발급은 안내 영상대로 직접 하십니다</h2>
+  <ol class="prep">
+    <li>기록할 사이트가 구매자 구글 계정의 서치콘솔에 등록·소유 확인돼 있을 것</li>
+    <li>구글 클라우드에서 서비스 계정 1개와 JSON 키 발급(결제 정보 등록 불필요)</li>
+    <li>서치콘솔 속성마다 서비스 계정 이메일을 '전체' 권한 사용자로 추가. URL 검사 API는 '제한됨' 권한으로 동작하지 않습니다</li>
+    <li>빈 구글시트 1개를 서비스 계정에 편집자로 공유</li>
+    <li>GitHub 새 저장소 1개, 판매자 계정을 협업자로 초대(인수 후 해제)</li>
+    <li>저장소 시크릿 화면에 키 값을 직접 입력. 키를 메시지로 보내지 않으셔도 됩니다</li>
+    <li>PREMIUM: 네이버 검색광고 API 값 3개, 사이트별 키워드 목록, 사이트 루트에 IndexNow 키 파일을 올릴 수 있는지 여부</li>
+  </ol>
+</section>
+
+<section>
+  <div class="eyebrow">비용</div>
+  <h2>서비스 가격 외 정기 요금이 없도록 구성합니다</h2>
+  <div class="scroll">
+    <table class="board">
+      <thead><tr><th>항목</th><th>요금</th><th>조건·주의</th></tr></thead>
+      <tbody>
+        <tr><td>구글 서치콘솔 API</td><td class="mono">0원</td><td>무료 할당량. URL 검사는 속성당 하루 2,000회·분당 600회 한도라 사이트당 하루 40개로 나눠 씁니다</td></tr>
+        <tr><td>구글시트 API</td><td class="mono">0원</td><td>무료 할당량. 하루 실행 1회 기준 한도에 닿지 않습니다</td></tr>
+        <tr><td>GitHub Actions</td><td class="mono">0원</td><td>공개 저장소는 무료. 비공개 저장소는 무료 플랜의 월 실행 시간 안에서 돕니다(사이트 5개 기준 하루 수 분)</td></tr>
+        <tr><td>네이버 검색광고 API</td><td class="mono">0원</td><td>PREMIUM만. 광고 계정이 있어야 발급되며, 광고비를 충전하지 않아도 키가 나옵니다</td></tr>
+        <tr><td>Cloudflare</td><td class="mono">필요 없음</td><td>이 서비스는 Cloudflare를 쓰지 않습니다. 사이트가 Cloudflare에 있으면 IndexNow 키 파일만 그곳에 올립니다</td></tr>
+        <tr><td>서버·호스팅</td><td class="mono">필요 없음</td><td>실행은 GitHub가, 기록은 구글시트가 맡습니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="warn" style="margin-top:.8rem">각 서비스의 요금 정책은 바뀔 수 있습니다. 납품 문서에 확인 경로를 적어 드리고, 정책이 바뀌어 API가 유료화되거나 없어지면 대체 방법을 안내합니다.</p>
+</section>
+
+<section>
+  <div class="eyebrow">자주 묻는 질문</div>
+  <h2>FAQ</h2>
+  <details class="faq"><summary>작업 기간은 언제부터 셉니까?</summary><p>서비스 계정 키 생성, 서치콘솔 권한 추가, 시트 공유, 저장소 초대가 모두 끝난 날부터 셉니다. 결제일이 아닙니다. 끝난 날 확인 메시지에 납품 예정일을 적어 드립니다.</p></details>
+  <details class="faq"><summary>네이버 색인도 기록되나요?</summary><p>기록하지 않습니다. 네이버 서치어드바이저는 색인 상태를 주는 공개 API가 없고, 검색결과 화면을 긁는 방식은 쓰지 않습니다. 네이버는 PREMIUM의 월간 검색량만 다룹니다.</p></details>
+  <details class="faq"><summary>시트의 숫자가 왜 3일 전 것인가요?</summary><p>서치콘솔은 검색 성과를 2~3일 늦게 집계합니다. 오늘·어제 값은 아직 0이거나 덜 찬 값이라 기록하지 않고, 집계가 끝난 3일 전 하루를 적습니다. 시트에 기록일과 집계일을 따로 둡니다.</p></details>
+  <details class="faq"><summary>첫날 '오늘 새 URL'이 0인데 정상인가요?</summary><p>정상입니다. 첫 실행 날에는 사이트맵에 있는 URL 전부를 기준선으로 저장하고, 다음 날부터 새로 생긴 URL만 셉니다. 색인 검사는 사이트당 하루 40개씩이라 URL 600개 사이트는 전체 확인에 15일이 걸리고, 그동안 '색인됨'은 확인한 URL 기준 숫자입니다.</p></details>
+  <details class="faq"><summary>워드프레스·티스토리·블로그스팟도 되나요?</summary><p>서치콘솔 속성이 있고 sitemap.xml이 열리면 됩니다. 사이트에는 설치하는 것이 없습니다. IndexNow는 사이트 루트에 파일을 올릴 수 있어야 해서, 못 올리는 곳은 사이트맵 제출만 넣습니다.</p></details>
+  <details class="faq"><summary>환불이 되나요?</summary><p>작업 시작 전에는 전액 환불을 요청하실 수 있고, 시작 후에는 크몽 환불 규정에 따라 진행 정도를 기준으로 처리합니다. 납품한 기록이 이 페이지에 적은 구성과 다르면 환불 대상입니다. 기록된 숫자가 낮거나 색인이 늘지 않는 것은 환불 사유가 아닙니다.</p></details>
+  <details class="faq"><summary>납품 후 기록이 멈추면요?</summary><p>인수 후 7일(PREMIUM 30일) 안의 오류는 무상으로 고칩니다. 실행이 실패하면 GitHub가 저장소 주인에게 실패 메일을 보내고, 한 사이트가 실패해도 나머지 사이트는 기록됩니다. 구매자가 키를 지우거나 권한을 해제해 멈춘 경우는 복구 방법을 안내해 드립니다.</p></details>
+</section>
+
+<section>
+  <div class="eyebrow">하지 않는 것</div>
+  <h2>범위 밖의 일</h2>
+  <ul class="not">
+    <li>구글·네이버·GitHub 계정 로그인 정보를 받지 않습니다.</li>
+    <li>검색결과 화면을 긁지 않습니다. 공식 API만 호출합니다.</li>
+    <li>구글 Indexing API로 색인을 요청하지 않습니다.</li>
+    <li>미색인 페이지를 고치는 작업은 포함하지 않습니다. 이 서비스는 상태를 기록하는 일입니다.</li>
+    <li>검색 순위·색인·방문자·수익을 보장하지 않습니다.</li>
+    <li>방문자 개인정보를 수집하지 않습니다. 시트에는 URL과 검색 집계값만 들어갑니다.</li>
+  </ul>
+  <p class="note" style="margin-top:1rem">판매자는 물류회사를 운영하면서 검색 노출 사이트 12개를 한 저장소의 GitHub Actions 예약 실행으로 운영합니다. 사이트 9개의 일일 작업을 03:00부터 20분 간격으로 나눠 돌립니다. 이 서비스의 서치콘솔·검색광고 호출 방식은 그 저장소에서 쓰는 것을 옮겼고, 기록 위치만 구글시트로 바꿨습니다.</p>
+  <p style="margin-top:1rem"><a class="btn" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 구성 문의하기</a></p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">문의는 크몽 메시지로만 받습니다. 이 페이지의 요금·한도는 2026-10-28 기준이며 각 서비스 정책에 따라 바뀔 수 있습니다.</div>
+</footer>
+
+</body>
+</html>

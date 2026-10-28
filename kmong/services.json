@@ -146,18 +146,38 @@
       "target_buyer": "티스토리·블로그스팟·정적 블로그를 1~3개 운영하며 발행이 2주 이상 끊겼고, 자동 발행을 켰다가 사고가 날까 봐 못 켜는 1인 운영자",
       "pain": "자동 발행을 켜면 빈 글·지어낸 링크·중복 글이 그대로 나갈까 겁나고, 멈추거나 되돌리는 방법을 모른다. 'AI로 월 N백만' 전자책은 설계도가 없다.",
       "offer": "PDF 70~90p 12장(크론 설계, 품질 게이트 2,500자·내부링크 2·외부 출처 1~3·자리표시자 검사, 킬스위치 변수 2개, 롤백, 라이브 검증, 스레드 검수 시트, 30일 실행 절차). 사람 승인 단계를 전제로 하며 무인 대량 발행을 권하지 않음. DELUXE yml 예시·발행 전 10항목 체크리스트 xlsx·프롬프트 뼈대 txt, PREMIUM 30일 내 발행 흐름 구조도 1건 메시지 첨삭(제공 전 환불 가능).",
-      "why_this_seller": "중앙 저장소에서 12개 사이트 에이전트를 GitHub Actions 크론으로 무인 운영하며 품질 게이트·킬스위치·롤백·라이브 검증을 갖춤. kmong/ebook에 목차와 원고 8장 보유.",
+      "why_this_seller": "중앙 저장소에서 12개 사이트 에이전트를 GitHub Actions 크론으로 무인 운영하며 품질 게이트·킬스위치·롤백·라이브 검증을 갖춤.",
       "price_tiers": "STANDARD 19,000(PDF) / DELUXE 29,000(+yml 예시·체크리스트 xlsx·프롬프트 뼈대) / PREMIUM 49,000(+구조도 1건 첨삭)",
       "upsell_to": "04 다중 사이트 상태판, 07 색인 기록 자동화, 08 감시 자동화, 15 스레드 전자책",
-      "hook": "자동 발행을 켜기 전에 끄는 스위치부터 만듭니다.",
+      "hook": "자동 발행을 켜기 전에 끄는 스위치부터 만듭니다. 사이트 12개를 크론으로 돌리는 운영자의 품질검사·롤백 설계를 PDF 12장에 담았습니다.",
       "listing": "listings/01-blog-auto-publish-design-ebook.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 19000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "PDF 「승인만 남기는 콘텐츠 자동화」 본편 12장, 맺음말, 부록 A 오늘 할 일 체크리스트(결제 후 바로 다운로드)"
+        },
+        "deluxe": {
+          "price": 29000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "STANDARD + 워크플로 yml 예시, 발행 전 10항목 체크리스트 xlsx, 집필 지시문·심사관 프롬프트 뼈대 txt"
+        },
+        "premium": {
+          "price": 49000,
+          "days": 4,
+          "revisions": 1,
+          "includes": "DELUXE + 발행 흐름 구조도 1건 크몽 메시지 첨삭(구매일부터 30일 안에 제출, 수령일부터 3일 안에 답변, 추가 질문 1회)"
+        }
+      },
       "price_from": 19000
     },
     {
       "no": 2,
       "slug": "02-blog-keyword-selection-ebook",
-      "name": "블로그 키워드 선정 전자책, 월 검색량 100~5,000 구간을 5등급으로 판정합니다",
+      "name": "블로그 키워드 선정 전자책, 월 검색량 100~5,000 5등급 판정",
       "category": "전자책",
       "kmong_category_path": "노하우·콘텐츠 > 전자책 > 직무역량",
       "package_group": "블로그 운영 자동화",
@@ -168,9 +188,29 @@
       "why_this_seller": "goldkey 에이전트 판정 로직이 원본. 이사팁스 실측(씨앗 162개→후보 6,600건→통과 199건, 커튼 83건 중 72건 쇼핑 질의).",
       "price_tiers": "STANDARD 15,000(PDF) / DELUXE 25,000(+판정표 구글시트 양식·약한 주제어 워크시트) / PREMIUM 39,000(+씨앗 키워드 5개 판정 메시지 피드백 1회)",
       "upsell_to": "05 블로그 키워드 조사 대행, 03 키워드 노션 템플릿",
-      "hook": "검색량 1등 키워드는 대형 업체 광고 자리입니다. 씨앗 162개에서 199개만 남긴 판정 기준을 그대로 적었습니다.",
+      "hook": "검색량 맨 위 키워드는 대개 대형 업체가 광고로 잡은 자리입니다. 후보 5,087건 중 199건만 남겨 판정한 기준과 15분 손 절차를 PDF로 드립니다.",
       "listing": "listings/02-blog-keyword-selection-ebook.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 15000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "PDF 전자책 1권(표지·목차 제외 목표 40~50쪽, 최종 {{전자책_최종_쪽수}}쪽). 결제일에 크몽 메시지로 전달"
+        },
+        "deluxe": {
+          "price": 25000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "PDF + xlsx 1개(판정표 15열 시트, 약한 주제어 워크시트 4탭: 강한 주제어·약한 주제어·맥락어·버리는 목록). 결제일에 전달"
+        },
+        "premium": {
+          "price": 39000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "DELUXE 전부 + 씨앗 키워드 5개 판정 의견 메시지 1회(자료 수령일부터 3일, 수정 1회는 보충 질문 답변, YMYL 주제 제외)"
+        }
+      },
       "price_from": 15000
     },
     {
@@ -187,15 +227,35 @@
       "why_this_seller": "goldkey(판정)·titlegen(앞 25자 규칙·5패턴)·inventory/queue 구조를 노션 DB로 옮긴 것.",
       "price_tiers": "STANDARD 10,000(템플릿+가이드) / DELUXE 20,000(+제목 패턴 예시 50개·영상 가이드) / PREMIUM 35,000(+씨앗 키워드 20개 초기 입력·등급 판정 1회)",
       "upsell_to": "05 블로그 키워드 조사 대행, 07 색인 기록 자동화",
-      "hook": "키워드는 엑셀, 글은 블로그, 계획은 메모앱이던 것을 한 보드로 모읍니다.",
+      "hook": "키워드·제목·발행 계획을 노션 DB 3개에 모으고, 검색 결과에서 센 숫자로 5등급과 중복 경고를 띄웁니다.",
       "listing": "listings/03-blog-keyword-notion-template.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 10000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "노션 복제 링크(DB 3개·보기 14개·버튼 3개·페이지 템플릿 3개), 가이드 PDF {{가이드_PDF_쪽수}}쪽, 샘플 데이터(키워드 15·제목 13·발행 큐 9행), CSV 3개·대시보드 마크다운·설계서(수식 원문 16개). 결제 후 바로 제공"
+        },
+        "deluxe": {
+          "price": 20000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "STANDARD + 제목 패턴 예시 50개(5종×10개, 제목 후보 병합용 CSV), 영상 가이드 {{영상_가이드_분량}}. 두 파일이 준비되기 전에는 DELUXE를 열지 않음"
+        },
+        "premium": {
+          "price": 35000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "DELUXE + 씨앗 키워드 20개의 검색량·검색 결과 조회와 5등급 판정 1회, 키워드 재고 병합용 CSV. 작업일은 준비 자료를 모두 받은 날부터 계산. 수정 1회는 근거 재확인 요청. YMYL 주제 제외"
+        }
+      },
       "price_from": 10000
     },
     {
       "no": 4,
       "slug": "04-multi-blog-status-notion-template",
-      "name": "블로그 여러 개 운영 노션 템플릿, 사이트 12개까지 주간 점검 상태판을 드립니다",
+      "name": "블로그 여러 개 운영 노션 템플릿, 사이트 12개까지 주간 점검 상태판",
       "category": "노션템플릿",
       "kmong_category_path": "자료·템플릿 > 디자인 템플릿 > 기타(노션 템플릿)",
       "package_group": "블로그 운영 자동화",
@@ -206,9 +266,29 @@
       "why_this_seller": "sitemgr 에이전트의 여섯 축과 fleet 12개 사이트 운영 구조를 수동 기록용으로 옮긴 것.",
       "price_tiers": "STANDARD 12,000(템플릿+가이드) / DELUXE 22,000(+점검 영상 가이드·월간 집계 보기) / PREMIUM 39,000(+내 사이트 목록 초기 세팅 1회, 최대 12개)",
       "upsell_to": "08 다운·깨진 링크 감시 자동화, 12 홈페이지 색인 점검",
-      "hook": "사이트가 몇 개든, 이번 주 손이 안 간 곳이 맨 위로 올라옵니다.",
+      "hook": "6칸 주간 점검으로 2주째 멈춘 블로그와 깨진 링크를 상태판 맨 위에 올립니다",
       "listing": "listings/04-multi-blog-status-notion-template.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 12000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "노션 복제 링크(DB 2개, 보기 7개, 점검 추가 버튼), 대시보드 1쪽, 샘플 사이트 12행·점검 15행, 가이드 PDF, CSV 2개·대시보드 md·설계서"
+        },
+        "deluxe": {
+          "price": 22000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "STANDARD + 월간 집계 보기, 사이트 DB 월간 칸 3개(이번 달 발행·지난달 발행·이번 달 정지 주), 점검 화면 녹화 영상 1편"
+        },
+        "premium": {
+          "price": 39000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "DELUXE + 구매자 사이트 목록 입력(12개까지), 사이트별 홈·sitemap 1회 확인 결과를 첫 점검 행 2칸(라이브 응답·사이트맵 열림)에 기록. 작업일은 사이트 목록 수령일부터"
+        }
+      },
       "price_from": 12000
     },
     {
@@ -225,15 +305,35 @@
       "why_this_seller": "goldkey 에이전트가 네이버 검색광고 API로 매일 키워드를 발굴·판정하는 절차가 그대로 조사 프로세스.",
       "price_tiers": "STANDARD 29,000(50개·2일) / DELUXE 69,000(150개 + 상위 30개 제목 후보 3개씩·3일) / PREMIUM 139,000(300개 + 12주 발행 순서표·5일)",
       "upsell_to": "03 키워드 노션, 07 색인 기록 자동화, 11 집수리 키워드 조사",
-      "hook": "후보 키워드 50개를 1위가능부터 진입불가까지 다섯 칸으로 나눠 2일 안에 드립니다.",
+      "hook": "월 검색량 100~5,000 구간에서 후보 50개를 골라 네이버 첫 화면을 세어 봅니다. 행마다 등급과 근거 숫자, 조회일을 적은 판정표로 드립니다.",
       "listing": "listings/05-blog-keyword-research-50.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 29000,
+          "days": 2,
+          "revisions": 1,
+          "includes": "판정표 50행(구글시트 사본+CSV, 21열), 먼저 쓸 키워드 10개와 이유, 요약 보고서 PDF 2~3쪽, 조회 화면 캡처 11장, 노션 병합용 CSV"
+        },
+        "deluxe": {
+          "price": 69000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "판정표 150행, 먼저 쓸 키워드 30개와 이유, 요약 보고서 PDF 4~5쪽, 캡처 31장, 제목 후보 90개(상위 30개×3), 노션 병합용 CSV"
+        },
+        "premium": {
+          "price": 139000,
+          "days": 5,
+          "revisions": 2,
+          "includes": "판정표 300행, 먼저 쓸 키워드 60개와 이유, 요약 보고서 PDF 6~8쪽, 캡처 61장, 제목 후보 90개, 12주×주 2편 발행 순서표 24칸, 노션 병합용 CSV"
+        }
+      },
       "price_from": 29000
     },
     {
       "no": 6,
       "slug": "06-blog-affiliate-program-research",
-      "name": "블로그 제휴 프로그램 조사, 주제 1개에 맞는 제휴망·조건 30행 표를 드립니다",
+      "name": "블로그 제휴 프로그램 조사, 주제 1개 제휴망·조건 30행 표",
       "category": "리서치대행",
       "kmong_category_path": "마케팅 > 키워드·경쟁사 분석 (대안: 비즈니스컨설팅 > 리서치)",
       "package_group": "블로그 운영 자동화",
@@ -244,15 +344,35 @@
       "why_this_seller": "fleet/profiles의 affiliate 블록(숨고 LinkPrice 딥링크·오늘의집 Tenping·쿠팡파트너스)과 affkey·linkmgr 에이전트, 네이버 여행 커넥트 운영 경험.",
       "price_tiers": "STANDARD 39,000(주제 1개 30행·3일) / DELUXE 79,000(주제 2개 또는 60행 + 글 유형별 링크 배치 예시 5건·4일) / PREMIUM 149,000(+내 글 10편 제휴 배치 검토표·6일)",
       "upsell_to": "05 키워드 조사, 01 자동 발행 설계 전자책",
-      "hook": "쿠팡파트너스 말고 내 주제에 붙는 제휴 프로그램이 몇 개인지, 조건까지 30행 표로 드립니다.",
+      "hook": "쿠팡파트너스 말고 내 주제에 붙는 제휴가 몇 개인지, 조건까지 30행 표로 드립니다. 공개 화면에서 확인한 단가·허용 채널·출처 링크와 조회일을 칸마다 적습니다.",
       "listing": "listings/06-blog-affiliate-program-research.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 39000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "주제 1개 xlsx 30행 이상(20열, 출처·제외 시트), 보고서 PDF 3쪽(가입 순서 5곳, 글당 링크 상한 메모, 출처 전수)"
+        },
+        "deluxe": {
+          "price": 79000,
+          "days": 4,
+          "revisions": 2,
+          "includes": "주제 2개 각 30행 또는 주제 1개 60행, 보고서 PDF 4쪽 + 글 유형별 링크 배치 예시 5건"
+        },
+        "premium": {
+          "price": 149000,
+          "days": 6,
+          "revisions": 2,
+          "includes": "DELUXE + 기존 글 10편 제휴 배치 검토표(글마다 현재 링크 수, 본문 길이, 상한 초과 여부, 넣을 자리 제안), 보고서 PDF 5쪽"
+        }
+      },
       "price_from": 39000
     },
     {
       "no": 7,
       "slug": "07-search-index-log-sheet-automation",
-      "name": "검색 색인 기록 자동화, 사이트 5개 색인·노출을 매일 구글시트에 쌓아 드립니다",
+      "name": "검색 색인 기록 자동화, 사이트 1~5개 색인·노출을 매일 구글시트에 쌓아 드립니다",
       "category": "업무자동화",
       "kmong_category_path": "IT·프로그래밍 > 프로그램 > 엑셀·스프레드시트 (대안: 업무 자동화)",
       "package_group": "블로그 운영 자동화",
@@ -263,15 +383,35 @@
       "why_this_seller": "rankcheck·autoindex 에이전트와 12개 사이트 롤업 상태판(fleet-report)을 실제 운영, 사이트별 크론 시간 분산 경험.",
       "price_tiers": "STANDARD 99,000(사이트 1개 색인·노출 시트) / DELUXE 199,000(사이트 5개·주간 요약 탭·미색인 알림 메일) / PREMIUM 390,000(+IndexNow·사이트맵 제출, 키워드 100개 월간 검색량 기록, 30일 유지)",
       "upsell_to": "08 감시 자동화, 12 색인 점검, 월 유지보수",
-      "hook": "사이트 5개의 색인·노출·클릭이 매일 03시 시트에 쌓이고, 월요일엔 요약 탭만 봅니다.",
+      "hook": "사이트 1~5개의 노출·클릭·색인 상태가 매일 03:00 KST 구글시트에 한 줄씩 쌓입니다. DELUXE부터는 월요일 주간요약 탭 한 장에서 전주 대비 증감과 새 미색인 URL 수를 봅니다.",
       "listing": "listings/07-search-index-log-sheet-automation.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 99000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "사이트 1개. 일별 탭(노출·클릭·CTR·평균 순위·색인 수 등 12열), 미색인 탭, 매일 03:00 KST 예약 실행, 자격증명 발급 안내 영상·문서, 인수 후 7일 오류 무상 수정. 작업일은 자격증명 수령일부터"
+        },
+        "deluxe": {
+          "price": 199000,
+          "days": 5,
+          "revisions": 2,
+          "includes": "사이트 5개. STANDARD 구성 + 주간요약 탭(전주 대비 증감, 노출 줄어든 검색어 3개, 새 미색인 수), 새 미색인 URL GitHub 이슈 알림 메일, 인수 후 7일 오류 무상 수정"
+        },
+        "premium": {
+          "price": 390000,
+          "days": 7,
+          "revisions": 3,
+          "includes": "사이트 5개. DELUXE 구성 + 키워드 100개 월간 검색량 탭(네이버 검색광고 API, 매월 1일), 새 URL IndexNow·서치콘솔 사이트맵 제출, 인수 후 30일 유지(실패 원인 확인·수정)"
+        }
+      },
       "price_from": 99000
     },
     {
       "no": 8,
       "slug": "08-website-uptime-broken-link-monitor",
-      "name": "홈페이지 다운 감시 자동화, 사이트 1~12개를 서버 없이 매일 점검해 드립니다",
+      "name": "홈페이지 다운 감시 자동화, 사이트 1~12개 서버 없이 매일 점검",
       "category": "업무자동화",
       "kmong_category_path": "IT·프로그래밍 > 프로그램 > 업무 자동화",
       "package_group": "블로그 운영 자동화",
@@ -282,15 +422,35 @@
       "why_this_seller": "sitemgr·verify-live·linkfix가 함대 12개를 매일 점검하고 이슈 한 장을 갱신하는 방식을 그대로 이식. 배포 38회 연속 성공.",
       "price_tiers": "STANDARD 190,000(사이트 1개 라이브 점검·5일) / DELUXE 450,000(사이트 5개+깨진 링크·sitemap·IndexNow 점검·10일) / PREMIUM 890,000(사이트 12개까지+월 리포트+30일 유지보수·14일)",
       "upsell_to": "12 홈페이지 색인 점검, 07 색인 기록, 월 유지보수",
-      "hook": "홈페이지 죽은 걸 고객 전화로 알기 전에, 매일 아침 점검 결과 한 장이 갱신됩니다.",
+      "hook": "매일 06:40 KST부터 사이트를 점검해 결과를 GitHub 이슈 한 장에 갱신합니다. 어제와 달라진 것이 있는 날만 텔레그램으로 알려 드립니다.",
       "listing": "listings/08-website-uptime-broken-link-monitor.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 190000,
+          "days": 5,
+          "revisions": 1,
+          "includes": "사이트 1개. 홈 응답·본문 글자 수·지정 문구, robots.txt 응답·전체 차단 감지, sitemap 응답·URL 수, 최근 글 3개 응답, '사이트 점검 상태' 이슈 매일 갱신, 변화 있는 날만 텔레그램 알림, 킬스위치 변수, 휴대폰 수동 실행 문서, 설치 문서 PDF, 인수 후 7일 오류 무상 수정. 작업일은 저장소 초대 수락과 사이트 목록을 받은 날부터 셈"
+        },
+        "deluxe": {
+          "price": 450000,
+          "days": 10,
+          "revisions": 2,
+          "includes": "사이트 5개. STANDARD 구성 + 깨진 링크 점검(사이트당 홈과 최근 글 20페이지, 하루 300개, 넘는 몫은 다음 날 이어서, '깨짐'과 '확인 실패' 구분), IndexNow 키파일 응답 점검, 새 URL IndexNow 제출, 인수 후 7일 오류 무상 수정"
+        },
+        "premium": {
+          "price": 890000,
+          "days": 14,
+          "revisions": 3,
+          "includes": "사이트 12개까지. DELUXE 구성 + 매월 1일 월 리포트 이슈(사이트별 홈 정상·이상 일수, 평균 응답 시간, 문제 있던 날 수, 깨진 링크 최대치), 인수 후 30일 유지보수(실패 원인 확인·수정)"
+        }
+      },
       "price_from": 190000
     },
     {
       "no": 9,
       "slug": "09-local-keyword-site-design-ebook",
-      "name": "지역 키워드 사이트 설계 전자책, 페이지 1,479장 중 6장만 남긴 재설계 기록입니다",
+      "name": "지역 키워드 사이트 설계 전자책, 1,479장 중 본문 6장이던 재설계 기록",
       "category": "전자책",
       "kmong_category_path": "노하우·콘텐츠 > 전자책 > 직무역량 (대안: 창업)",
       "package_group": "지역 업체 검색 노출",
@@ -301,15 +461,35 @@
       "why_this_seller": "수리위키 실제 운영 기록. 키워드 그룹 원본 766줄(원본 키워드 586개·대분류 58개), 콘텐츠 모델 검증 스크립트, 배포 38회 연속 성공, 옛 URL 301 자동 처리, 집수리 키워드 선점 홈페이지 분양 경험.",
       "price_tiers": "STANDARD 15,000(PDF) / DELUXE 25,000(+키워드 그룹 md 양식·지역 프로필 시트·검증 체크리스트 xlsx) / PREMIUM 45,000(+내 키워드 10개×지역 5곳 구조표 1회 메시지 검토)",
       "upsell_to": "11 집수리 키워드 조사, 14 지역 업체 홈페이지 제작",
-      "hook": "1,479장을 만들고 6장만 남겼습니다. 지역 페이지가 왜 비었고 어떻게 다시 세웠는지 그대로 적었습니다.",
+      "hook": "지역 페이지 1,479건 중 본문이 있던 건 6건이었습니다. 비었던 이유와 다시 세운 2단 구조를 운영 기록 그대로 PDF로 드립니다.",
       "listing": "listings/09-local-keyword-site-design-ebook.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 15000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "PDF 전자책 1권(10개 장+부록, 목표 50~60쪽, 최종 {{전자책_최종_쪽수}}쪽)"
+        },
+        "deluxe": {
+          "price": 25000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "PDF + 키워드 그룹 md 양식 + 지역 프로필 구글시트 양식(10열) + 공개 전 검증 체크리스트 xlsx(20문항)"
+        },
+        "premium": {
+          "price": 45000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "DELUXE 전부 + 키워드 10개 × 지역 5곳, 50개 조합 구조표(주소안·별칭·주거 유형·공개/HOLD 의견)를 판매자가 작성해 1회 전달. 기간은 자료 수령일부터 3일, 수정 1회는 보충 질문 답변"
+        }
+      },
       "price_from": 15000
     },
     {
       "no": 10,
       "slug": "10-home-repair-business-notion-template",
-      "name": "집수리 업체 노션 템플릿, 1~3인 업체의 견적·현장 사진·AS를 한 보드에 둡니다",
+      "name": "집수리 업체 노션 템플릿, 견적·현장 사진·AS를 한 보드에",
       "category": "노션템플릿",
       "kmong_category_path": "자료·템플릿 > 디자인 템플릿 > 기타(노션 템플릿, 대안: 문서 자료)",
       "package_group": "지역 업체 검색 노출",
@@ -320,9 +500,29 @@
       "why_this_seller": "수리위키 키워드 그룹(대분류 58개)이 공종 체계의 원본이고, 집수리 업체 홈페이지 제작·분양 경험으로 사장들이 받는 문의를 앎.",
       "price_tiers": "STANDARD 19,000(템플릿+가이드) / DELUXE 29,000(+견적서 출력 페이지·공종별 체크리스트 10종) / PREMIUM 49,000(+우리 업체 공종·지역 목록 맞춤 세팅 1회)",
       "upsell_to": "11 집수리 키워드 조사, 14 지역 업체 홈페이지 제작",
-      "hook": "작년 그 집 누수 사진, 주소 대신 지역과 공종으로 바로 찾습니다.",
+      "hook": "작년 그 집 문틀 사진, 주소 대신 지역과 공종으로 찾습니다. 견적 미응답·이번 주 현장·AS 예정을 월요일 보드 한 장에서 봅니다.",
       "listing": "listings/10-home-repair-business-notion-template.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 19000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "노션 복제 링크(DB 5개, 보기 18개, 버튼 4개, 빠른 접수 템플릿), 월요일 업무 보드 1쪽, 공종 53행(수리위키 50 + 예시 3), 샘플 데이터(고객 10·견적 13·사진 12·AS 8), 가이드 PDF {{가이드_PDF_최종_쪽수}}쪽, CSV 5개·대시보드 md·설계서. 작업일은 결제일부터"
+        },
+        "deluxe": {
+          "price": 29000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "STANDARD + 출력용 견적서 템플릿, 공종별 체크리스트 10종(공통 3 + 계열 7). 작업일은 결제일부터"
+        },
+        "premium": {
+          "price": 49000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "DELUXE + 구매자 공종 30개·현장 지역 20개까지 입력, 우리 업체 공종 표시, 기본 AS 개월 입력(빠른 접수·견적 추가 버튼), 샘플 데이터 삭제, 견적서 상호 입력. 작업일은 공종·지역 목록 수령일부터, 수정 1회는 입력한 공종·지역 범위"
+        }
+      },
       "price_from": 19000
     },
     {
@@ -339,15 +539,35 @@
       "why_this_seller": "goldkey 판정 절차와 수리위키 keyword-map(지역 표기→slug 매핑)이 조사 틀. 약한 주제어 실측(커튼 83건 중 72건 쇼핑 질의)으로 오탐을 거름. 천안 동남구 지역 사이트 운영.",
       "price_tiers": "STANDARD 49,000(시군 1곳×공종 20개·3일) / DELUXE 99,000(시군 3곳 또는 인접 지역 5곳 비교 매트릭스, 경쟁 업체 제목 패턴 표·5일) / PREMIUM 190,000(+페이지 구조 제안서 10p·허브/지역 페이지 목록·7일)",
       "upsell_to": "13 경쟁 사이트 분석, 14 지역 업체 홈페이지 제작, 10 집수리 업체 노션",
-      "hook": "우리 시군에서 '방수 공사'를 한 달에 몇 명이 검색하는지, 공종 20개를 표로 받아보세요.",
+      "hook": "우리 시군에서 '방수공사'를 한 달에 몇 명이 찾는지, 공종 20개를 100행 표로 드립니다. 행마다 검색량, 지역 업체 페이지 수, 등급, 조회일을 적습니다.",
       "listing": "listings/11-home-repair-local-keyword-research.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 49000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "시군 1곳 × 공종 20개 판정표 100행 이상(엑셀+CSV, 25열), 만들 순서와 제목 예시 10개, 요약 보고서 PDF 6~8쪽, 조회 화면 캡처 11장. 작업일은 시군·공종·홈페이지 유무 답을 받은 날부터 영업일로 셉니다"
+        },
+        "deluxe": {
+          "price": 99000,
+          "days": 5,
+          "revisions": 1,
+          "includes": "시군 3곳(300행) 또는 기준 1곳 + 인접 4곳(180행) 판정표, 만들 순서와 제목 예시 20개, 보고서 PDF 10~12쪽, 지역 비교 매트릭스(공종 20 × 지역 3~5), 경쟁 업체 제목 패턴 표 20행, 캡처 21장"
+        },
+        "premium": {
+          "price": 190000,
+          "days": 7,
+          "revisions": 2,
+          "includes": "DELUXE 전체, 만들 순서와 제목 예시 30개, 페이지 구조 제안서 PDF 10쪽(허브·지역 페이지 목록, 주소 slug 초안, 합칠 키워드), 캡처 31장"
+        }
+      },
       "price_from": 49000
     },
     {
       "no": 12,
       "slug": "12-website-index-broken-link-audit",
-      "name": "홈페이지 색인 점검, 200페이지까지 깨진 링크·미색인·중복 제목 표를 드립니다",
+      "name": "홈페이지 색인 점검, 200페이지 깨진 링크·미색인·중복 제목 표",
       "category": "리서치대행",
       "kmong_category_path": "마케팅 > 검색 최적화(SEO) (대안: IT·프로그래밍 > 홈페이지 수정·유지보수)",
       "package_group": "지역 업체 검색 노출",
@@ -358,9 +578,29 @@
       "why_this_seller": "linkfix(크롤→결함 분류→수정, 403·429는 확인 실패)·rankcheck·autoindex가 12개 사이트에서 매일 돌고, 수리위키 옛 URL 301 자동 처리(build-redirects.mjs) 경험.",
       "price_tiers": "STANDARD 59,000(200페이지 이하·3일) / DELUXE 119,000(500페이지 + sitemap·robots·IndexNow 응답 점검 + 301 매핑표 완성본·5일) / PREMIUM 249,000(1,000페이지 + 수정 적용 후 재점검 1회·7일)",
       "upsell_to": "07 색인 기록 자동화, 08 감시 자동화, 14 지역 업체 홈페이지 리뉴얼, 20 랜딩페이지",
-      "hook": "403·429는 죽은 링크가 아닙니다. 그 구분까지 적은 페이지별 점검표를 드립니다.",
+      "hook": "200페이지까지 상태 코드·색인·제목 중복·깨진 링크를 페이지별 31열 표로 정리해 드립니다. 403·429는 깨진 링크로 세지 않고 '확인 실패'로 따로 적습니다.",
       "listing": "listings/12-website-index-broken-link-audit.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 59000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "200페이지 이하. 점검표 31열(상태 코드·리다이렉트·canonical·제목/설명 길이와 중복·h1·본문 글자 수·내부 링크 수·고립·깨진 링크·색인), 깨진 링크 시트(출발 페이지·링크 문구), 중복 제목·설명 묶음, 301 매핑 초안, PDF 5쪽(수정 우선순위 최대 10건), 납품 후 14일 안 지정 URL 20개 재확인 1회"
+        },
+        "deluxe": {
+          "price": 119000,
+          "days": 5,
+          "revisions": 2,
+          "includes": "500페이지 이하. STANDARD 구성 + robots.txt·sitemap.xml·IndexNow 키파일 응답 점검, 옛 주소 목록을 넣은 301 매핑표 완성본, PDF 6쪽"
+        },
+        "premium": {
+          "price": 249000,
+          "days": 7,
+          "revisions": 3,
+          "includes": "1,000페이지 이하. DELUXE 구성 + 구매자가 수정을 적용한 뒤 전 범위 재점검 1회와 전후 비교 시트(납품 후 30일 안 요청), PDF 7쪽"
+        }
+      },
       "price_from": 59000
     },
     {
@@ -377,9 +617,29 @@
       "why_this_seller": "rankcheck가 상위 10개 제목 분석을 매일 수행하고, linkmgr·linkfix·sitemgr로 12개 사이트 구조를 관리하며 수리위키 URL 구조를 설계·보존한 경험.",
       "price_tiers": "STANDARD 99,000(5곳·5일) / DELUXE 190,000(10곳 + 내 사이트 대비 격차표·7일) / PREMIUM 290,000(10곳 + 격차표 + 구조 개선안·90일 발행 순서 초안·9일)",
       "upsell_to": "14 지역 업체 홈페이지 제작, 20 랜딩페이지, 05 키워드 조사",
-      "hook": "상위 5곳의 구조를 20항목 표로 세고, 자료가 없는 칸은 '미확인'으로 둡니다.",
+      "hook": "검색 상위 5곳의 메뉴, 페이지 수, 글당 링크, 사진, 광고를 20항목 표로 셉니다. 모든 칸에 출처 주소와 조회 시각을 적고, 확인 못 한 칸은 '미확인'으로 둡니다.",
       "listing": "listings/13-competitor-site-structure-analysis.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 99000,
+          "days": 5,
+          "revisions": 1,
+          "includes": "사이트 5곳, 20항목표 100행, 글 측정표 사이트당 20편(최대 100행), 출처 링크 50개 이상, 화면 캡처 10장, PDF 보고서 10쪽"
+        },
+        "deluxe": {
+          "price": 190000,
+          "days": 7,
+          "revisions": 2,
+          "includes": "사이트 10곳, 20항목표 200행, 글 측정표 최대 200행, 출처 링크 100개 이상, 캡처 20장, PDF 14쪽, 내 사이트 격차표(20항목 × 1곳)"
+        },
+        "premium": {
+          "price": 290000,
+          "days": 9,
+          "revisions": 2,
+          "includes": "DELUXE 전부 + 구조 개선안(메뉴·허브·URL 초안, 지울 주소의 301 대상) + 90일 발행 순서 초안(주차별 30행 안팎), PDF 20쪽"
+        }
+      },
       "price_from": 99000
     },
     {
@@ -396,15 +656,35 @@
       "why_this_seller": "수리위키(키워드×지역 자동 생성, CT1~CT6·M01~M28 검증, HOLD 규칙, 실사만, Cloudflare·GitHub Actions 배포 38회 연속 성공, 옛 URL 301)와 집수리 키워드 선점 홈페이지 제작·분양 경험.",
       "price_tiers": "STANDARD 490,000(서비스 5×지역 3, 최대 15장·최소 10장, 14일, 수정 1회) / DELUXE 900,000(서비스 10×지역 5, 최대 50장·최소 30장, 301·문의 폼, 21일, 수정 2회) / PREMIUM 1,500,000(서비스 20×지역 10, 최대 200장, 30일, 3개월 유지·키워드 추가 반영, 수정 4회)",
       "upsell_to": "18 문의 알림 자동화, 07 색인 기록, 월 유지보수 50,000",
-      "hook": "재료 있는 페이지만 발행하고 빈 조합은 색인에서 뺍니다. 사진은 그 현장 실사만 씁니다.",
+      "hook": "'OO동 욕실 누수 수리'로 찾는 손님이 닿을 서비스×지역 페이지를 만들어 드립니다. 재료(지역 문장·현장 실사)가 있는 조합만 발행하고, 없는 조합은 색인에서 뺍니다.",
       "listing": "listings/14-local-business-keyword-website.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 490000,
+          "days": 14,
+          "revisions": 1,
+          "includes": "서비스 허브 5개, 출장 지역 3곳, 서비스×지역 페이지 최대 15장·최소 10장 발행, 홈·업체 소개, 발행 전 검사 스크립트·HOLD 규칙, 실사 40장 위치 정보 제거, sitemap·robots, 휴대폰 전화 버튼, GitHub Actions 매일 빌드, Cloudflare 배포, 운영 문서"
+        },
+        "deluxe": {
+          "price": 900000,
+          "days": 21,
+          "revisions": 2,
+          "includes": "서비스 허브 10개, 출장 지역 5곳, 서비스×지역 페이지 최대 50장·최소 30장 발행, STANDARD 전 항목, 실사 100장 정리, 문의 폼(구매자 이메일 접수), 기존 주소 301 연결 100개"
+        },
+        "premium": {
+          "price": 1500000,
+          "days": 30,
+          "revisions": 4,
+          "includes": "서비스 허브 20개, 출장 지역 10곳, 서비스×지역 페이지 최대 200장·최소 100장 발행(자료 수령 후 7일 안에 목록 확정, 확정일부터 30일), DELUXE 전 항목, 실사 300장 정리, 301 연결 300개, 납품 후 3개월 유지(월 키워드 10줄)"
+        }
+      },
       "price_from": 490000
     },
     {
       "no": 15,
       "slug": "15-threads-scheduled-posting-ebook",
-      "name": "스레드 예약 발행 전자책, 구글시트 검수 11열과 하루 운영 순서를 정리했습니다",
+      "name": "스레드 예약 발행 전자책, 구글시트 검수 11열과 하루 운영 순서",
       "category": "전자책",
       "kmong_category_path": "노하우·콘텐츠 > 전자책 > 직무역량 (SNS 운영·자동화)",
       "package_group": "유입·문의 관리",
@@ -415,9 +695,29 @@
       "why_this_seller": "에이전트 초안→구글시트 검수→Cloudflare Worker 예약 게시(33→72→69분)→결과 기록 파이프라인과 인스타 3패턴 봇을 실제 운영(config/threads-1.yml, worker/).",
       "price_tiers": "STANDARD 15,000(PDF) / DELUXE 25,000(+검수 시트 양식·30일 글감 계획표 xlsx) / PREMIUM 45,000(+7일 내 내 검수 시트 1회 메시지 점검)",
       "upsell_to": "16 SNS 검수 노션, 19 스레드 예약 발행 세팅, 01 자동 발행 설계 전자책",
-      "hook": "스레드는 의지가 아니라 시트 한 장과 예약 간격으로 이어집니다.",
+      "hook": "스레드 매일 올리기가 3일째에 끊긴다면 시트 한 장과 예약 간격부터 정하십시오. 초안 → 승인 → 예약 → 게시 → 기록 순서를 운영 설정 그대로 PDF로 드립니다.",
       "listing": "listings/15-threads-scheduled-posting-ebook.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 15000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "PDF 전자책 1권(본문 0~10장·부록, 목표 50~60쪽, 최종 {{전자책_최종_쪽수}}쪽)"
+        },
+        "deluxe": {
+          "price": 25000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "PDF + 검수 시트 양식(구글시트, A~K 11열·상태 드롭다운 6개·L열 미리보기 수식) + 30일 글감 계획표 xlsx(30행)"
+        },
+        "premium": {
+          "price": 45000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "DELUXE 전부 + 구매자 검수 시트 7일분(최대 84행 xlsx) 점검 의견 메시지 1회, 시트 수령일부터 3일, 제출 기한 결제일로부터 30일"
+        }
+      },
       "price_from": 15000
     },
     {
@@ -434,9 +734,29 @@
       "why_this_seller": "스레드 검수 시트 11칸과 하루 상한·링크 3편 중 1편·이미지 40% 원칙, 금지 목록이 실제 운영 규칙. 인스타 3패턴 예약 운영.",
       "price_tiers": "STANDARD 10,000(스레드 칸반+가이드) / DELUXE 20,000(+인스타 피드·릴스·스토리 보드·채널별 규격표·영상 가이드) / PREMIUM 35,000(+우리 업종 금지 표현 목록 1회 작성)",
       "upsell_to": "19 스레드 예약 발행 세팅, 15 스레드 전자책",
-      "hook": "초안 12편을 승인·보류하면 링크 비율과 하루 상한이 수식으로 세어집니다.",
+      "hook": "초안을 승인·보류하면 그날 글 수와 링크 수가 수식으로 세어집니다. 7일 안 같은 주제, 걸러야 할 표현은 올리기 전에 경고로 뜹니다.",
       "listing": "listings/16-sns-post-review-notion-template.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 10000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "노션 복제 링크(DB 3개, 원본 DB 보기 12개, 버튼 5개, 초안 양식 1개), 스레드 채널 1행, 대시보드 1쪽, 샘플 스레드 12편, 표현 사전 16행, 가이드 PDF, CSV 3개·대시보드 md·설계서"
+        },
+        "deluxe": {
+          "price": 20000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "STANDARD + 인스타 피드·릴스·스토리 채널 3행, 인스타 보드·규격표 보기(원본 DB 보기 14개, 버튼 6개), 인스타 샘플 3편, 화면 녹화 영상 가이드 {{영상_가이드_분량}}분"
+        },
+        "premium": {
+          "price": 35000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "DELUXE + 업종 표현 30개까지 작성(분류·왜 걸리나·바꿔 쓸 말, 법률 검토 아님), 채널 하루 상한·게시 시간대를 보내 주신 값으로 입력. 작업일은 업종 자료 수령일부터"
+        }
+      },
       "price_from": 10000
     },
     {
@@ -450,18 +770,38 @@
       "target_buyer": "크몽에서 디자인·웹·문서 용역을 1~3개 파는 1인 판매자 중 월 문의 5건 이상이고 작업일 기산점과 수정 횟수를 머리로 세는 사람",
       "pain": "문의 8건 중 어디까지 답했는지 메시지 창을 위로 올려 확인하고, 작업일 기산점이 애매해 기간 분쟁이 난다. 수정이 몇 번 남았는지 다시 센다.",
       "offer": "노션 복제 링크 + 가이드 PDF 8p + 샘플 데이터. DB 3개(문의: 문의→견적→작업→리뷰요청 4단계·패키지·옵션·첫 응답 시각 / 작업: 기산점=자료 수령일 자동 계산·마감 D-day·수정 잔여 카운터·구매확정 대기 일수 / 응대 문구: 가격·기간·수정·환불·자료 요청 답변 12개, 크몽 안에서만 소통한다는 문구 포함). 월요일 보기(이번 주 마감·미응답). 외부 연락처 칸 없음. 크몽 등급 조건(응답률 90%·작업일 준수 85%)은 2026-10 확인 기준으로 표기.",
-      "why_this_seller": "크몽에서 랜딩페이지 제작을 판매 중이고 문의응대 플레이북·FAQ·가격패키지 문서 보유. '기산점은 자료 수령일' 규칙이 kmong/README에 기록돼 있음.",
+      "why_this_seller": "크몽에서 랜딩페이지 제작을 판매 중이고 문의응대 플레이북·FAQ·가격패키지 문서 보유.",
       "price_tiers": "STANDARD 12,000(템플릿+가이드) / DELUXE 22,000(+응대 문구 txt·영상 가이드) / PREMIUM 35,000(+내 서비스 3개 기준 응대 문구 12개 고쳐 넣기 1회)",
       "upsell_to": "20 랜딩페이지(판매자 소개 페이지), 18 문의 알림 자동화",
-      "hook": "문의 8건 중 어디까지 답했는지 메시지 창을 다시 올리지 않게 됩니다.",
+      "hook": "답하지 않은 문의는 몇 시간째인지 표에 남고, 마감일은 자료 수령일부터 센 날짜로 뜹니다. 남은 수정 횟수와 크몽 주문 화면 마감일과의 차이도 같은 보드에서 봅니다.",
       "listing": "listings/17-kmong-seller-inquiry-notion-template.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 12000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "노션 복제 링크(DB 3개, 보기 16개, 버튼 11개, 템플릿 페이지 2개, 대시보드 1쪽), 응대 문구 12개, 샘플 문의 13건·작업 8건, 가이드 PDF, CSV 3개·대시보드 md·설계서"
+        },
+        "deluxe": {
+          "price": 22000,
+          "days": 1,
+          "revisions": 0,
+          "includes": "STANDARD + 응대 문구 12개 txt 파일(크몽 메시지에 붙여 넣는 형식), 화면 녹화 영상 가이드 {{영상_가이드_분량}}분"
+        },
+        "premium": {
+          "price": 35000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "DELUXE + 구매자 서비스 3개 기준으로 응대 문구 12개의 빈칸을 채워 고쳐 넣기, 서비스·옵션 선택지와 대시보드 패키지 표 입력. 작업일은 서비스 자료 수령일부터, 수정은 전달 후 7일 안에 1회"
+        }
+      },
       "price_from": 12000
     },
     {
       "no": 18,
       "slug": "18-website-inquiry-alert-automation",
-      "name": "홈페이지 문의 알림 자동화, 폼 접수를 구글시트와 휴대폰으로 3일에 연결합니다",
+      "name": "홈페이지 문의 알림 자동화, 폼 접수를 구글시트·휴대폰으로 3일에 연결",
       "category": "업무자동화",
       "kmong_category_path": "IT·프로그래밍 > 프로그램 > 업무 자동화",
       "package_group": "유입·문의 관리",
@@ -472,15 +812,35 @@
       "why_this_seller": "Cloudflare Worker·구글시트·GitHub Actions 조합을 이미 운영하고, 크몽 랜딩페이지 제작의 월 유지보수 옵션과 이어짐.",
       "price_tiers": "STANDARD 99,000(폼→시트→알림 1채널·3일) / DELUXE 190,000(+주간 집계·상태 열·응답 문구 3종 초안·5일) / PREMIUM 290,000(사이트 2개+월 리포트 PDF 자동 생성+30일 유지보수·7일)",
       "upsell_to": "20 랜딩페이지, 14 지역 업체 홈페이지, 월 유지보수 50,000",
-      "hook": "문의 폼이 오면 시트에 적히고 휴대폰이 울리고, 월요일에는 지난주 건수가 이미 집계돼 있습니다.",
+      "hook": "홈페이지 문의가 들어오면 구글시트에 한 줄이 적히고 휴대폰이 바로 울립니다. 스팸은 Turnstile로 거르고, 월요일에는 지난주 건수와 첫 응답 시간이 집계돼 있습니다.",
       "listing": "listings/18-website-inquiry-alert-automation.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 99000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "사이트 1개·폼 1개. 기존 폼 연결 또는 HTML 폼 제공, Worker 수신(출처 확인·허니팟·길이 제한), Turnstile 스팸 차단, 구글시트 10열 기록, 텔레그램 또는 이메일 즉시 알림 1채널, 완료·실패 페이지 이동, 동의 문구 초안, 설치 문서 PDF·사용법 영상, 인수 후 7일 오류 무상 수정"
+        },
+        "deluxe": {
+          "price": 190000,
+          "days": 5,
+          "revisions": 2,
+          "includes": "STANDARD 구성 + 상태 드롭다운 6단계와 첫응답시각 자동 기록, 매주 월요일 주간 집계(시트 탭·텔레그램 요약), 첫 응답 문구 3종 초안, 인수 후 7일 오류 무상 수정"
+        },
+        "premium": {
+          "price": 290000,
+          "days": 7,
+          "revisions": 3,
+          "includes": "사이트 2개(한 시트). DELUXE 구성 + 매월 1일 월 리포트 PDF 자동 생성·전송, 인수 후 30일 유지보수(실패 원인 확인·수정)"
+        }
+      },
       "price_from": 99000
     },
     {
       "no": 19,
       "slug": "19-threads-auto-scheduling-setup",
-      "name": "스레드 예약 발행 세팅, 구글시트 승인 글만 33·72·69분 간격으로 올립니다",
+      "name": "스레드 예약 발행 세팅, 시트 승인 글만 33·72·69분 간격 게시",
       "category": "업무자동화",
       "kmong_category_path": "IT·프로그래밍 > 프로그램 > 업무 자동화 (대안: AI 자동화 프로그램)",
       "package_group": "유입·문의 관리",
@@ -494,6 +854,26 @@
       "hook": "구글시트에서 승인만 누르면 정해 둔 간격으로 올라가고, 보류로 바꾸면 예약이 취소됩니다.",
       "listing": "listings/19-threads-auto-scheduling-setup.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 190000,
+          "days": 7,
+          "revisions": 1,
+          "includes": "계정 1개 텍스트 글, 구글시트 검수 탭 11열(상태 6개), 승인 글만 예약·게시, 보류 시 예약 취소, 33·72·69분·07:00~24:00 설정표, 실행당 1개 게시, 토큰 매일 갱신, 결과 시트 기록, 중복 게시 방지, 킬스위치, 배포 워크플로, Threads 앱 연결 안내, 설치 문서 PDF+영상, 인수 후 30일 오류 무상 수정"
+        },
+        "deluxe": {
+          "price": 490000,
+          "days": 10,
+          "revisions": 2,
+          "includes": "STANDARD 구성 + 이미지 게시(R2, 보류 시 이미지 삭제), 실패 시 텔레그램 알림, 하루 게시 상한, 링크 비율 규칙, 인수 후 30일 오류 무상 수정"
+        },
+        "premium": {
+          "price": 890000,
+          "days": 14,
+          "revisions": 3,
+          "includes": "DELUXE 구성 + 계정 2개 또는 초안 생성 연결(GitHub Actions, 택1), 금지 표현 규칙, 인수 후 30일 오류 무상 수정과 30일 유지보수(설정 변경 5건)"
+        }
+      },
       "price_from": 190000
     },
     {
@@ -510,9 +890,29 @@
       "why_this_seller": "크몽에서 이미 같은 구성으로 판매 중(DELUXE가 매출의 70% 목표). 문의응대 플레이북·FAQ·가격패키지 문서 보유.",
       "price_tiers": "STANDARD 150,000(3일·수정 1회) / DELUXE 450,000(7일·수정 2회, 주력) / PREMIUM 900,000(14일·수정 4회)",
       "upsell_to": "18 문의 알림 자동화, 서브페이지 120,000, 월 유지보수 50,000, 14 지역 업체 홈페이지",
-      "hook": "문구가 안 정해졌어도 됩니다. 질문지 한 장부터 시작합니다.",
+      "hook": "문구가 정해지지 않았어도 됩니다. 질문지 한 장부터 시작합니다. 문의 폼·지도·FAQ가 든 휴대폰 우선 1페이지를 구매자 명의 Cloudflare에 올려 드립니다.",
       "listing": "listings/20-landing-page-production.md",
       "kmong_url": null,
+      "prices": {
+        "standard": {
+          "price": 150000,
+          "days": 3,
+          "revisions": 1,
+          "includes": "섹션 9개, 질문지 답변 배치·문장 다듬기, 문의 폼 5칸(구매자 이메일 접수), 지도·오시는 길, FAQ 5문항, 사진 10장, 기본 검색 항목, Cloudflare 배포·도메인 연결, 휴대폰 3종 폭·PC 확인표, 납품 후 오류 수정 7일"
+        },
+        "deluxe": {
+          "price": 450000,
+          "days": 7,
+          "revisions": 2,
+          "includes": "섹션 12개, 질문지로 문구 새로 작성·첫 화면 2안, 문의 폼 8칸까지, FAQ 8문항, 사진 20장, 업체 정보 구조화 데이터, 구매자 GA4 전화·폼 이벤트, Cloudflare 배포·도메인 연결, 확인표, 오류 수정 14일"
+        },
+        "premium": {
+          "price": 900000,
+          "days": 14,
+          "revisions": 4,
+          "includes": "섹션 15개, DELUXE 문구 방식 + 참고 페이지 3곳 섹션 순서 비교표로 구성 설계, 서브페이지 2장, 문의 폼 8칸까지, FAQ 12문항, 사진 40장, 구조화 데이터·GA4 이벤트, 배포·도메인 연결, 확인표, 오류 수정 30일(문구·사진 교체 2회 포함)"
+        }
+      },
       "price_from": 150000
     }
   ],

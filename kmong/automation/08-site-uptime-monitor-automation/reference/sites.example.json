@@ -1,0 +1,27 @@
+{
+  "_설명": "sites.json 으로 이름을 바꿔 저장소 루트에 둔다. 사이트마다 한 칸. checks.links 는 DELUXE 이상, monthlyReport 는 PREMIUM.",
+  "monthlyReport": false,
+  "sites": [
+    {
+      "key": "shop",
+      "label": "가게 홈페이지",
+      "url": "https://www.example.com",
+      "minBodyChars": 200,
+      "mustContain": "상호명",
+      "recentCount": 3,
+      "checks": { "links": false }
+    },
+    {
+      "key": "blog-a",
+      "label": "정보 블로그 A",
+      "url": "https://blog-a.example.com",
+      "sitemap": "https://blog-a.example.com/sitemap.xml",
+      "indexnowKey": "0123456789abcdef0123456789abcdef",
+      "submitIndexNow": true,
+      "checks": { "links": true },
+      "linkPages": 20,
+      "linkBudget": 300,
+      "ignore": ["/wp-admin", "/cdn-cgi/"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+// 구매자 저장소의 wrangler.jsonc 로 넣는다. 비밀값은 여기 쓰지 않는다(시크릿으로 넣는다).
+{
+  "name": "threads-scheduler",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-01",
+  // 예약 실행 전용이라 공개 주소를 끈다. 바깥에서 이 Worker 를 부를 방법이 없다
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": {
+    // 5분마다 시트 동기화·게시 1개, 매일 18:00 UTC(03:00 KST) 토큰 갱신
+    "crons": ["*/5 * * * *", "0 18 * * *"]
+  },
+  "vars": {
+    "SHEET_ID": "구매자_시트_ID",      // 시트 주소 /d/ 와 /edit 사이 문자열. 비밀값이 아니다
+    "SHEET_TAB": "검수",
+    "INTERVALS": "33,72,69",          // 분. 직전 예약 글로부터 이 순서로 돈다
+    "WINDOW_START": "7",              // KST 07:00 부터
+    "WINDOW_END": "24",               // KST 24:00 전까지
+    "DAILY_CAP": "0",                 // DELUXE 이상: 하루 게시 상한(예: 8). 0 은 상한 없음
+    "LINK_EVERY": "0",                // DELUXE 이상: 3 이면 링크 글은 연속 3편 중 1편까지
+    "BANNED_WORDS": "",               // PREMIUM: 쉼표로 구분. 들어간 글은 예약하지 않고 K열에 메모
+    "MEDIA_BASE": "",                 // DELUXE 이상: R2 버킷 공개 주소(https://pub-….r2.dev)
+    "PAUSED": "false"                 // 킬스위치. 배포 워크플로의 paused 입력으로 바꾼다
+  },
+  // KV 는 처음 한 번 만들고 id 를 적는다: npx wrangler kv namespace create THREADS_KV
+  "kv_namespaces": [{ "binding": "THREADS_KV", "id": "KV_네임스페이스_ID" }]
+  // DELUXE 이상(이미지): 아래 줄을 살리고 버킷을 만든다: npx wrangler r2 bucket create threads-media
+  // ,"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "threads-media" }]
+}

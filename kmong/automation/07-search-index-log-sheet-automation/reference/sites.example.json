@@ -1,0 +1,9 @@
+{
+  "_note": "sites.json 예시. property는 서치콘솔에 등록된 속성 이름 그대로(sc-domain: 또는 https://.../). key는 시트 탭 이름이 된다. weekly·alert는 STANDARD에서 false, DELUXE 이상에서 true. indexnow·submitSitemap은 PREMIUM에서만 켠다.",
+  "weekly": true,
+  "alert": true,
+  "sites": [
+    { "key": "blog-a", "property": "sc-domain:example.com", "sitemap": "https://example.com/sitemap.xml", "inspectPerDay": 40 },
+    { "key": "blog-b", "property": "https://b.example.net/", "sitemap": "https://b.example.net/sitemap.xml", "inspectPerDay": 40, "indexnow": true, "submitSitemap": true }
+  ]
+}

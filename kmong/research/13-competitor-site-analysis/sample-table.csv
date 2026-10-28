@@ -1,0 +1,101 @@
+﻿번호,항목,사이트,검색 결과 순번,값,근거 유형,메모,출처 URL,조회 시각(KST)
+1,01 사이트 유형,miso.kr,1(질의 A),생활서비스 중개 플랫폼 + 대량 안내 글,표시값,"홈 title ""가사도우미, 이사, 이사청소, 홈서비스 필요할 땐 미소""",https://miso.kr/,2026-10-28 13:49
+2,01 사이트 유형,glasswallet.com,2(질의 A),생활 비용 계산기 + 가이드 글,표시값,"홈 title ""세금·비용·생활 계산기""",https://glasswallet.com/,2026-10-28 13:49
+3,01 사이트 유형,soomgo.com,3(질의 A),전문가 중개 플랫폼(검색 결과 표시 기준),검색 결과 표시값,원문 미조회. 구매자가 꼭 보고 싶다고 한 사이트라 검색 결과 URL·제목으로만 분류,https://soomgo.com/,2026-10-28 13:48
+4,01 사이트 유형,bokduckbbang.com,대체 2(질의 B 7번째),부동산 직거래 앱의 매거진,표시값,"홈 title ""부동산 직거래 플랫폼"", 상단 메뉴 ""매거진""",https://bokduckbbang.com/,2026-10-28 13:50
+5,01 사이트 유형,weolbu.com,대체 1(질의 B 2번째),부동산 교육 회사의 회원 커뮤니티,표시값,누수 글은 회원 경험담 1편. 질의 경쟁자일 뿐 업종 경쟁자는 아님,https://weolbu.com/,2026-10-28 13:52
+6,02 접속 조건(robots.txt·응답),miso.kr,1(질의 A),"robots.txt 200, User-agent * Allow /",실측,수집 제한 없음,https://miso.kr/robots.txt,2026-10-28 13:49
+7,02 접속 조건(robots.txt·응답),glasswallet.com,2(질의 A),"robots.txt 200, User-agent * Allow /",실측,수집 제한 없음,https://glasswallet.com/robots.txt,2026-10-28 13:49
+8,02 접속 조건(robots.txt·응답),soomgo.com,3(질의 A),robots.txt 403,실측,규칙을 읽을 수 없어 원문을 받지 않음. 구매자 요청으로 대상에 남기고 검색 결과 표시값만 씀. 04~08·10·12~16·18~20 미확인,https://soomgo.com/robots.txt,2026-10-28 13:48
+9,02 접속 조건(robots.txt·응답),bokduckbbang.com,대체 2(질의 B 7번째),"robots.txt 200, /app/ 만 Disallow",실측,측정 대상 /blog/ 는 허용,https://bokduckbbang.com/robots.txt,2026-10-28 13:50
+10,02 접속 조건(robots.txt·응답),weolbu.com,대체 1(질의 B 2번째),"robots.txt 200, * Allow /, 로그인·결제·/api/ 등 Disallow",실측,측정 대상 /community/ 는 허용,https://weolbu.com/robots.txt,2026-10-28 13:52
+11,03 URL 구조,miso.kr,1(질의 A),"/blog/thread/{지역}/{주제-슬러그} 505,000개, /blog/thread/{슬러그} 29,113개, /blog/{슬러그}, /{서비스}, /partners/{번호}",실측,"한글 슬러그, 지역이 경로 2단계에 들어감",https://miso.kr/sitemap.xml,2026-10-28 13:49
+12,03 URL 구조,glasswallet.com,2(질의 A),"/calculate/{계산기}/ 255개, /calculate/{계산기}/{세부}/ 1,323개, /blog/{영문-슬러그}/ 1,000개, /data/{지표}/",실측,"영문 슬러그, 끝 슬래시",https://glasswallet.com/sitemap-0.xml,2026-10-28 13:49
+13,03 URL 구조,soomgo.com,3(질의 A),"/a.{시도-시군}/{서비스}, /local-recommend/{지역}/{서비스}, /portfolio/detail/{24자리 ID}",검색 결과 표시값,검색 결과 URL 11개에서 읽음. 전체 구조는 미확인,https://soomgo.com/a.%EA%B2%BD%EB%B6%81-%EA%B2%BD%EC%82%B0%EC%8B%9C/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80,2026-10-28 13:48
+14,03 URL 구조,bokduckbbang.com,대체 2(질의 B 7번째),"/blog/{한글 제목 전체 슬러그}/ 1,423개, /rank/{영문}/ 22개, /notice/{번호}/",실측,분류는 경로가 아니라 ?category= 쿼리,https://bokduckbbang.com/sitemap.xml,2026-10-28 13:50
+15,03 URL 구조,weolbu.com,대체 1(질의 B 2번째),"/community/{번호}/{제목 슬러그} 44,643개, /product/{번호} 80개, /community?nav={번호}",실측,글 번호 + 제목 슬러그,https://weolbu.com/sitemap.xml,2026-10-28 13:52
+16,04 상단 메뉴 구성,miso.kr,1(질의 A),"HTML에 header·nav 링크 없음. 본문 영역 서비스 메뉴 10개(가사도우미, 사무실 청소, 가전 청소, 방문 손세차, 가구 청소, 이사, 이사 청소/입주 청소, 인터넷 가입, 가전 렌탈, 전체 서비스)",실측,상단 메뉴는 스크립트로 그려져 원문 HTML에서 확인 불가,https://miso.kr/blog/thread/%EC%84%B8%EC%A2%85/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80-%EC%A0%84%EB%AC%B8-%EA%B3%B5%EC%82%AC-%EB%B9%84%EC%9A%A9,2026-10-28 13:54
+17,04 상단 메뉴 구성,glasswallet.com,2(질의 A),"계산기, 데이터, 블로그, 내 계산기 (4개)",실측,—,https://glasswallet.com/,2026-10-28 13:49
+18,04 상단 메뉴 구성,soomgo.com,3(질의 A),미확인,미확인,원문 미조회,https://soomgo.com/,2026-10-28 13:48
+19,04 상단 메뉴 구성,bokduckbbang.com,대체 2(질의 B 7번째),"소개, 매거진, 보도자료, 공지사항, 자주 묻는 질문, 1:1 문의 + 앱 내려받기 2개",실측,—,https://bokduckbbang.com/,2026-10-28 13:50
+20,04 상단 메뉴 구성,weolbu.com,대체 1(질의 B 2번째),미확인,미확인,"HTML header에 링크 없음(스크립트 렌더링). 홈 내부 링크 268개 중 /product 115, /community 69, /class 28",https://weolbu.com/,2026-10-28 13:52
+21,05 카테고리(허브) 수,miso.kr,1(질의 A),"서비스 페이지 1,013개(services.xml), 지역 100개 × 주제 5,050개",실측,"허브 역할은 서비스 페이지, 글은 지역×주제 조합",https://miso.kr/sitemap/services.xml,2026-10-28 13:49
+22,05 카테고리(허브) 수,glasswallet.com,2(질의 A),"계산기 255개(각 계산기가 허브), 누수 계산기 아래 세부 가이드 5개",실측,—,https://glasswallet.com/calculate/water-leak-repair-cost/,2026-10-28 13:58
+23,05 카테고리(허브) 수,soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+24,05 카테고리(허브) 수,bokduckbbang.com,대체 2(질의 B 7번째),"매거진 분류 6개(finance, lease, living, policy, real, safety)",실측,샘플 20편 본문의 분류 링크에서 수집,https://bokduckbbang.com/blog/,2026-10-28 13:57
+25,05 카테고리(허브) 수,weolbu.com,대체 1(질의 B 2번째),게시판 분류 59개(?nav=),실측,categories-0.xml 59행,https://weolbu.com/community/sitemap/categories-0.xml,2026-10-28 13:52
+26,06 sitemap 유무·형식,miso.kr,1(질의 A),"있음. sitemapindex, 하위 14개 파일(서비스·블로그·파트너·글 11개)",실측,하위 파일명 중 11개가 ai-articles/{n}.xml,https://miso.kr/sitemap.xml,2026-10-28 13:49
+27,06 sitemap 유무·형식,glasswallet.com,2(질의 A),있음. sitemap-index.xml → sitemap-0.xml 1개,실측,lastmod 없음,https://glasswallet.com/sitemap-index.xml,2026-10-28 13:49
+28,06 sitemap 유무·형식,soomgo.com,3(질의 A),미확인,미확인,robots.txt를 읽지 못해 sitemap 위치 미확인,—,2026-10-28 13:48
+29,06 sitemap 유무·형식,bokduckbbang.com,대체 2(질의 B 7번째),있음. urlset 1개 파일,실측,"lastmod 1,442행에 있음",https://bokduckbbang.com/sitemap.xml,2026-10-28 13:50
+30,06 sitemap 유무·형식,weolbu.com,대체 1(질의 B 2번째),"있음. sitemapindex, 하위 4개",실측,—,https://weolbu.com/sitemap.xml,2026-10-28 13:52
+31,07 sitemap 기준 페이지 수,miso.kr,1(질의 A),"561,963",실측,"글 535,517 + 파트너 25,433 + 서비스 1,013 등",https://miso.kr/sitemap.xml,2026-10-28 13:49
+32,07 sitemap 기준 페이지 수,glasswallet.com,2(질의 A),"2,605",실측,"계산기 1,578 + 블로그 1,001 + 기타",https://glasswallet.com/sitemap-0.xml,2026-10-28 13:49
+33,07 sitemap 기준 페이지 수,soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+34,07 sitemap 기준 페이지 수,bokduckbbang.com,대체 2(질의 B 7번째),"1,476",실측,"매거진 글 1,423",https://bokduckbbang.com/sitemap.xml,2026-10-28 13:50
+35,07 sitemap 기준 페이지 수,weolbu.com,대체 1(질의 B 2번째),"44,835",실측,"커뮤니티 글 44,643",https://weolbu.com/sitemap.xml,2026-10-28 13:52
+36,08 최근 30일 갱신 수(sitemap lastmod 2026-09-28 이후),miso.kr,1(질의 A),"540,024",실측,lastmod는 갱신 시각이라 발행 수와 다름. 글 페이지에 게시일(datePublished) 표기가 없어 발행 수는 미확인,https://miso.kr/sitemap/ai-articles/11.xml,2026-10-28 13:49
+37,08 최근 30일 갱신 수(sitemap lastmod 2026-09-28 이후),glasswallet.com,2(질의 A),미확인,미확인,"sitemap에 lastmod 없음. 샘플 20편 중 게시일 표기 10편, 그중 2026-09-28 이후 1편",https://glasswallet.com/sitemap-0.xml,2026-10-28 13:49
+38,08 최근 30일 갱신 수(sitemap lastmod 2026-09-28 이후),soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+39,08 최근 30일 갱신 수(sitemap lastmod 2026-09-28 이후),bokduckbbang.com,대체 2(질의 B 7번째),322,실측,"샘플 20편 게시일 2026-06-07~2026-10-14, 그중 30일 이내 4편",https://bokduckbbang.com/sitemap.xml,2026-10-28 13:50
+40,08 최근 30일 갱신 수(sitemap lastmod 2026-09-28 이후),weolbu.com,대체 1(질의 B 2번째),"2,041",실측,"커뮤니티 1,908 + 기본·상품 페이지 133. 샘플 20편 게시일은 2023-09-21~2026-08-24",https://weolbu.com/community/sitemap/1.xml,2026-10-28 13:52
+41,09 허브·지역·시리즈 구조,miso.kr,1(질의 A),지역 구조 있음. 같은 주제 슬러그 1개를 지역 100곳에 반복(누수 주제 1개 × 100곳),실측,지역별 본문 문장 차이는 20항목 범위 밖이라 비교하지 않음,https://miso.kr/blog/thread/%EC%84%B8%EC%A2%85/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80-%EC%A0%84%EB%AC%B8-%EA%B3%B5%EC%82%AC-%EB%B9%84%EC%9A%A9,2026-10-28 13:54
+42,09 허브·지역·시리즈 구조,glasswallet.com,2(질의 A),허브-세부 구조. 계산기 1개 → 세부 가이드 5개를 본문 카드로 연결,실측,지역 구조 없음,https://glasswallet.com/calculate/water-leak-repair-cost/leak-detection-cost,2026-10-28 13:58
+43,09 허브·지역·시리즈 구조,soomgo.com,3(질의 A),지역 구조 있음(검색 결과 URL의 시도·시군 경로),검색 결과 표시값,지역 수 미확인,https://soomgo.com/a.%EA%B2%BD%EB%B6%81-%EA%B2%BD%EC%82%B0%EC%8B%9C/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80,2026-10-28 13:48
+44,09 허브·지역·시리즈 구조,bokduckbbang.com,대체 2(질의 B 7번째),"평면 구조. 분류는 쿼리, 시리즈 없음. 글 안 목차 앵커 15~20개",실측,—,https://bokduckbbang.com/blog/,2026-10-28 13:57
+45,09 허브·지역·시리즈 구조,weolbu.com,대체 1(질의 B 2번째),"게시판 구조. 분류 59개, 작성자 프로필로 묶임",실측,—,https://weolbu.com/community/3548607,2026-10-28 13:59
+46,10 샘플 20편 제목 평균 길이,miso.kr,1(질의 A),24.2자(11~35),실측,브랜드 꼬리표 없음,sample-pages.csv 해당 사이트 20행,2026-10-28 13:54
+47,10 샘플 20편 제목 평균 길이,glasswallet.com,2(질의 A),52.5자(39~65),실측,"꼬리표 "" | 유리지갑 (Glasswallet)"" 포함 길이",sample-pages.csv 해당 사이트 20행,2026-10-28 13:58
+48,10 샘플 20편 제목 평균 길이,soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+49,10 샘플 20편 제목 평균 길이,bokduckbbang.com,대체 2(질의 B 7번째),55.5자(29~60),실측,"꼬리표 "" | 복덕빵 매거진"" 포함. 16편은 제목이 잘려 ""…""로 끝남",sample-pages.csv 해당 사이트 20행,2026-10-28 13:57
+50,10 샘플 20편 제목 평균 길이,weolbu.com,대체 1(질의 B 2번째),32.0자(2~56),실측,제목 길이는 닉네임을 가리기 전 원문 기준. 닉네임이 든 4편은 [작성자]로 바꾼 표시 제목과 글자 수가 다름,sample-pages.csv 해당 사이트 20행,2026-10-28 13:59
+51,11 제목 패턴,miso.kr,1(질의 A),"""{지역} {서비스} 비용"" 또는 ""{주제}, {이유} 이유"" 쉼표형. 숫자 포함 5/20",실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:54
+52,11 제목 패턴,glasswallet.com,2(질의 A),"""{주제} (괄호 부제)"" + 꼬리표 20/20. 숫자 포함 14/20, 물음표 11/20",실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:58
+53,11 제목 패턴,soomgo.com,3(질의 A),"""누수 탐지"" 단독(검색 결과 제목)",검색 결과 표시값,—,https://soomgo.com/a.%EA%B2%BD%EB%B6%81-%EA%B2%BD%EC%82%B0%EC%8B%9C/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80,2026-10-28 13:48
+54,11 제목 패턴,bokduckbbang.com,대체 2(질의 B 7번째),상황 서술형 긴 질문 제목. 숫자 포함 2/20,실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:57
+55,11 제목 패턴,weolbu.com,대체 1(질의 B 2번째),"회원 작성 제목. 닉네임 꼬리표 9/20(끝 7, 앞 2)",실측,닉네임은 sample-pages.csv에서 [작성자]로 가림,sample-pages.csv 해당 사이트 20행,2026-10-28 13:59
+56,12 글당 본문 내부 링크(평균),miso.kr,1(질의 A),11.0개,실측,20편 모두 같은 서비스 메뉴 11개. 글에서 다른 글로 가는 링크는 0,sample-pages.csv 해당 사이트 20행,2026-10-28 13:54
+57,12 글당 본문 내부 링크(평균),glasswallet.com,2(질의 A),13.5개,실측,같은 계산기의 세부 가이드·관련 계산기 카드,sample-pages.csv 해당 사이트 20행,2026-10-28 13:58
+58,12 글당 본문 내부 링크(평균),soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+59,12 글당 본문 내부 링크(평균),bokduckbbang.com,대체 2(질의 B 7번째),9.8개,실측,분류 2 + 관련 글 3 + 앱 연결 3 등. 목차 앵커(#)는 세지 않음,sample-pages.csv 해당 사이트 20행,2026-10-28 13:57
+60,12 글당 본문 내부 링크(평균),weolbu.com,대체 1(질의 B 2번째),15.8개,실측,작성자 프로필·팔로우 링크가 대부분,sample-pages.csv 해당 사이트 20행,2026-10-28 13:59
+61,13 글당 외부 출처 링크(평균),miso.kr,1(질의 A),0개,실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:54
+62,13 글당 외부 출처 링크(평균),glasswallet.com,2(질의 A),1.9개,실측,"law.go.kr 6, moel.go.kr 4, license.kpc.or.kr 3 등 공공 출처 위주",sample-pages.csv 해당 사이트 20행,2026-10-28 13:58
+63,13 글당 외부 출처 링크(평균),soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+64,13 글당 외부 출처 링크(평균),bokduckbbang.com,대체 2(질의 B 7번째),0개,실측,본문에 민법 조항명은 있으나 링크는 없음,sample-pages.csv 해당 사이트 20행,2026-10-28 13:57
+65,13 글당 외부 출처 링크(평균),weolbu.com,대체 1(질의 B 2번째),1.6개,실측,"cafe.naver.com 6, blog.naver.com 2 등",sample-pages.csv 해당 사이트 20행,2026-10-28 13:59
+66,14 본문 분량·소제목(h2),miso.kr,1(질의 A),"글자 수 중앙값 1,851(참고값), h2 평균 4.7",실측,"본문 영역에 서비스 메뉴 문구가 섞여 글자 수는 참고값. article(없으면 main) 안 텍스트, script·style 제외, 공백 제외",sample-pages.csv 해당 사이트 20행,2026-10-28 13:54
+67,14 본문 분량·소제목(h2),glasswallet.com,2(질의 A),"글자 수 중앙값 3,941.5, h2 평균 7.1",실측,"article(없으면 main) 안 텍스트, script·style 제외, 공백 제외",sample-pages.csv 해당 사이트 20행,2026-10-28 13:58
+68,14 본문 분량·소제목(h2),soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+69,14 본문 분량·소제목(h2),bokduckbbang.com,대체 2(질의 B 7번째),"글자 수 중앙값 3,910, h2 평균 9.0",실측,"article(없으면 main) 안 텍스트, script·style 제외, 공백 제외",sample-pages.csv 해당 사이트 20행,2026-10-28 13:57
+70,14 본문 분량·소제목(h2),weolbu.com,대체 1(질의 B 2번째),"글자 수 중앙값 2,339, h2 평균 0.8",실측,"게시판 글이라 소제목이 거의 없음. article(없으면 main) 안 텍스트, script·style 제외, 공백 제외",sample-pages.csv 해당 사이트 20행,2026-10-28 13:59
+71,15 이미지·실사 사진,miso.kr,1(질의 A),"글당 img 9개, 전부 서비스 아이콘(S3 저장, alt=서비스명). 현장 실사 없음",실측,누수 페이지 2편 눈으로 확인,https://miso.kr/blog/thread/%EC%84%B8%EC%A2%85/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80-%EC%A0%84%EB%AC%B8-%EA%B3%B5%EC%82%AC-%EB%B9%84%EC%9A%A9,2026-10-28 13:54
+72,15 이미지·실사 사진,glasswallet.com,2(질의 A),"글당 img 2.1개. 누수 페이지 2편은 img 0, 이모지 아이콘만",실측,현장 실사 없음,https://glasswallet.com/calculate/water-leak-repair-cost/leak-detection-cost,2026-10-28 13:58
+73,15 이미지·실사 사진,soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+74,15 이미지·실사 사진,bokduckbbang.com,대체 2(질의 B 7번째),"글당 img 6.3개, 누수 글은 로고·장식 이미지. 현장 실사 없음",실측,—,https://bokduckbbang.com/blog/,2026-10-28 13:57
+75,15 이미지·실사 사진,weolbu.com,대체 1(질의 B 2번째),글당 img 21.1개(회원 업로드 cdn.weolbu.com),실측,실사 여부는 회원 글마다 달라 판정하지 않음,https://weolbu.com/community/3548607,2026-10-28 13:59
+76,16 광고 배치,miso.kr,1(질의 A),애드센스 코드 0/20,실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:54
+77,16 광고 배치,glasswallet.com,2(질의 A),애드센스 코드 20/20,실측,화면상 광고 칸 위치는 PDF 캡처로 표시,sample-pages.csv 해당 사이트 20행,2026-10-28 13:58
+78,16 광고 배치,soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+79,16 광고 배치,bokduckbbang.com,대체 2(질의 B 7번째),애드센스 코드 0/20,실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:57
+80,16 광고 배치,weolbu.com,대체 1(질의 B 2번째),"애드센스 코드 0/20, 리타게팅 태그(criteo) 20/20",실측,화면 광고 칸은 없음. 태그는 방문자 추적용,sample-pages.csv 해당 사이트 20행,2026-10-28 13:59
+81,17 제휴·전환 장치,miso.kr,1(질의 A),서비스 메뉴 11개 링크로 자사 예약 서비스에 연결,실측,—,https://miso.kr/blog/thread/%EC%84%B8%EC%A2%85/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80-%EC%A0%84%EB%AC%B8-%EA%B3%B5%EC%82%AC-%EB%B9%84%EC%9A%A9,2026-10-28 13:54
+82,17 제휴·전환 장치,glasswallet.com,2(질의 A),"""계산하기"" 버튼, 하단 ""광고/제휴"" 문의 링크",실측,—,https://glasswallet.com/calculate/water-leak-repair-cost/leak-detection-cost,2026-10-28 13:58
+83,17 제휴·전환 장치,soomgo.com,3(질의 A),"거래 평균가 문구(""평균 비용 건당 360,000원"")를 지역 페이지에 노출",검색 결과 표시값,검색 결과 요약문에서 읽은 값,https://soomgo.com/a.%EA%B2%BD%EB%B6%81-%EA%B2%BD%EC%82%B0%EC%8B%9C/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80,2026-10-28 13:48
+84,17 제휴·전환 장치,bokduckbbang.com,대체 2(질의 B 7번째),"앱 ""안심점검 시작"" 버튼 3곳(본문 중간·끝·하단 고정)",실측,—,https://bokduckbbang.com/blog/,2026-10-28 13:57
+85,17 제휴·전환 장치,weolbu.com,대체 1(질의 B 2번째),상단 배너가 자사 강의 상품(/product/5536)으로 연결,실측,—,https://weolbu.com/community/3548607,2026-10-28 13:59
+86,18 구조화 데이터(JSON-LD),miso.kr,1(질의 A),BlogPosting · WebPage · Organization · ImageObject 20/20,실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:54
+87,18 구조화 데이터(JSON-LD),glasswallet.com,2(질의 A),"FAQPage · BreadcrumbList 20/20, BlogPosting 10/20",실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:58
+88,18 구조화 데이터(JSON-LD),soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+89,18 구조화 데이터(JSON-LD),bokduckbbang.com,대체 2(질의 B 7번째),BlogPosting · FAQPage · BreadcrumbList · Organization 20/20,실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:57
+90,18 구조화 데이터(JSON-LD),weolbu.com,대체 1(질의 B 2번째),"BreadcrumbList 20/20, BlogPosting 11/20, DiscussionForumPosting 9/20",실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:59
+91,19 작성자·날짜 표기,miso.kr,1(질의 A),"작성자 ""미소 콘텐츠팀"", 게시일 표기 0/20",실측,—,https://miso.kr/blog/thread/%EC%84%B8%EC%A2%85/%EB%88%84%EC%88%98-%ED%83%90%EC%A7%80-%EC%A0%84%EB%AC%B8-%EA%B3%B5%EC%82%AC-%EB%B9%84%EC%9A%A9,2026-10-28 13:54
+92,19 작성자·날짜 표기,glasswallet.com,2(질의 A),"누수 페이지 2편 작성자 없음, 게시일 표기 10/20(블로그 글)",실측,—,https://glasswallet.com/calculate/water-leak-repair-cost/leak-detection-cost,2026-10-28 13:58
+93,19 작성자·날짜 표기,soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+94,19 작성자·날짜 표기,bokduckbbang.com,대체 2(질의 B 7번째),"작성자 ""복덕빵 편집팀"", 게시일 20/20",실측,—,https://bokduckbbang.com/blog/,2026-10-28 13:57
+95,19 작성자·날짜 표기,weolbu.com,대체 1(질의 B 2번째),"회원 닉네임, 게시일 20/20",실측,—,https://weolbu.com/community/3548607,2026-10-28 13:59
+96,20 canonical·meta robots,miso.kr,1(질의 A),"canonical 자기 참조 20/20, robots ""index, follow""",실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:54
+97,20 canonical·meta robots,glasswallet.com,2(질의 A),"canonical 자기 참조 20/20, robots 메타 없음",실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:58
+98,20 canonical·meta robots,soomgo.com,3(질의 A),미확인,미확인,—,—,2026-10-28 13:48
+99,20 canonical·meta robots,bokduckbbang.com,대체 2(질의 B 7번째),"canonical 자기 참조 20/20, robots 메타 없음",실측,—,sample-pages.csv 해당 사이트 20행,2026-10-28 13:57
+100,20 canonical·meta robots,weolbu.com,대체 1(질의 B 2번째),"canonical 자기 참조 19/20, robots ""index, follow, max-image-preview:large""",실측,1편은 canonical이 다른 주소,sample-pages.csv 해당 사이트 20행,2026-10-28 13:59
