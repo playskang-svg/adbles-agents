@@ -9,6 +9,12 @@ import { fileURLToPath } from "node:url";
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const WORKSPACE = process.env.GITHUB_WORKSPACE || process.cwd();
 
+// 중앙 킬스위치: 이 파일이 있으면 함대 전체 자동 발행(재고 방출)이 멈춘다.
+// 사이트 워크플로는 매번 중앙 저장소를 새로 체크아웃하므로 main 에 이 파일이 있으면 즉시 모든 사이트에 적용된다.
+// 재개하려면 파일을 지운다.
+export const STOP_FILE = join(ROOT, "fleet", "AUTOPOSTING_STOPPED");
+export const autopostingStopped = () => existsSync(STOP_FILE);
+
 export const die = (m) => { console.error(`\n✖ ${m}\n`); process.exit(1); };
 export const warn = (m) => console.log(`::warning::${m}`);
 export const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };

@@ -5,55 +5,55 @@
     {
       "key": "isatips", "label": "이사팁스", "cluster": "생활·집", "domain": "isatips.adbles.com",
       "repo": "playskang-svg/isatipsadbles", "localDir": "~/dev/isatipsadbles",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "0 18 * * *", "publish": "30 20 * * 1,3,5", "linkfix": "0 21 * * *" }
     },
     {
       "key": "japan", "label": "일본여행", "cluster": "여행·지역", "domain": "japan.noluga.com",
       "repo": "playskang-svg/japantravelsite", "localDir": "~/dev/japantravelsite",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "20 18 * * *", "publish": "50 20 * * 2,4", "linkfix": "20 21 * * *" }
     },
     {
       "key": "vpn", "label": "VPN", "cluster": "비교·리뷰", "domain": "vpn.adbles.com",
       "repo": "playskang-svg/vpn", "localDir": "~/dev/vpn",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "40 18 * * *", "publish": "10 21 * * 2,5", "linkfix": "40 21 * * *" }
     },
     {
       "key": "chonan", "label": "천안 동남구", "cluster": "여행·지역", "domain": "chonan-dongnamgu.noluga.com",
       "repo": "playskang-svg/chonan-dongnamgu", "localDir": "~/dev/chonan-dongnamgu",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "0 19 * * *", "publish": "30 21 * * 1,4", "linkfix": "0 22 * * *" }
     },
     {
       "key": "choan", "label": "천안놀러가", "cluster": "여행·지역", "domain": "cheonan.noluga.com",
       "repo": "playskang-svg/cheonan-noluga", "localDir": "~/dev/cheonan-noluga",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "20 19 * * *", "publish": "50 21 * * 2,5", "linkfix": "20 22 * * *" }
     },
     {
       "key": "batterycall", "label": "배터리콜", "cluster": "생활·집", "domain": "batterycall.kr",
       "repo": "playskang-svg/baro-battery", "localDir": "~/dev/batterycall",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "40 19 * * *", "publish": "10 22 * * 3", "linkfix": "40 22 * * *" }
     },
     {
       "key": "nutrifit", "label": "뉴트리핏", "cluster": "건강·반려", "domain": "nutrifit.kr",
       "repo": "playskang-svg/nutrifit", "localDir": "~/dev/Nutrifit",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "0 20 * * *", "publish": "30 22 * * 1,4", "linkfix": "0 23 * * *" }
     },
     {
       "key": "gajun", "label": "가전비교연구소", "cluster": "비교·리뷰", "domain": "gajun.kr",
       "repo": "playskang-svg/gajun-onesearch", "localDir": "~/dev/Gajun",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "20 20 * * *", "publish": "50 22 * * 2,5", "linkfix": "20 23 * * *" }
     },
     {
       "key": "petpedia", "label": "펫피디아", "cluster": "건강·반려", "domain": "pet.tipspedia.kr",
       "repo": "playskang-svg/pet-tipspedia", "localDir": "~/dev/pet.tipspidia",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "40 20 * * *", "publish": "10 23 * * 3,6", "linkfix": "40 23 * * *" }
     },
     {
