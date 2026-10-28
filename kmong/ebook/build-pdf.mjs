@@ -28,7 +28,9 @@ function firstHeading(text) {
 }
 const outlinePath = join(here, 'outline.md')
 const introPath = join(SRC, files.find(f => f.startsWith('00-')) || files[0])
-const title = firstHeading(existsSync(outlinePath) ? readFileSync(outlinePath, 'utf8') : readFileSync(introPath, 'utf8')) || '전자책'
+// 제목·부제는 00-intro.md 첫 줄(# 제목)과 그다음 문단에서 가져온다
+const introText = readFileSync(introPath, 'utf8')
+const title = firstHeading(introText) || firstHeading(existsSync(outlinePath) ? readFileSync(outlinePath, 'utf8') : '').replace(/\s*—\s*기획 목차$/, '') || '전자책'
 
 // ---------- 마크다운 → HTML
 function hasPandoc() {
@@ -167,10 +169,10 @@ ${chapters.join('\n')}
 </body></html>`
 
 function subtitleOf() {
-  if (!existsSync(outlinePath)) return ''
-  const t = readFileSync(outlinePath, 'utf8')
-  const m = t.match(/^#\s+.+\n+(?:\*\*)?(?:부제[:：]\s*)?([^\n#*]+)/m)
-  return m ? m[1].trim() : ''
+  const lines = introText.split('\n').map(l => l.trim())
+  const h = lines.findIndex(l => /^#\s+/.test(l))
+  const sub = lines.slice(h + 1).find(l => l && !l.startsWith('#'))
+  return sub || ''
 }
 
 mkdirSync(DIST, { recursive: true })
@@ -183,7 +185,14 @@ if (htmlOnly) process.exit(0)
 const safeName = title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 60) || 'book'
 const pdfPath = join(DIST, `${safeName}.pdf`)
 try {
-  const { chromium } = await import('playwright')
+  let pw
+  try { pw = await import('playwright') } catch {
+    // 저장소에 설치돼 있지 않으면 전역 설치본을 쓴다 (npm i -g playwright)
+    const { createRequire } = await import('node:module')
+    const globalRoot = spawnSync('npm', ['root', '-g'], { encoding: 'utf8' }).stdout.trim()
+    pw = createRequire(join(globalRoot, 'noop.js'))('playwright')
+  }
+  const { chromium } = pw
   const browser = await chromium.launch()
   const page = await browser.newPage()
   await page.goto('file://' + htmlPath, { waitUntil: 'networkidle' })
