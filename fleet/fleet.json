@@ -35,7 +35,7 @@
     {
       "key": "batterycall", "label": "배터리콜", "cluster": "생활·집", "domain": "batterycall.kr",
       "repo": "playskang-svg/baro-battery", "localDir": "~/dev/batterycall",
-      "pipeline": { "seo": true, "publish": true, "linkfix": true },
+      "pipeline": { "seo": true, "publish": false, "linkfix": true },
       "cron": { "daily": "40 19 * * *", "publish": "10 22 * * 3", "linkfix": "40 22 * * *" }
     },
     {
