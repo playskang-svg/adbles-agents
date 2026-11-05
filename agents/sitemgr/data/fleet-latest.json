@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-04T07:09:33.736Z",
+  "at": "2026-11-05T07:37:53.672Z",
   "rows": [
     {
       "key": "isatips",
       "label": "이사팁스",
       "domain": "isatips.adbles.com",
       "repo": "playskang-svg/isatipsadbles",
-      "checkedAt": "2026-11-04T07:09:16.116Z",
+      "checkedAt": "2026-11-05T07:37:32.854Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://isatips.adbles.com → 403"
@@ -111,7 +111,7 @@
       "label": "일본여행",
       "domain": "japan.noluga.com",
       "repo": "playskang-svg/japantravelsite",
-      "checkedAt": "2026-11-04T07:09:17.675Z",
+      "checkedAt": "2026-11-05T07:37:34.622Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -174,7 +174,7 @@
       "label": "VPN",
       "domain": "vpn.adbles.com",
       "repo": "playskang-svg/vpn",
-      "checkedAt": "2026-11-04T07:09:19.832Z",
+      "checkedAt": "2026-11-05T07:37:37.475Z",
       "health": "정지",
       "blockers": [
         "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
@@ -253,7 +253,7 @@
       "label": "천안 동남구",
       "domain": "chonan-dongnamgu.noluga.com",
       "repo": "playskang-svg/chonan-dongnamgu",
-      "checkedAt": "2026-11-04T07:09:20.784Z",
+      "checkedAt": "2026-11-05T07:37:38.873Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://chonan-dongnamgu.noluga.com → 404",
@@ -317,7 +317,7 @@
       "label": "천안놀러가",
       "domain": "cheonan.noluga.com",
       "repo": "playskang-svg/cheonan-noluga",
-      "checkedAt": "2026-11-04T07:09:21.806Z",
+      "checkedAt": "2026-11-05T07:37:40.106Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -380,7 +380,7 @@
       "label": "뉴트리핏",
       "domain": "nutrifit.kr",
       "repo": "playskang-svg/nutrifit",
-      "checkedAt": "2026-11-04T07:09:25.972Z",
+      "checkedAt": "2026-11-05T07:37:44.814Z",
       "health": "정지",
       "blockers": [
         "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
@@ -474,7 +474,7 @@
       "label": "펫피디아",
       "domain": "pet.tipspedia.kr",
       "repo": "playskang-svg/pet-tipspedia",
-      "checkedAt": "2026-11-04T07:09:29.185Z",
+      "checkedAt": "2026-11-05T07:37:48.761Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -537,7 +537,7 @@
       "label": "퍼니테스트",
       "domain": "funnytest.noluga.com",
       "repo": "playskang-svg/funnytest",
-      "checkedAt": "2026-11-04T07:09:32.216Z",
+      "checkedAt": "2026-11-05T07:37:51.985Z",
       "health": "정지",
       "blockers": [
         "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인"
@@ -581,7 +581,7 @@
       "label": "수리위키",
       "domain": "suriwiki.com",
       "repo": "playskang-svg/rsuri",
-      "checkedAt": "2026-11-04T07:09:33.735Z",
+      "checkedAt": "2026-11-05T07:37:53.671Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://suriwiki.com → 403"
@@ -705,7 +705,7 @@
       "label": "배터리콜",
       "domain": "batterycall.kr",
       "repo": "playskang-svg/baro-battery",
-      "checkedAt": "2026-11-04T07:09:23.639Z",
+      "checkedAt": "2026-11-05T07:37:42.322Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -730,19 +730,13 @@
         {
           "name": "agents-release (배터리콜)",
           "last": "success",
-          "days": 1,
+          "days": 2,
           "recentFailures": 0
         },
         {
           "name": "agents-linkfix (배터리콜)",
           "last": "success",
-          "days": 2,
-          "recentFailures": 0
-        },
-        {
-          "name": "agents-daily (배터리콜)",
-          "last": "success",
-          "days": 2,
+          "days": 3,
           "recentFailures": 0
         }
       ],
@@ -766,7 +760,7 @@
       "label": "가전비교연구소",
       "domain": "gajun.kr",
       "repo": "playskang-svg/gajun-onesearch",
-      "checkedAt": "2026-11-04T07:09:28.031Z",
+      "checkedAt": "2026-11-05T07:37:47.186Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -843,7 +837,7 @@
       "label": "애드블스 허브",
       "domain": "adbles.com",
       "repo": "psaksg-debug/teogisa",
-      "checkedAt": "2026-11-04T07:09:31.319Z",
+      "checkedAt": "2026-11-05T07:37:51.034Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
