@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-06T07:33:22.206Z",
+  "at": "2026-11-07T06:46:19.394Z",
   "rows": [
     {
       "key": "isatips",
       "label": "이사팁스",
       "domain": "isatips.adbles.com",
       "repo": "playskang-svg/isatipsadbles",
-      "checkedAt": "2026-11-06T07:33:01.981Z",
+      "checkedAt": "2026-11-07T06:46:03.136Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://isatips.adbles.com → 403"
@@ -111,7 +111,7 @@
       "label": "일본여행",
       "domain": "japan.noluga.com",
       "repo": "playskang-svg/japantravelsite",
-      "checkedAt": "2026-11-06T07:33:03.574Z",
+      "checkedAt": "2026-11-07T06:46:04.615Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -174,7 +174,7 @@
       "label": "VPN",
       "domain": "vpn.adbles.com",
       "repo": "playskang-svg/vpn",
-      "checkedAt": "2026-11-06T07:33:06.171Z",
+      "checkedAt": "2026-11-07T06:46:06.422Z",
       "health": "정지",
       "blockers": [
         "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
@@ -253,7 +253,7 @@
       "label": "천안 동남구",
       "domain": "chonan-dongnamgu.noluga.com",
       "repo": "playskang-svg/chonan-dongnamgu",
-      "checkedAt": "2026-11-06T07:33:07.501Z",
+      "checkedAt": "2026-11-07T06:46:07.274Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://chonan-dongnamgu.noluga.com → 404",
@@ -317,7 +317,7 @@
       "label": "천안놀러가",
       "domain": "cheonan.noluga.com",
       "repo": "playskang-svg/cheonan-noluga",
-      "checkedAt": "2026-11-06T07:33:08.838Z",
+      "checkedAt": "2026-11-07T06:46:08.214Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -376,105 +376,11 @@
       }
     },
     {
-      "key": "nutrifit",
-      "label": "뉴트리핏",
-      "domain": "nutrifit.kr",
-      "repo": "playskang-svg/nutrifit",
-      "checkedAt": "2026-11-06T07:33:13.560Z",
-      "health": "정지",
-      "blockers": [
-        "14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다"
-      ],
-      "warnings": [
-        "현재 GitHub 토큰으로 시크릿 목록을 조회할 수 없어 등록 여부를 판정하지 않았다"
-      ],
-      "live": {
-        "home": {
-          "status": 200,
-          "ok": true
-        },
-        "robots": {
-          "status": 200,
-          "ok": true
-        },
-        "sitemap": {
-          "status": 200,
-          "ok": true
-        }
-      },
-      "indexnow": null,
-      "workflows": [
-        {
-          "name": "agents-release (뉴트리핏)",
-          "last": "success",
-          "days": 0,
-          "recentFailures": 0
-        },
-        {
-          "name": "agents-linkfix (뉴트리핏)",
-          "last": "success",
-          "days": 0,
-          "recentFailures": 0
-        },
-        {
-          "name": "agents-daily (뉴트리핏)",
-          "last": "success",
-          "days": 0,
-          "recentFailures": 0
-        }
-      ],
-      "secrets": {
-        "missing": [],
-        "present": []
-      },
-      "freshness": [
-        {
-          "agent": "rankcheck",
-          "state": "없음",
-          "days": null,
-          "note": "산출물 디렉터리가 없다"
-        },
-        {
-          "agent": "goldkey",
-          "state": "없음",
-          "days": null,
-          "note": "산출물 디렉터리가 없다"
-        },
-        {
-          "agent": "linkfix",
-          "state": "정상",
-          "days": 0,
-          "note": "마지막 산출물 0일 전"
-        }
-      ],
-      "linkfix": {
-        "at": "2026-09-10T03:06:35.686Z",
-        "pages": 8,
-        "summary": {
-          "medium": 1
-        },
-        "top": [
-          {
-            "severity": "medium",
-            "kind": "no-semantic-nav",
-            "page": "https://nutrifit.kr",
-            "links": 24,
-            "note": "nav/header/footer도 role=navigation도 없다. 링크는 있으나 메뉴 구조를 기계가 못 읽는다"
-          }
-        ]
-      },
-      "cadence": {
-        "days": 14,
-        "publishedCommits": 0,
-        "target": 2
-      }
-    },
-    {
       "key": "petpedia",
       "label": "펫피디아",
       "domain": "pet.tipspedia.kr",
       "repo": "playskang-svg/pet-tipspedia",
-      "checkedAt": "2026-11-06T07:33:17.386Z",
+      "checkedAt": "2026-11-07T06:46:16.138Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -537,7 +443,7 @@
       "label": "퍼니테스트",
       "domain": "funnytest.noluga.com",
       "repo": "playskang-svg/funnytest",
-      "checkedAt": "2026-11-06T07:33:20.570Z",
+      "checkedAt": "2026-11-07T06:46:18.120Z",
       "health": "정지",
       "blockers": [
         "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인"
@@ -581,7 +487,7 @@
       "label": "수리위키",
       "domain": "suriwiki.com",
       "repo": "playskang-svg/rsuri",
-      "checkedAt": "2026-11-06T07:33:22.205Z",
+      "checkedAt": "2026-11-07T06:46:19.393Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://suriwiki.com → 403"
@@ -705,7 +611,7 @@
       "label": "배터리콜",
       "domain": "batterycall.kr",
       "repo": "playskang-svg/baro-battery",
-      "checkedAt": "2026-11-06T07:33:11.049Z",
+      "checkedAt": "2026-11-07T06:46:09.927Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -730,13 +636,13 @@
         {
           "name": "agents-release (배터리콜)",
           "last": "success",
-          "days": 3,
+          "days": 4,
           "recentFailures": 0
         },
         {
           "name": "agents-linkfix (배터리콜)",
           "last": "success",
-          "days": 4,
+          "days": 5,
           "recentFailures": 0
         }
       ],
@@ -756,11 +662,103 @@
       "cadence": null
     },
     {
+      "key": "nutrifit",
+      "label": "뉴트리핏",
+      "domain": "nutrifit.kr",
+      "repo": "playskang-svg/nutrifit",
+      "checkedAt": "2026-11-07T06:46:13.132Z",
+      "health": "주의",
+      "blockers": [],
+      "warnings": [
+        "현재 GitHub 토큰으로 시크릿 목록을 조회할 수 없어 등록 여부를 판정하지 않았다"
+      ],
+      "live": {
+        "home": {
+          "status": 200,
+          "ok": true
+        },
+        "robots": {
+          "status": 200,
+          "ok": true
+        },
+        "sitemap": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "indexnow": null,
+      "workflows": [
+        {
+          "name": "agents-daily (뉴트리핏)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        },
+        {
+          "name": "agents-release (뉴트리핏)",
+          "last": "success",
+          "days": 0,
+          "recentFailures": 0
+        },
+        {
+          "name": "agents-linkfix (뉴트리핏)",
+          "last": "success",
+          "days": 1,
+          "recentFailures": 0
+        }
+      ],
+      "secrets": {
+        "missing": [],
+        "present": []
+      },
+      "freshness": [
+        {
+          "agent": "rankcheck",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "goldkey",
+          "state": "없음",
+          "days": null,
+          "note": "산출물 디렉터리가 없다"
+        },
+        {
+          "agent": "linkfix",
+          "state": "정상",
+          "days": 0,
+          "note": "마지막 산출물 0일 전"
+        }
+      ],
+      "linkfix": {
+        "at": "2026-09-10T03:06:35.686Z",
+        "pages": 8,
+        "summary": {
+          "medium": 1
+        },
+        "top": [
+          {
+            "severity": "medium",
+            "kind": "no-semantic-nav",
+            "page": "https://nutrifit.kr",
+            "links": 24,
+            "note": "nav/header/footer도 role=navigation도 없다. 링크는 있으나 메뉴 구조를 기계가 못 읽는다"
+          }
+        ]
+      },
+      "cadence": {
+        "days": 14,
+        "publishedCommits": 16,
+        "target": 2
+      }
+    },
+    {
       "key": "gajun",
       "label": "가전비교연구소",
       "domain": "gajun.kr",
       "repo": "playskang-svg/gajun-onesearch",
-      "checkedAt": "2026-11-06T07:33:16.020Z",
+      "checkedAt": "2026-11-07T06:46:15.101Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -837,7 +835,7 @@
       "label": "애드블스 허브",
       "domain": "adbles.com",
       "repo": "psaksg-debug/teogisa",
-      "checkedAt": "2026-11-06T07:33:19.486Z",
+      "checkedAt": "2026-11-07T06:46:17.522Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
