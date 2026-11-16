@@ -1,4 +1,4 @@
-# 함대 상태 — 2026-11-15
+# 함대 상태 — 2026-11-16
 
 정상 0 · 주의 5 · 정지 7 (전체 12)
 
@@ -9,7 +9,7 @@
 | 🔴 | [천안 동남구](https://github.com/playskang-svg/chonan-dongnamgu/issues) | `chonan-dongnamgu.noluga.com` | 5 | 1 | 0 |
 | 🔴 | [천안놀러가](https://github.com/playskang-svg/cheonan-noluga/issues) | `cheonan.noluga.com` | 4 | 1 | 0 |
 | 🔴 | [펫피디아](https://github.com/playskang-svg/pet-tipspedia/issues) | `pet.tipspedia.kr` | 4 | 1 | 0 |
-| 🔴 | [퍼니테스트](https://github.com/playskang-svg/funnytest/issues) | `funnytest.noluga.com` | 1 | 1 | 0 |
+| 🔴 | [퍼니테스트](https://github.com/playskang-svg/funnytest/issues) | `funnytest.noluga.com` | 2 | 2 | 0 |
 | 🔴 | [수리위키](https://github.com/playskang-svg/rsuri/issues) | `suriwiki.com` | 1 | 1 | 0 |
 | 🟡 | [VPN](https://github.com/playskang-svg/vpn/issues) | `vpn.adbles.com` | 0 | 1 | 0 |
 | 🟡 | [배터리콜](https://github.com/playskang-svg/baro-battery/issues) | `batterycall.kr` | 0 | 1 | 0 |
@@ -46,6 +46,7 @@
 - 14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다
 
 ### 🔴 퍼니테스트
+- 사이트가 열리지 않는다 — https://funnytest.noluga.com → 410
 - agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
 
 ### 🔴 수리위키
