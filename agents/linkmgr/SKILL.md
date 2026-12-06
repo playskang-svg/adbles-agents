@@ -76,7 +76,15 @@ node scripts/linkmgr.mjs external --site 이사팁스 --kw "전입신고 확정�
 ```
 
 ### ④ 제휴 서비스 링크 매핑 (`affiliate`)
-`~/dev/A-factory/affiliate-links.json` 및 각 사이트 제휴 DB에서 수익화 링크를 매핑합니다.
+중앙 저장소 `adbles-agents/registry/affiliate-links.json`(와 `registry/sites/`)에서 수익화 링크를 매핑합니다.
+새벽 배치(GitHub Actions)와 맥 로컬이 **같은 파일**을 봅니다.
+
+- 링크를 추가·수정할 때는 맥의 원본 `~/dev/A-factory/affiliate-links.json` 을 고친 뒤
+  `node ~/dev/adbles-agents/scripts/sync-registry.mjs` 로 중앙 저장소에 반영하고 커밋합니다.
+  registry/ 를 직접 고치면 다음 동기화에 덮어써집니다.
+- 원본의 쿠팡·스레드 키는 동기화 때 제거됩니다. CI의 키는 GitHub 시크릿으로만 들어갑니다.
+- 레지스트리를 못 찾으면 맥에서는 A-factory 원본으로 떨어지며 경고를 냅니다. 경고가 보이면
+  `~/dev/adbles-agents` 에서 `git pull` 하세요.
 
 ```bash
 node scripts/linkmgr.mjs affiliate --site 이사팁스 --kw "싱크대 수전 교체"
@@ -153,7 +161,7 @@ node scripts/linkmgr.mjs register --site 이사팁스 --from <출발슬러그> -
 - `scripts/linkmgr.mjs`: 메인 CLI 컨트롤러
 - `scripts/coupang-client.mjs`: HMAC-SHA256 쿠팡 파트너스 API 클라이언트
 - `scripts/internal-linker.mjs`: 사이트 스캐너 및 내부링크/고립글 추천 엔진
-- `scripts/affiliate-matcher.mjs`: A-factory 기반 제휴링크 매핑 엔진
+- `scripts/affiliate-matcher.mjs`: 중앙 레지스트리(registry/) 기반 제휴링크 매핑 엔진
 - `scripts/external-sources.mjs`: 공공/공식 출처 매핑 엔진
 - `data/external-sources.json`: 도메인별 공공 1차 출처 DB
 - `data/collected-links.json`: 수집·제안된 링크 패키지 히스토리 아카이브
