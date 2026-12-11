@@ -28,6 +28,11 @@ function loadProfile(key) {
 }
 
 const UA = "Mozilla/5.0 (compatible; adbles-linkfix/1.0; +https://adbles.com/bot)";
+
+// 제휴 추적 링크는 요청 한 번이 곧 '클릭'으로 집계된다(2026-12-10 세시간전 링크 201개 동시 클릭 사고).
+// 자기 클릭은 약관 위반 위험이고 실적도 오염되므로 HEAD 포함 어떤 요청도 보내지 않는다.
+const AFFILIATE_TRACKER = /^(3ha\.in|link\.coupang\.com|coupa\.ng|lpweb\.kr|click\.linkprice\.com|[a-z0-9-]*\.?tenping\.kr|myrealt\.rip|prf\.hn|[a-z0-9-]+\.onelink\.me|[a-z0-9-]+\.sjv\.io|[a-z0-9-]+\.pxf\.io|app\.ac|naver\.me|brandconnect\.naver\.com|cshop\.naver\.com)$/i;
+const isAffiliateTracker = (u) => { try { return AFFILIATE_TRACKER.test(new URL(u).hostname); } catch { return false; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // 상대 서버가 밀리기 시작하면 내가 원인이다. 전역 간격을 늘려 물러선다.
 let transientHits = 0;
@@ -256,7 +261,7 @@ async function scan() {
               { href: l.raw, target, status: seen.get(target), text: l.text, nav: l.nav,
                 note: l.nav ? "메뉴 항목이 열리지 않는다" : "본문 내부 링크가 깨졌다" });
         }
-      } else if (checkExternal) {
+      } else if (checkExternal && !isAffiliateTracker(target)) {
         if (!externalToCheck.has(target)) externalToCheck.set(target, []);
         externalToCheck.get(target).push({ page: norm, text: l.text, nav: l.nav });
       }
