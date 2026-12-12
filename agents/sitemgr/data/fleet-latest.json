@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-11T15:59:48.867Z",
+  "at": "2026-12-12T15:16:11.484Z",
   "rows": [
     {
       "key": "isatips",
       "label": "이사팁스",
       "domain": "isatips.adbles.com",
       "repo": "playskang-svg/isatipsadbles",
-      "checkedAt": "2026-12-11T15:59:26.584Z",
+      "checkedAt": "2026-12-12T15:15:52.325Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://isatips.adbles.com → 403"
@@ -111,7 +111,7 @@
       "label": "일본여행",
       "domain": "japan.noluga.com",
       "repo": "playskang-svg/japantravelsite",
-      "checkedAt": "2026-12-11T15:59:28.394Z",
+      "checkedAt": "2026-12-12T15:15:53.485Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -174,7 +174,7 @@
       "label": "천안 동남구",
       "domain": "chonan-dongnamgu.noluga.com",
       "repo": "playskang-svg/chonan-dongnamgu",
-      "checkedAt": "2026-12-11T15:59:31.397Z",
+      "checkedAt": "2026-12-12T15:15:55.909Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://chonan-dongnamgu.noluga.com → 404",
@@ -238,7 +238,7 @@
       "label": "천안놀러가",
       "domain": "cheonan.noluga.com",
       "repo": "playskang-svg/cheonan-noluga",
-      "checkedAt": "2026-12-11T15:59:32.536Z",
+      "checkedAt": "2026-12-12T15:15:56.772Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -301,9 +301,11 @@
       "label": "뉴트리핏",
       "domain": "nutrifit.kr",
       "repo": "playskang-svg/nutrifit",
-      "checkedAt": "2026-12-11T15:59:41.921Z",
+      "checkedAt": "2026-12-12T15:16:05.512Z",
       "health": "정지",
       "blockers": [
+        "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
+        "agents-release 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
         "agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인"
       ],
       "warnings": [
@@ -324,20 +326,7 @@
         }
       },
       "indexnow": null,
-      "workflows": [
-        {
-          "name": "agents-daily (뉴트리핏)",
-          "last": "success",
-          "days": 34,
-          "recentFailures": 0
-        },
-        {
-          "name": "agents-release (뉴트리핏)",
-          "last": "success",
-          "days": 34,
-          "recentFailures": 0
-        }
-      ],
+      "workflows": [],
       "secrets": {
         "missing": [],
         "present": []
@@ -380,7 +369,7 @@
       },
       "cadence": {
         "days": 14,
-        "publishedCommits": 3,
+        "publishedCommits": 10,
         "target": 2
       }
     },
@@ -389,7 +378,7 @@
       "label": "펫피디아",
       "domain": "pet.tipspedia.kr",
       "repo": "playskang-svg/pet-tipspedia",
-      "checkedAt": "2026-12-11T15:59:45.445Z",
+      "checkedAt": "2026-12-12T15:16:08.676Z",
       "health": "정지",
       "blockers": [
         "agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인",
@@ -452,7 +441,7 @@
       "label": "퍼니테스트",
       "domain": "funnytest.noluga.com",
       "repo": "playskang-svg/funnytest",
-      "checkedAt": "2026-12-11T15:59:47.503Z",
+      "checkedAt": "2026-12-12T15:16:10.395Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://funnytest.noluga.com → 410",
@@ -498,7 +487,7 @@
       "label": "수리위키",
       "domain": "suriwiki.com",
       "repo": "playskang-svg/rsuri",
-      "checkedAt": "2026-12-11T15:59:48.866Z",
+      "checkedAt": "2026-12-12T15:16:11.483Z",
       "health": "정지",
       "blockers": [
         "사이트가 열리지 않는다 — https://suriwiki.com → 403"
@@ -622,7 +611,7 @@
       "label": "VPN",
       "domain": "vpn.adbles.com",
       "repo": "playskang-svg/vpn",
-      "checkedAt": "2026-12-11T15:59:30.243Z",
+      "checkedAt": "2026-12-12T15:15:55.053Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -699,7 +688,7 @@
       "label": "배터리콜",
       "domain": "batterycall.kr",
       "repo": "playskang-svg/baro-battery",
-      "checkedAt": "2026-12-11T15:59:36.092Z",
+      "checkedAt": "2026-12-12T15:15:59.747Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -741,7 +730,7 @@
       "label": "가전비교연구소",
       "domain": "gajun.kr",
       "repo": "playskang-svg/gajun-onesearch",
-      "checkedAt": "2026-12-11T15:59:44.012Z",
+      "checkedAt": "2026-12-12T15:16:07.697Z",
       "health": "주의",
       "blockers": [],
       "warnings": [
@@ -771,7 +760,7 @@
         },
         {
           "name": "agents-linkfix (가전비교연구소)",
-          "last": "success",
+          "last": "cancelled",
           "days": 0,
           "recentFailures": 0
         },
@@ -818,7 +807,7 @@
       "label": "애드블스 허브",
       "domain": "adbles.com",
       "repo": "psaksg-debug/teogisa",
-      "checkedAt": "2026-12-11T15:59:46.774Z",
+      "checkedAt": "2026-12-12T15:16:09.802Z",
       "health": "주의",
       "blockers": [],
       "warnings": [

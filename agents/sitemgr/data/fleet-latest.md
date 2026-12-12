@@ -1,4 +1,4 @@
-# 함대 상태 — 2026-12-11
+# 함대 상태 — 2026-12-12
 
 정상 0 · 주의 4 · 정지 8 (전체 12)
 
@@ -8,7 +8,7 @@
 | 🔴 | [일본여행](https://github.com/playskang-svg/japantravelsite/issues) | `japan.noluga.com` | 4 | 1 | 0 |
 | 🔴 | [천안 동남구](https://github.com/playskang-svg/chonan-dongnamgu/issues) | `chonan-dongnamgu.noluga.com` | 5 | 1 | 0 |
 | 🔴 | [천안놀러가](https://github.com/playskang-svg/cheonan-noluga/issues) | `cheonan.noluga.com` | 4 | 1 | 0 |
-| 🔴 | [뉴트리핏](https://github.com/playskang-svg/nutrifit/issues) | `nutrifit.kr` | 1 | 1 | 0 |
+| 🔴 | [뉴트리핏](https://github.com/playskang-svg/nutrifit/issues) | `nutrifit.kr` | 3 | 1 | 0 |
 | 🔴 | [펫피디아](https://github.com/playskang-svg/pet-tipspedia/issues) | `pet.tipspedia.kr` | 4 | 1 | 0 |
 | 🔴 | [퍼니테스트](https://github.com/playskang-svg/funnytest/issues) | `funnytest.noluga.com` | 2 | 2 | 0 |
 | 🔴 | [수리위키](https://github.com/playskang-svg/rsuri/issues) | `suriwiki.com` | 1 | 1 | 0 |
@@ -40,6 +40,8 @@
 - 14일간 발행 커밋이 0건 — 발행 파이프라인이 멈춰 있다
 
 ### 🔴 뉴트리핏
+- agents-daily 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
+- agents-release 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
 - agents-linkfix 워크플로가 아직 한 번도 안 돌았다 — 파일이 main에 있는지, 크론이 켜졌는지 확인
 
 ### 🔴 펫피디아
