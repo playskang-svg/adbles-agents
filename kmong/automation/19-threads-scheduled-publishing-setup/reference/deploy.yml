@@ -1,0 +1,85 @@
+# 스레드 예약 발행 Worker 배포 — 구매자 저장소의 .github/workflows/deploy.yml 로 넣는다.
+#
+# 판매자가 사이트 배포에 쓰는 방식(main 반영 → GitHub Actions → Cloudflare)과 같다.
+# 판매자는 구매자 Cloudflare 계정 비밀번호를 받지 않는다. 구매자가 만든 API 토큰을
+# 구매자가 저장소 시크릿에 직접 넣고, 이 워크플로만 그 값을 읽는다.
+#
+# 저장소 구성
+#   worker.js         Worker 코드
+#   wrangler.jsonc    설정 (wrangler.example.jsonc 참고)
+#
+# 시크릿 (Settings > Secrets and variables > Actions) — 구매자가 직접 등록
+#   CLOUDFLARE_API_TOKEN   Cloudflare > My Profile > API Tokens > 'Edit Cloudflare Workers' 템플릿으로 생성
+#   CLOUDFLARE_ACCOUNT_ID  Cloudflare 대시보드 Workers 화면 오른쪽의 Account ID
+#   THREADS_TOKEN          Threads 장기 토큰 (첫 배포 뒤에는 Worker 가 매일 갱신본을 KV 에 둔다)
+#   GOOGLE_SA_KEY          서비스 계정 JSON 키 전체(중괄호 포함)
+#   TELEGRAM_BOT_TOKEN     선택. DELUXE 이상 실패 알림
+#   TELEGRAM_CHAT_ID       선택
+#
+# 휴대폰에서: GitHub 앱 > 저장소 > Actions > deploy > Run workflow
+#   paused=true  로 돌리면 게시를 멈춘다(킬스위치). 시트 승인·보류는 그대로 둘 수 있다
+#   paused=false 로 다시 돌리면 이어서 게시한다. 멈춘 동안 시각이 지난 글은 5분에 1개씩 나간다
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker.js", "wrangler.jsonc", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+    inputs:
+      paused:
+        description: "게시 멈춤(킬스위치)"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # push 배포는 저장소 변수 PAUSED(없으면 false)를, 수동 실행은 입력값을 따른다
+      PAUSED: ${{ inputs.paused || vars.PAUSED || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 문법 확인
+        run: cp worker.js "$RUNNER_TEMP/worker.mjs" && node --check "$RUNNER_TEMP/worker.mjs" # ES 모듈로 검사
+
+      - name: 배포
+        run: npx --yes wrangler@4 deploy --var "PAUSED:${PAUSED}"
+
+      # 값이 있는 시크릿만 Worker 에 넣는다. 값은 로그에 찍히지 않는다
+      - name: Worker 시크릿 등록
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          for name in THREADS_TOKEN GOOGLE_SA_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            if [ -n "${!name}" ]; then
+              printf '%s' "${!name}" | npx --yes wrangler@4 secret put "$name" > /dev/null
+              echo "등록: $name"
+            else
+              echo "건너뜀(값 없음): $name"
+            fi
+          done
+
+      - name: 결과
+        run: |
+          echo "배포 완료. PAUSED=${PAUSED}"
+          echo "다음 5분 실행부터 시트를 읽습니다. 로그는 Cloudflare > Workers > threads-scheduler > Logs"

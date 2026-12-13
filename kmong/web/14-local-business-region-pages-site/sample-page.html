@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OO시 욕실 누수 수리 예시</title>
+<meta name="description" content="지역 업체 홈페이지 제작 서비스의 서비스×지역 페이지 예시입니다. 가상 업체와 가상 지역을 씁니다.">
+<style>
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--text:#1d1f22;--muted:#5d636b;--line:#e2e0db;
+  --accent:#1f5f8b;--accent-text:#ffffff;--soft:#eaf1f6;--hold:#8a5a00;--hold-bg:#fff4dc;
+  --radius:12px;--gutter:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151719;--surface:#1e2124;--text:#e8e9ea;--muted:#a3a9b0;--line:#33373c;
+    --accent:#6fb0dc;--accent-text:#0d1a24;--soft:#1d2a33;--hold:#f0c062;--hold-bg:#33290f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151719;--surface:#1e2124;--text:#e8e9ea;--muted:#a3a9b0;--line:#33373c;
+  --accent:#6fb0dc;--accent-text:#0d1a24;--soft:#1d2a33;--hold:#f0c062;--hold-bg:#33290f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;padding-bottom:76px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 var(--gutter)}
+.notice{background:var(--hold-bg);color:var(--hold);font-size:13px;padding:8px var(--gutter);text-align:center}
+header.site{background:var(--surface);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{font-weight:700;text-decoration:none;color:var(--text)}
+.logo small{display:block;font-weight:400;font-size:12px;color:var(--muted);line-height:1.2}
+nav.top a{font-size:14px;margin-left:12px;text-decoration:none;color:var(--muted)}
+.crumb{font-size:13px;color:var(--muted);margin:16px 0 8px}
+.crumb a{color:var(--muted)}
+h1{font-size:26px;line-height:1.35;margin:0 0 12px}
+h2{font-size:20px;line-height:1.4;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+.answer{font-size:17px;background:var(--soft);border-radius:8px;padding:14px 16px;margin:0 0 14px}
+.meta{font-size:13px;color:var(--muted);margin:0}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;border:0;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo{aspect-ratio:4/3;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--muted);padding:8px;background:var(--bg)}
+.caption{font-size:13px;color:var(--muted);margin:8px 0 0}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:8px 0 8px 28px;border-bottom:1px solid var(--line);position:relative}
+ul.check li:last-child{border-bottom:0}
+ul.check li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border:2px solid var(--accent);border-radius:3px}
+.cards{display:grid;gap:10px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+ol.steps{padding-left:20px;margin:0}
+ol.steps li{margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--accent);margin-right:4px}
+.tag.hold{background:var(--hold-bg);color:var(--hold)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+.links span{color:var(--muted)}
+form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+form input,form select,form textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+form textarea{min-height:96px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:12px}
+.agree input{width:auto;margin-top:4px}
+.formmsg{font-size:14px;margin-top:10px;color:var(--hold);min-height:1.4em}
+footer{font-size:13px;color:var(--muted);padding:24px 0 32px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px var(--gutter);display:flex;gap:8px;z-index:10}
+.bar .btn{flex:1;text-align:center;padding:12px 8px}
+@media (min-width:760px){
+  h1{font-size:32px}
+  .cards{grid-template-columns:1fr 1fr}
+  .bar{display:none}
+  body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">결과물 예시 페이지입니다. 업체·지역·연락처는 모두 가상이며 문의 폼은 전송되지 않습니다.</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#">{{업체명}}<small>욕실·배관 수리</small></a>
+    <nav class="top"><a href="#services">서비스</a><a href="#areas">출장 지역</a><a href="#inquiry">문의</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="crumb"><a href="#">홈</a> › <a href="#">욕실 누수 수리</a> › OO시</p>
+
+  <!-- M01 질문 즉답: 검색 질문에 첫 화면에서 답한다 -->
+  <h1>OO시 욕실 누수 수리</h1>
+  <p class="answer">아래층 천장에 물자국이 생겼다면 먼저 욕실 바닥 방수층, 배수구 주변, 벽 속 급수 배관 중 어디서 새는지부터 확인해야 합니다. OO시 구축 아파트는 배수구 주변 줄눈과 바닥 방수층이 함께 낡은 경우가 많아, 줄눈만 다시 채워서는 다시 새는 일이 생깁니다.</p>
+  <p class="meta">OO시 · OO동 · △△동 출장 · 마지막 확인 {{확인일}}</p>
+  <div class="cta">
+    <a class="btn" href="tel:{{업체_전화}}">전화 상담 {{업체_전화}}</a>
+    <a class="btn ghost" href="#inquiry">사진으로 문의</a>
+  </div>
+
+  <!-- 시공 사례: 이 서비스의 실사가 있을 때만. 없으면 이 섹션을 통째로 뺀다 -->
+  <section aria-labelledby="h-photos">
+    <h2 id="h-photos">시공 사례</h2>
+    <div class="photos">
+      <div class="photo">시공 전 실사<br>(이 업체 현장 사진만,<br>위치 정보 제거)</div>
+      <div class="photo">시공 후 실사<br>(같은 현장)</div>
+    </div>
+    <p class="caption">예시 캡션: 욕실 배수구 주변 누수 — 바닥 타일 일부 철거, 방수층 재시공 후 타일 복구. 맞는 실사가 없는 서비스는 이 칸을 비우고 스톡 사진을 넣지 않습니다.</p>
+  </section>
+
+  <!-- M03 문제·증상 -->
+  <section aria-labelledby="h-symptom">
+    <h2 id="h-symptom">이런 증상이면 누수를 의심합니다</h2>
+    <ul class="check">
+      <li>아래층 욕실 천장에 동그란 물자국이 번진다</li>
+      <li>샤워를 하고 몇 시간 뒤에만 아래층에서 물이 떨어진다</li>
+      <li>물을 쓰지 않는데도 수도 계량기 바늘이 돈다</li>
+      <li>욕실 문틀 하단이나 거실 쪽 벽지가 젖어 들뜬다</li>
+      <li>배수구 주변 줄눈이 검게 변하고 손으로 누르면 부서진다</li>
+    </ul>
+  </section>
+
+  <!-- M04 원인·발생 구조 -->
+  <section aria-labelledby="h-cause">
+    <h2 id="h-cause">물이 어디서 오는지 네 갈래로 나눠 봅니다</h2>
+    <div class="cards">
+      <div class="card"><h3>바닥 방수층</h3><p>샤워 뒤에만 아래층에 물이 떨어지면 타일 아래 방수층이 갈라졌을 가능성이 큽니다. 물을 쓸 때만 새는 것이 특징입니다.</p></div>
+      <div class="card"><h3>배수구·욕조 주변</h3><p>배수구와 바닥이 만나는 부분의 줄눈·실리콘이 낡으면 그 틈으로 물이 스며듭니다. 가장 자주 받는 의뢰입니다.</p></div>
+      <div class="card"><h3>벽 속 급수 배관</h3><p>물을 쓰지 않을 때도 계량기가 돌면 배관 쪽입니다. 바닥 방수와 공사 방법이 전혀 다릅니다.</p></div>
+      <div class="card"><h3>윗집에서 내려오는 물</h3><p>우리 집 욕실이 마른 상태에서도 천장이 젖으면 윗집 쪽 확인이 먼저입니다.</p></div>
+    </div>
+  </section>
+
+  <!-- M28 지역 특성: 검증된 공개 문장만. 검증된 문장이 없는 지역은 이 페이지 자체를 HOLD로 두어 빌드하지 않는다 -->
+  <section aria-labelledby="h-local">
+    <h2 id="h-local">OO시에서 많이 받는 의뢰</h2>
+    <p>예시 지역 문장: OO시는 1990년대 초 입주한 아파트 단지가 많아, 욕실 바닥 방수층과 배수구 주변 줄눈이 함께 낡은 현장이 자주 나옵니다. 신축 단지가 많은 △△동은 하자 보수 기간이 남았는지부터 확인하시도록 안내합니다.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>의뢰 유형</th><th>주로 나오는 곳</th><th>먼저 볼 것</th></tr></thead>
+        <tbody>
+          <tr><td>샤워 뒤 아래층 물자국</td><td>구축 아파트</td><td>바닥 방수층, 배수구 주변</td></tr>
+          <tr><td>계량기가 계속 돎</td><td>빌라·다세대</td><td>벽 속 급수 배관</td></tr>
+          <tr><td>문틀 하단 젖음</td><td>구축 아파트</td><td>욕실 문턱 방수, 문틀 하단</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">이 문장은 공개된 주거 사실(입주 연도, 주택 유형)과 업체가 준 현장 정보로만 씁니다. 근거가 없는 지역은 이 페이지를 만들지 않고 HOLD로 둡니다.</p>
+  </section>
+
+  <!-- M09 일반 해결 방법 + 절차 -->
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">진행 순서</h2>
+    <ol class="steps">
+      <li>전화나 사진 문의로 증상 확인, 방문 날짜 약속</li>
+      <li>방문 점검: 계량기 확인, 물 채움 시험으로 새는 곳 찾기</li>
+      <li>새는 곳과 공사 범위, 금액을 현장에서 설명</li>
+      <li>공사: 줄눈·실리콘 재시공, 방수층 부분 재시공, 배관 교체 중 해당 공사</li>
+      <li>양생 뒤 물 채움 재시험, 아래층 천장 마름 상태 확인</li>
+    </ol>
+    <p class="caption">공사 범위에 따라 양생 시간이 달라 욕실을 쓰지 못하는 시간이 생깁니다. 금액은 손상 범위, 타일 철거 면적, 배관 위치에 따라 달라 방문 점검 뒤 알려 드립니다.</p>
+  </section>
+
+  <!-- M16 안전·중단 기준 -->
+  <section aria-labelledby="h-stop">
+    <h2 id="h-stop">직접 손대기 전에 멈출 때</h2>
+    <ul class="check">
+      <li>천장 마감재가 처지거나 물이 고여 불룩하다 — 아래에 있지 말고 바로 연락</li>
+      <li>물자국이 조명·콘센트 근처까지 번졌다 — 해당 차단기를 내리고 연락</li>
+      <li>아래층 피해가 있다 — 사진을 날짜와 함께 남겨 두고 관리사무소에 먼저 알림</li>
+    </ul>
+  </section>
+
+  <!-- FAQ: 지역 질문이 첫 문항 -->
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq">자주 묻는 질문</h2>
+    <details open>
+      <summary>OO시 어디까지 출장 가나요?</summary>
+      <p>OO동, △△동, □□동은 당일 방문 일정을 잡습니다. 그 밖의 OO시 지역은 전화로 일정을 확인해 드립니다.</p>
+    </details>
+    <details>
+      <summary>아래층 천장이 젖었는데 우리 집 문제인가요?</summary>
+      <p>우리 욕실을 하루 쓰지 않았는데도 젖는다면 윗집이나 배관 쪽일 수 있습니다. 방문 점검에서 물 채움 시험과 계량기 확인으로 구분해 드립니다.</p>
+    </details>
+    <details>
+      <summary>타일을 다 깨야 하나요?</summary>
+      <p>배수구 주변만 새는 경우는 그 주변만 철거해 방수 후 복구합니다. 바닥 방수층 전체가 갈라졌다면 바닥 전체 재시공을 권해 드립니다. 점검 결과를 보고 정합니다.</p>
+    </details>
+    <details>
+      <summary>공사 뒤 다시 새면 어떻게 하나요?</summary>
+      <p>보증 기간과 범위는 {{업체명}}의 견적서에 적어 드립니다. 기간 안에 같은 곳이 다시 새면 다시 방문합니다.</p>
+    </details>
+  </section>
+
+  <!-- 문의 폼: 예시라 전송하지 않는다 -->
+  <section id="inquiry" aria-labelledby="h-form">
+    <h2 id="h-form">사진으로 문의</h2>
+    <form id="inquiryForm" novalidate>
+      <label for="f-name">이름</label>
+      <input id="f-name" name="name" autocomplete="name">
+      <label for="f-phone">연락받을 번호</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+      <label for="f-area">지역</label>
+      <select id="f-area" name="area">
+        <option>OO동</option><option>△△동</option><option>□□동</option><option>그 밖의 OO시</option>
+      </select>
+      <label for="f-msg">증상</label>
+      <textarea id="f-msg" name="message" placeholder="언제부터, 어디가, 물을 쓸 때만 새는지"></textarea>
+      <label for="f-photo">사진(선택)</label>
+      <input id="f-photo" name="photo" type="file" accept="image/*" multiple>
+      <div class="agree"><input id="f-agree" type="checkbox"><label for="f-agree" style="font-weight:400;margin:0">문의 답변을 위해 이름·번호를 받는 데 동의합니다. 받은 정보는 {{업체명}}의 문의 메일함에만 저장됩니다.</label></div>
+      <p style="margin-top:14px"><button class="btn" type="submit">문의 보내기</button></p>
+      <p class="formmsg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- 거미줄 내부링크: 발행된 조합만 링크. HOLD 조합은 링크하지 않는다 -->
+  <section id="areas" aria-labelledby="h-links">
+    <h2 id="h-links">다른 지역의 욕실 누수 수리</h2>
+    <div class="links">
+      <a href="#">OO동 욕실 누수 수리</a>
+      <a href="#">△△동 욕실 누수 수리</a>
+      <span>□□동 <span class="tag hold">HOLD</span></span>
+    </div>
+    <h2 id="services" style="margin-top:20px">OO시의 다른 서비스</h2>
+    <div class="links">
+      <a href="#">OO시 배관 막힘</a>
+      <a href="#">OO시 수전 교체</a>
+      <a href="#">OO시 타일 줄눈 보수</a>
+    </div>
+    <p class="caption">□□동 HOLD 표시는 예시 설명용입니다. 실제 사이트에서는 HOLD 조합을 목록에 보이지 않게 하고 sitemap에서도 뺍니다.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    {{업체명}} · 대표 {{대표자명}} · 사업자등록번호 {{사업자번호}}<br>
+    영업 시간 {{영업_시간}} · 출장 지역 OO시
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn" href="tel:{{업체_전화}}">전화 상담</a>
+  <a class="btn ghost" href="#inquiry">사진 문의</a>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('inquiryForm');
+  var msg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    msg.textContent='예시 페이지라 전송하지 않습니다. 실제 사이트에서는 업체 이메일로 접수됩니다.';
+  });
+})();
+</script>
+</body>
+</html>

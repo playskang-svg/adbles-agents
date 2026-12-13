@@ -1,0 +1,872 @@
+<title>애드블스 작업실</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 배치 개념: 물류 운행표(dispatch board). 상단 사실 띠 → 패키지 레일 → 서비스 보드. 숫자는 모노스페이스. */
+:root{
+  --paper:#f5f6f3; --card:#ffffff; --ink:#16211c; --ink-2:#55655d; --rule:#d7ddd8;
+  --green:#0f5a3d; --green-ink:#ffffff; --green-soft:#e2eee7; --amber:#b9771a; --amber-soft:#f6ecd9;
+  --chip-ebook:#e7eaf7; --chip-notion:#e9e3f3; --chip-research:#e2eef0; --chip-automation:#e8f0e4; --chip-web:#f3e8e3;
+  --display:"Hahmlet","Noto Serif KR",serif; --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --maxw:1080px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0f1512; --card:#161d19; --ink:#e7ece8; --ink-2:#9fada5; --rule:#2a352f;
+  --green:#5fc496; --green-ink:#0b1a13; --green-soft:#15281f; --amber:#e0a94f; --amber-soft:#2d2415;
+  --chip-ebook:#22283d; --chip-notion:#2a2338; --chip-research:#1d3034; --chip-automation:#1f2f22; --chip-web:#35271f;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#0f1512; --card:#161d19; --ink:#e7ece8; --ink-2:#9fada5; --rule:#2a352f;
+  --green:#5fc496; --green-ink:#0b1a13; --green-soft:#15281f; --amber:#e0a94f; --amber-soft:#2d2415;
+  --chip-ebook:#22283d; --chip-notion:#2a2338; --chip-research:#1d3034; --chip-automation:#1f2f22; --chip-web:#35271f;
+  color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.5rem}
+.sec{padding-block:3.2rem}
+.sec + .sec{border-top:1px solid var(--rule)}
+.lead{color:var(--ink-2);max-width:62ch;margin:0 0 1.6rem}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--green);text-transform:uppercase;margin-bottom:.4rem}
+
+/* 헤더 */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--rule)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none}
+.nav{display:flex;gap:1rem;font-size:.9rem}
+.nav a{text-decoration:none;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+@media (max-width:720px){.nav{display:none}}
+.btn{display:inline-block;background:var(--green);color:var(--green-ink);text-decoration:none;font-weight:600;padding:.6rem 1rem;border-radius:6px;font-size:.92rem;border:1px solid transparent}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible,.tab:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.btn-sm{padding:.45rem .8rem;font-size:.85rem}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+
+/* 히어로 */
+.hero{padding-block:3.6rem 2.6rem}
+.hero h1{font-size:clamp(1.75rem,4.2vw,2.9rem);font-weight:700;max-width:22ch;margin-bottom:1rem}
+.hero .lead{font-size:1.05rem}
+.hero-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--card)}
+.fact{padding:.9rem 1rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-width:0}
+.fact-v{font-family:var(--mono);font-size:1.6rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.1}
+.fact-u{font-size:.85rem;margin-left:.15rem;color:var(--ink-2)}
+@media (max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}.fact:last-child{grid-column:1/-1}}
+.fact-l{font-size:.82rem;color:var(--ink-2);margin-top:.25rem}
+
+/* 근거 */
+.proofs{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media (max-width:720px){.proofs{grid-template-columns:1fr}}
+.proof{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.2rem;min-width:0}
+.proof h3{font-size:1.08rem;margin-bottom:.5rem}
+.proof p{margin:0 0 .8rem;color:var(--ink-2);font-size:.95rem}
+.pipe{list-style:none;padding:0;margin:0 0 .8rem;font-family:var(--mono);font-size:.8rem;display:flex;flex-wrap:wrap;gap:.3rem}
+.pipe li{background:var(--green-soft);color:var(--ink);padding:.15rem .5rem;border-radius:4px}
+.pipe li + li::before{content:"→ ";color:var(--ink-2)}
+.src{font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
+
+/* 패키지 레일 */
+.groups{display:grid;gap:1rem}
+.group{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.2rem;min-width:0}
+.group header h3{font-size:1.12rem}
+.group header p{margin:.3rem 0 1rem;color:var(--ink-2);font-size:.95rem}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+@media (max-width:720px){.lanes{grid-template-columns:1fr}}
+.lane{border:1px dashed var(--rule);border-radius:6px;padding:.6rem;min-width:0}
+.lane-h{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--ink-2);margin-bottom:.4rem}
+.lane-high .lane-h{color:var(--amber)}
+.lane-item{display:flex;justify-content:space-between;gap:.5rem;text-decoration:none;font-size:.9rem;padding:.3rem 0;border-top:1px solid var(--rule)}
+.lane-item:first-of-type{border-top:0}
+.lane-item:hover{color:var(--green)}
+.lane-price{font-family:var(--mono);font-size:.78rem;color:var(--ink-2);white-space:nowrap}
+.lane-empty{color:var(--ink-2);font-size:.85rem}
+
+/* 서비스 보드 */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1.2rem}
+.tab{font:inherit;font-size:.86rem;padding:.4rem .75rem;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);cursor:pointer}
+.tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab-n{font-family:var(--mono);font-size:.72rem;margin-left:.35rem;opacity:.8}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.svc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.svc[hidden]{display:none}
+.svc-top{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:.78rem}
+.svc-no{font-family:var(--mono);color:var(--ink-2)}
+.svc-price{margin-left:auto;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--green);font-weight:500}
+.chip{padding:.1rem .5rem;border-radius:4px;font-size:.74rem;background:var(--green-soft)}
+.chip-ebook{background:var(--chip-ebook)} .chip-notion{background:var(--chip-notion)} .chip-research{background:var(--chip-research)} .chip-automation{background:var(--chip-automation)} .chip-web{background:var(--chip-web)}
+.chip-step-entry{background:transparent;border:1px solid var(--rule);color:var(--ink-2)}
+.chip-step-mid{background:transparent;border:1px solid var(--green);color:var(--green)}
+.chip-step-high{background:var(--amber-soft);color:var(--amber)}
+.svc h3{font-size:1.05rem;font-family:var(--body);font-weight:600;line-height:1.45}
+.svc-hook{margin:0;color:var(--ink-2);font-size:.93rem}
+.svc-meta{margin:0;display:grid;gap:.3rem;font-size:.86rem}
+.svc-meta div{display:grid;grid-template-columns:4.2rem 1fr;gap:.4rem}
+.svc-meta dt{color:var(--ink-2);font-family:var(--mono);font-size:.74rem;padding-top:.15rem}
+.svc-meta dd{margin:0}
+.svc details{border-top:1px solid var(--rule);padding-top:.5rem;font-size:.88rem}
+.svc summary{cursor:pointer;color:var(--green);font-weight:500;list-style:none}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::before{content:"+ "}
+.svc details[open] summary::before{content:"− "}
+.tbl-wrap{overflow-x:auto;margin:.6rem 0}
+.tiers{border-collapse:collapse;width:100%;font-size:.8rem;min-width:420px}
+.tiers th,.tiers td{border:1px solid var(--rule);padding:.35rem .5rem;text-align:left;vertical-align:top}
+.tiers thead th{background:var(--green-soft);font-weight:600}
+.tiers tbody th{font-family:var(--mono);font-size:.74rem;white-space:nowrap}
+.tiers .num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiers-text{margin:.4rem 0;color:var(--ink-2)}
+.svc-why,.svc-next{margin:.5rem 0 0;color:var(--ink-2)}
+.svc .btn{align-self:flex-start;margin-top:.3rem}
+
+/* 진행 */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.steps li{display:flex;gap:.8rem;min-width:0}
+.step-n{font-family:var(--mono);font-size:1.4rem;color:var(--green);line-height:1;padding-top:.2rem;min-width:1.6rem}
+.steps h3{font-family:var(--body);font-weight:600;font-size:1rem;margin-bottom:.25rem}
+.steps p{margin:0;color:var(--ink-2);font-size:.92rem}
+
+/* FAQ */
+.faq{border-top:1px solid var(--rule);padding:.8rem 0}
+.faq:last-of-type{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--green)}
+.faq[open] summary::after{content:"−"}
+.faq p{margin:.6rem 0 0;color:var(--ink-2);font-size:.95rem;max-width:70ch}
+
+/* 푸터 */
+.ftr{padding-block:2rem 3rem;color:var(--ink-2);font-size:.86rem}
+.ftr .wrap{display:flex;flex-wrap:wrap;gap:.8rem 2rem;align-items:center;justify-content:space-between}
+.notice{background:var(--amber-soft);color:var(--ink);border-radius:6px;padding:.7rem .9rem;font-size:.88rem}
+@media (prefers-reduced-motion: no-preference){.svc,.group,.proof{transition:border-color .15s}}
+.svc:hover,.group:hover{border-color:var(--green)}
+</style>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top">애드블스 작업실</a>
+    <nav class="nav">
+      <a href="#proof">근거</a><a href="#packages">패키지</a><a href="#services">서비스 20</a><a href="#process">진행</a><a href="#faq">질문</a>
+    </nav>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽 프로필</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">크몽 판매자 소개 · 물류회사 운영자의 자동화 작업실</div>
+      <h1>사이트 12개와 스레드 발행을 혼자 돌리는 방법을, 설치 파일과 표로 팝니다</h1>
+      <p class="lead">본업은 물류회사 운영입니다. 글 쓸 시간이 없어서 키워드 고르기부터 발행·점검·되돌리기까지 자동으로 돌게 만들었고, 사람은 승인만 합니다. 여기 있는 20개 서비스는 그 시스템을 조각내서 파는 것입니다.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#services">서비스 20개 보기</a>
+        <a class="btn btn-ghost" href="#packages">패키지로 보기</a>
+      </div>
+      <div class="facts">
+  <div class="fact">
+    <div class="fact-v">12<span class="fact-u">개</span></div>
+    <div class="fact-l">중앙 저장소 하나로 돌리는 키워드 사이트</div>
+  </div>
+  <div class="fact">
+    <div class="fact-v">38<span class="fact-u">회</span></div>
+    <div class="fact-l">수리위키 연속 배포 성공 (GitHub Actions)</div>
+  </div>
+  <div class="fact">
+    <div class="fact-v">766<span class="fact-u">줄</span></div>
+    <div class="fact-l">집수리 키워드 그룹 원본</div>
+  </div>
+  <div class="fact">
+    <div class="fact-v">33·72·69<span class="fact-u">분</span></div>
+    <div class="fact-l">스레드 예약 게시 간격</div>
+  </div>
+  <div class="fact">
+    <div class="fact-v">2,500<span class="fact-u">자</span></div>
+    <div class="fact-l">품질 게이트 최소 분량</div>
+  </div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="proof">
+    <div class="wrap">
+      <div class="eyebrow">근거</div>
+      <h2>직접 돌리고 있는 것들</h2>
+      <p class="lead">아래 수치와 구조는 모두 운영 중인 저장소에서 그대로 옮겼습니다. 매출·방문자 수는 쓰지 않습니다.</p>
+      <div class="proofs">
+  <article class="proof">
+    <h3>사이트 12개를 한 저장소에서</h3>
+    <p>이사팁스, 수리위키, 가전비교연구소 등 12개 사이트를 사이트마다 20분씩 어긋난 크론으로 돌립니다. 순위 측정, 키워드 발굴, 링크 점검, 색인 제출이 매일 새벽에 끝나고 아침 10시에 상태판이 갱신됩니다.</p>
+    <ol class="pipe"><li>rankcheck</li><li>goldkey</li><li>titlegen</li><li>postgen</li><li>품질 게이트</li><li>배포</li><li>라이브 검증</li><li>색인</li></ol>
+    <div class="src">근거 · adbles-agents README · fleet/fleet.json</div>
+  </article>
+  <article class="proof">
+    <h3>멈추는 스위치가 먼저</h3>
+    <p>무인 발행이라 끄는 방법을 먼저 만들었습니다. 저장소 변수 두 개로 사이트 전체 또는 발행만 멈추고, 품질 게이트는 분량·내부링크·출처·제휴 고지·자리표시자 잔여물을 기계로 검사합니다. 실패하면 커밋하지 않고, 배포 뒤 라이브 확인이 실패하면 되돌립니다.</p>
+    <ol class="pipe"><li>사전 점검</li><li>품질 게이트</li><li>커밋</li><li>라이브 검증</li><li>롤백</li></ol>
+    <div class="src">근거 · runner/quality-gate.mjs · runner/rollback.mjs</div>
+  </article>
+  <article class="proof">
+    <h3>승인한 글만 올라가는 스레드</h3>
+    <p>에이전트가 초안을 쓰면 구글시트에 검수대기로 올라갑니다. 휴대폰에서 승인을 누른 글만 Cloudflare Worker가 07시~24시 사이에 33·72·69분 간격으로 게시하고 결과를 시트에 적습니다.</p>
+    <ol class="pipe"><li>초안</li><li>구글시트 검수</li><li>승인</li><li>예약</li><li>게시</li><li>결과 기록</li></ol>
+    <div class="src">근거 · .claude/agents/pinda-traffic.md · worker/</div>
+  </article>
+  <article class="proof">
+    <h3>집수리 키워드 × 지역 사이트</h3>
+    <p>수리위키는 키워드 그룹 원본 766줄에서 지역 페이지를 조립하는 정적 사이트입니다. 빌드 전에 콘텐츠 모델 검사를 통과하지 못한 페이지는 배포되지 않고, 없앤 주소는 301로 넘깁니다.</p>
+    <ol class="pipe"><li>키워드 그룹</li><li>지역 조합</li><li>모델 검사</li><li>정적 빌드</li><li>Cloudflare</li></ol>
+    <div class="src">근거 · rsuri/CLAUDE.md · scripts/validate-content-model.mjs</div>
+  </article></div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="eyebrow">패키지</div>
+      <h2>작게 시작해서 필요한 만큼 올라가는 구조</h2>
+      <p class="lead">묶음마다 진입·중간·고가 세 칸이 있습니다. 전자책이나 템플릿으로 방법을 먼저 보고, 직접 하기 번거로우면 조사·세팅으로 넘어가시면 됩니다.</p>
+      <div class="groups">
+  <article class="group">
+    <header>
+      <h3>블로그 운영 자동화</h3>
+      <p>키워드를 고르는 기준부터 배우고, 직접 하기 번거로우면 조사를 맡기고, 고른 키워드는 노션 보드에 쌓습니다. 발행이 돌기 시작하면 색인 기록과 사이트 감시는 서버 없이 매일 자동으로 돌립니다.</p>
+    </header>
+    <div class="lanes">
+      
+    <div class="lane lane-entry">
+      <div class="lane-h">진입 · 1~5만</div>
+      <a class="lane-item" href="#s1">블로그 자동 발행 설계 전자책, 1인 운영자용 품질검사·킬스위치·롤백 12장<span class="lane-price">1.9만원~</span></a><a class="lane-item" href="#s2">블로그 키워드 선정 전자책, 월 검색량 100~5,000 5등급 판정<span class="lane-price">1.5만원~</span></a><a class="lane-item" href="#s3">블로그 키워드 노션 템플릿, 5등급 판정부터 발행 큐까지 한 보드로 드립니다<span class="lane-price">1만원~</span></a><a class="lane-item" href="#s4">블로그 여러 개 운영 노션 템플릿, 사이트 12개까지 주간 점검 상태판<span class="lane-price">1.2만원~</span></a><a class="lane-item" href="#s5">블로그 키워드 조사, 후보 50개를 5등급 판정표로 2일 안에 드립니다<span class="lane-price">2.9만원~</span></a><a class="lane-item" href="#s6">블로그 제휴 프로그램 조사, 주제 1개 제휴망·조건 30행 표<span class="lane-price">3.9만원~</span></a>
+    </div>
+      
+    <div class="lane lane-mid">
+      <div class="lane-h">중간 · 10~30만</div>
+      <a class="lane-item" href="#s7">검색 색인 기록 자동화, 사이트 1~5개 색인·노출을 매일 구글시트에 쌓아 드립니다<span class="lane-price">9.9만원~</span></a>
+    </div>
+      
+    <div class="lane lane-high">
+      <div class="lane-h">고가 · 45만 이상</div>
+      <a class="lane-item" href="#s8">홈페이지 다운 감시 자동화, 사이트 1~12개 서버 없이 매일 점검<span class="lane-price">19만원~</span></a>
+    </div>
+    </div>
+  </article>
+  <article class="group">
+    <header>
+      <h3>지역 업체 검색 노출</h3>
+      <p>시군 한 곳의 공종별 검색량 표로 시작해 경쟁 사이트 구조를 보고, 검사를 통과한 지역 페이지만 올리는 홈페이지로 갑니다. 이미 홈페이지가 있다면 색인 점검부터 하시면 됩니다.</p>
+    </header>
+    <div class="lanes">
+      
+    <div class="lane lane-entry">
+      <div class="lane-h">진입 · 1~5만</div>
+      <a class="lane-item" href="#s9">지역 키워드 사이트 설계 전자책, 1,479장 중 본문 6장이던 재설계 기록<span class="lane-price">1.5만원~</span></a><a class="lane-item" href="#s10">집수리 업체 노션 템플릿, 견적·현장 사진·AS를 한 보드에<span class="lane-price">1.9만원~</span></a><a class="lane-item" href="#s11">집수리 키워드 조사, 시군 1곳×공종 20개 월 검색량 표를 3일에 드립니다<span class="lane-price">4.9만원~</span></a>
+    </div>
+      
+    <div class="lane lane-mid">
+      <div class="lane-h">중간 · 10~30만</div>
+      <a class="lane-item" href="#s12">홈페이지 색인 점검, 200페이지 깨진 링크·미색인·중복 제목 표<span class="lane-price">5.9만원~</span></a><a class="lane-item" href="#s13">경쟁 사이트 분석, 상위 5곳 구조를 20항목 표와 출처 링크로 드립니다<span class="lane-price">9.9만원~</span></a>
+    </div>
+      
+    <div class="lane lane-high">
+      <div class="lane-h">고가 · 45만 이상</div>
+      <a class="lane-item" href="#s14">지역 업체 홈페이지 제작, 서비스×지역 페이지를 검사 통과분만 15~200장 만듭니다<span class="lane-price">49만원~</span></a>
+    </div>
+    </div>
+  </article>
+  <article class="group">
+    <header>
+      <h3>유입·문의 관리</h3>
+      <p>스레드 운영 순서와 검수 보드로 시작해 승인한 글만 올라가는 예약 발행으로 올리는 일을 없앱니다. 들어온 사람은 랜딩페이지와 문의 알림으로 놓치지 않게 받습니다.</p>
+    </header>
+    <div class="lanes">
+      
+    <div class="lane lane-entry">
+      <div class="lane-h">진입 · 1~5만</div>
+      <a class="lane-item" href="#s15">스레드 예약 발행 전자책, 구글시트 검수 11열과 하루 운영 순서<span class="lane-price">1.5만원~</span></a><a class="lane-item" href="#s16">SNS 게시 검수 노션 템플릿, 스레드·인스타 초안을 승인·보류 4단계로 관리합니다<span class="lane-price">1만원~</span></a><a class="lane-item" href="#s17">크몽 판매자 노션 템플릿, 문의·작업일·수정 횟수를 4단계 보드로 관리합니다<span class="lane-price">1.2만원~</span></a>
+    </div>
+      
+    <div class="lane lane-mid">
+      <div class="lane-h">중간 · 10~30만</div>
+      <a class="lane-item" href="#s18">홈페이지 문의 알림 자동화, 폼 접수를 구글시트·휴대폰으로 3일에 연결<span class="lane-price">9.9만원~</span></a>
+    </div>
+      
+    <div class="lane lane-high">
+      <div class="lane-h">고가 · 45만 이상</div>
+      <a class="lane-item" href="#s19">스레드 예약 발행 세팅, 시트 승인 글만 33·72·69분 간격 게시<span class="lane-price">19만원~</span></a><a class="lane-item" href="#s20">랜딩페이지 제작, 문의 폼·지도·FAQ가 든 반응형 1페이지를 3일에 만듭니다<span class="lane-price">15만원~</span></a>
+    </div>
+    </div>
+  </article></div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="eyebrow">서비스</div>
+      <h2>크몽에 올린 20개</h2>
+      <p class="lead">모든 작업 기간은 자료를 받은 날부터 셉니다. 문의·결제·메시지는 전부 크몽 안에서 합니다.</p>
+      <div class="tabs" role="tablist"><button class="tab on" data-cat="전체" type="button" id="tab-all">전체<span class="tab-n">20</span></button><button class="tab" data-cat="전자책" type="button" id="tab-ebook">전자책<span class="tab-n">4</span></button><button class="tab" data-cat="노션템플릿" type="button" id="tab-notion">노션템플릿<span class="tab-n">5</span></button><button class="tab" data-cat="리서치대행" type="button" id="tab-research">리서치대행<span class="tab-n">5</span></button><button class="tab" data-cat="업무자동화" type="button" id="tab-automation">업무자동화<span class="tab-n">4</span></button><button class="tab" data-cat="소개페이지·웹" type="button" id="tab-web">소개페이지·웹<span class="tab-n">2</span></button></div>
+      <div class="board">
+  <article class="svc" id="s1" data-cat="전자책">
+    <div class="svc-top">
+      <span class="svc-no">01</span>
+      <span class="chip chip-ebook">전자책</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1.9만원부터</span>
+    </div>
+    <h3>블로그 자동 발행 설계 전자책, 1인 운영자용 품질검사·킬스위치·롤백 12장</h3>
+    <p class="svc-hook">자동 발행을 켜기 전에 끄는 스위치부터 만듭니다. 사이트 12개를 크론으로 돌리는 운영자의 품질검사·롤백 설계를 PDF 12장에 담았습니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>티스토리·블로그스팟·정적 블로그를 1~3개 운영하며 발행이 2주 이상 끊겼고, 자동 발행을 켰다가 사고가 날까 봐 못 켜는 1인 운영자</dd></div>
+      <div><dt>무엇을</dt><dd>PDF 70~90p 12장(크론 설계, 품질 게이트 2,500자·내부링크 2·외부 출처 1~3·자리표시자 검사, 킬스위치 변수 2개, 롤백, 라이브 검증, 스레드 검수 시트, 30일 실행 절차). 사람 승인 단계를 전제로 하며 무인 대량 발행을 권하지 않음. DELUXE yml 예시·발행 전 10항목 체크리스트 xlsx·프롬프트 뼈대 txt, PREMIUM 30일 내 발행 흐름 구조도 1건 메시지 첨삭(제공 전 환불 가능).</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1.9만원</td><td class="num">1일</td><td class="num">0회</td><td>PDF 「승인만 남기는 콘텐츠 자동화」 본편 12장, 맺음말, 부록 A 오늘 할 일 체크리스트(결제 후 바로 다운로드)</td></tr><tr><th>DELUXE</th><td class="num">2.9만원</td><td class="num">1일</td><td class="num">0회</td><td>STANDARD + 워크플로 yml 예시, 발행 전 10항목 체크리스트 xlsx, 집필 지시문·심사관 프롬프트 뼈대 txt</td></tr><tr><th>PREMIUM</th><td class="num">4.9만원</td><td class="num">4일</td><td class="num">1회</td><td>DELUXE + 발행 흐름 구조도 1건 크몽 메시지 첨삭(구매일부터 30일 안에 제출, 수령일부터 3일 안에 답변, 추가 질문 1회)</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 중앙 저장소에서 12개 사이트 에이전트를 GitHub Actions 크론으로 무인 운영하며 품질 게이트·킬스위치·롤백·라이브 검증을 갖춤.</p>
+      <p class="svc-next">다음 단계 · 04 다중 사이트 상태판, 07 색인 기록 자동화, 08 감시 자동화, 15 스레드 전자책</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s2" data-cat="전자책">
+    <div class="svc-top">
+      <span class="svc-no">02</span>
+      <span class="chip chip-ebook">전자책</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1.5만원부터</span>
+    </div>
+    <h3>블로그 키워드 선정 전자책, 월 검색량 100~5,000 5등급 판정</h3>
+    <p class="svc-hook">검색량 맨 위 키워드는 대개 대형 업체가 광고로 잡은 자리입니다. 후보 5,087건 중 199건만 남겨 판정한 기준과 15분 손 절차를 PDF로 드립니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>블로그 글을 월 4편 이상 쓰려는 1인 사업자·N잡 준비자 중 키워드도구를 열어 봤지만 고를 기준이 없는 사람(건강·금융 제외)</dd></div>
+      <div><dt>무엇을</dt><dd>PDF 40~50p. 5등급 판정표(1위가능·상위가능·이미노출·경쟁높음·진입불가)와 등급별 할 일, 약한 주제어 3층 분리, 말이 되는 표현과 검색되는 표현 실측, 네이버 키워드도구 수동 판정 15분 절차. '1위가능은 가능성이지 약속이 아니다' 명시.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1.5만원</td><td class="num">1일</td><td class="num">0회</td><td>PDF 전자책 1권(표지·목차 제외 목표 40~50쪽, 최종 {{전자책_최종_쪽수}}쪽). 결제일에 크몽 메시지로 전달</td></tr><tr><th>DELUXE</th><td class="num">2.5만원</td><td class="num">1일</td><td class="num">0회</td><td>PDF + xlsx 1개(판정표 15열 시트, 약한 주제어 워크시트 4탭: 강한 주제어·약한 주제어·맥락어·버리는 목록). 결제일에 전달</td></tr><tr><th>PREMIUM</th><td class="num">3.9만원</td><td class="num">3일</td><td class="num">1회</td><td>DELUXE 전부 + 씨앗 키워드 5개 판정 의견 메시지 1회(자료 수령일부터 3일, 수정 1회는 보충 질문 답변, YMYL 주제 제외)</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> goldkey 에이전트 판정 로직이 원본. 이사팁스 실측(씨앗 162개→후보 6,600건→통과 199건, 커튼 83건 중 72건 쇼핑 질의).</p>
+      <p class="svc-next">다음 단계 · 05 블로그 키워드 조사 대행, 03 키워드 노션 템플릿</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s3" data-cat="노션템플릿">
+    <div class="svc-top">
+      <span class="svc-no">03</span>
+      <span class="chip chip-notion">노션템플릿</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1만원부터</span>
+    </div>
+    <h3>블로그 키워드 노션 템플릿, 5등급 판정부터 발행 큐까지 한 보드로 드립니다</h3>
+    <p class="svc-hook">키워드·제목·발행 계획을 노션 DB 3개에 모으고, 검색 결과에서 센 숫자로 5등급과 중복 경고를 띄웁니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>블로그 1~3개에 주 2편 이상 쓰는 운영자 중 키워드는 엑셀, 글은 블로그, 계획은 메모앱에 흩어진 사람</dd></div>
+      <div><dt>무엇을</dt><dd>노션 복제 링크 + 가이드 PDF 8p + 샘플 데이터. DB 3개(키워드 재고: 월 검색량·경쟁·5등급·중복 경고 / 제목 후보: 앞 25자 검색어 체크·후킹 패턴 5종 / 발행 큐: 예정일·상태·발행 URL), 주제축 라운드로빈 보기, 월요일 10분 루틴. 무료 플랜 호환 범위 명시.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1만원</td><td class="num">1일</td><td class="num">0회</td><td>노션 복제 링크(DB 3개·보기 14개·버튼 3개·페이지 템플릿 3개), 가이드 PDF {{가이드_PDF_쪽수}}쪽, 샘플 데이터(키워드 15·제목 13·발행 큐 9행), CSV 3개·대시보드 마크다운·설계서(수식 원문 16개). 결제 후 바로 제공</td></tr><tr><th>DELUXE</th><td class="num">2만원</td><td class="num">1일</td><td class="num">0회</td><td>STANDARD + 제목 패턴 예시 50개(5종×10개, 제목 후보 병합용 CSV), 영상 가이드 {{영상_가이드_분량}}. 두 파일이 준비되기 전에는 DELUXE를 열지 않음</td></tr><tr><th>PREMIUM</th><td class="num">3.5만원</td><td class="num">3일</td><td class="num">1회</td><td>DELUXE + 씨앗 키워드 20개의 검색량·검색 결과 조회와 5등급 판정 1회, 키워드 재고 병합용 CSV. 작업일은 준비 자료를 모두 받은 날부터 계산. 수정 1회는 근거 재확인 요청. YMYL 주제 제외</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> goldkey(판정)·titlegen(앞 25자 규칙·5패턴)·inventory/queue 구조를 노션 DB로 옮긴 것.</p>
+      <p class="svc-next">다음 단계 · 05 블로그 키워드 조사 대행, 07 색인 기록 자동화</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s4" data-cat="노션템플릿">
+    <div class="svc-top">
+      <span class="svc-no">04</span>
+      <span class="chip chip-notion">노션템플릿</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1.2만원부터</span>
+    </div>
+    <h3>블로그 여러 개 운영 노션 템플릿, 사이트 12개까지 주간 점검 상태판</h3>
+    <p class="svc-hook">6칸 주간 점검으로 2주째 멈춘 블로그와 깨진 링크를 상태판 맨 위에 올립니다</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>블로그·키워드 사이트를 3개 이상 운영하는 애드센스·제휴 운영자 중 어느 사이트가 멈췄는지 발견이 늘 늦는 사람</dd></div>
+      <div><dt>무엇을</dt><dd>노션 복제 링크 + 가이드 PDF 8p + 샘플 12행. DB 2개(사이트: 플랫폼·주제·발행 목표·제휴 블록 / 주간 점검 6축: 라이브 응답·발행 수·링크·구조 결함·산출물 신선도·색인 제출, 수익 기록 칸은 빈 칸), '2주째 멈춤'·'깨진 링크 있음' 보기, 월간 집계, 매주 10분 점검표.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1.2만원</td><td class="num">1일</td><td class="num">0회</td><td>노션 복제 링크(DB 2개, 보기 7개, 점검 추가 버튼), 대시보드 1쪽, 샘플 사이트 12행·점검 15행, 가이드 PDF, CSV 2개·대시보드 md·설계서</td></tr><tr><th>DELUXE</th><td class="num">2.2만원</td><td class="num">1일</td><td class="num">0회</td><td>STANDARD + 월간 집계 보기, 사이트 DB 월간 칸 3개(이번 달 발행·지난달 발행·이번 달 정지 주), 점검 화면 녹화 영상 1편</td></tr><tr><th>PREMIUM</th><td class="num">3.9만원</td><td class="num">3일</td><td class="num">1회</td><td>DELUXE + 구매자 사이트 목록 입력(12개까지), 사이트별 홈·sitemap 1회 확인 결과를 첫 점검 행 2칸(라이브 응답·사이트맵 열림)에 기록. 작업일은 사이트 목록 수령일부터</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> sitemgr 에이전트의 여섯 축과 fleet 12개 사이트 운영 구조를 수동 기록용으로 옮긴 것.</p>
+      <p class="svc-next">다음 단계 · 08 다운·깨진 링크 감시 자동화, 12 홈페이지 색인 점검</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s5" data-cat="리서치대행">
+    <div class="svc-top">
+      <span class="svc-no">05</span>
+      <span class="chip chip-research">리서치대행</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">2.9만원부터</span>
+    </div>
+    <h3>블로그 키워드 조사, 후보 50개를 5등급 판정표로 2일 안에 드립니다</h3>
+    <p class="svc-hook">월 검색량 100~5,000 구간에서 후보 50개를 골라 네이버 첫 화면을 세어 봅니다. 행마다 등급과 근거 숫자, 조회일을 적은 판정표로 드립니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>주제는 정했는데(이사·반려동물·가전·여행 등 비YMYL) 어떤 키워드부터 쓸지 모르는 블로그 운영자·소상공인</dd></div>
+      <div><dt>무엇을</dt><dd>구글시트 50행(월 검색량 PC/모바일, 경쟁도, 상위 10 제목 중 질의어 직접 겨냥 글 수, 5등급, 등급별 행동) + PDF 2~3p(먼저 쓸 10개와 이유) + 조회 화면 캡처. 네이버 검색광고·자동완성·검색 결과 공개 정보만, 조회 시점 명시. 자료 수령일 기준 2영업일, 수정 1회(등급 재판정 범위). 개인회생·대출·건강·의료 주제 접수 안 함, 순위·방문자 보장 없음.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">2.9만원</td><td class="num">2일</td><td class="num">1회</td><td>판정표 50행(구글시트 사본+CSV, 21열), 먼저 쓸 키워드 10개와 이유, 요약 보고서 PDF 2~3쪽, 조회 화면 캡처 11장, 노션 병합용 CSV</td></tr><tr><th>DELUXE</th><td class="num">6.9만원</td><td class="num">3일</td><td class="num">1회</td><td>판정표 150행, 먼저 쓸 키워드 30개와 이유, 요약 보고서 PDF 4~5쪽, 캡처 31장, 제목 후보 90개(상위 30개×3), 노션 병합용 CSV</td></tr><tr><th>PREMIUM</th><td class="num">13.9만원</td><td class="num">5일</td><td class="num">2회</td><td>판정표 300행, 먼저 쓸 키워드 60개와 이유, 요약 보고서 PDF 6~8쪽, 캡처 61장, 제목 후보 90개, 12주×주 2편 발행 순서표 24칸, 노션 병합용 CSV</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> goldkey 에이전트가 네이버 검색광고 API로 매일 키워드를 발굴·판정하는 절차가 그대로 조사 프로세스.</p>
+      <p class="svc-next">다음 단계 · 03 키워드 노션, 07 색인 기록 자동화, 11 집수리 키워드 조사</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s6" data-cat="리서치대행">
+    <div class="svc-top">
+      <span class="svc-no">06</span>
+      <span class="chip chip-research">리서치대행</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">3.9만원부터</span>
+    </div>
+    <h3>블로그 제휴 프로그램 조사, 주제 1개 제휴망·조건 30행 표</h3>
+    <p class="svc-hook">쿠팡파트너스 말고 내 주제에 붙는 제휴가 몇 개인지, 조건까지 30행 표로 드립니다. 공개 화면에서 확인한 단가·허용 채널·출처 링크와 조회일을 칸마다 적습니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>이사·반려동물·가전·여행처럼 주제가 정해진 블로그를 3개월 이상 운영했고 쿠팡파트너스 외 제휴를 붙이고 싶은 운영자</dd></div>
+      <div><dt>무엇을</dt><dd>xlsx 30행 이상(제휴망, 광고주/상품, 보수 형태, 승인 요건, 링크 형식·딥링크 가능 여부, 주제 적합도) + PDF 3p(먼저 신청할 5개, 글당 링크 상한 3개·링크당 700자 적용 메모, 출처 링크 전수). 공개 조건만, 조회 시점 명시. 자료 수령일 기준 3영업일. 건강·금융 주제 접수 안 함, 수익 보장 없음.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">3.9만원</td><td class="num">3일</td><td class="num">1회</td><td>주제 1개 xlsx 30행 이상(20열, 출처·제외 시트), 보고서 PDF 3쪽(가입 순서 5곳, 글당 링크 상한 메모, 출처 전수)</td></tr><tr><th>DELUXE</th><td class="num">7.9만원</td><td class="num">4일</td><td class="num">2회</td><td>주제 2개 각 30행 또는 주제 1개 60행, 보고서 PDF 4쪽 + 글 유형별 링크 배치 예시 5건</td></tr><tr><th>PREMIUM</th><td class="num">14.9만원</td><td class="num">6일</td><td class="num">2회</td><td>DELUXE + 기존 글 10편 제휴 배치 검토표(글마다 현재 링크 수, 본문 길이, 상한 초과 여부, 넣을 자리 제안), 보고서 PDF 5쪽</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> fleet/profiles의 affiliate 블록(숨고 LinkPrice 딥링크·오늘의집 Tenping·쿠팡파트너스)과 affkey·linkmgr 에이전트, 네이버 여행 커넥트 운영 경험.</p>
+      <p class="svc-next">다음 단계 · 05 키워드 조사, 01 자동 발행 설계 전자책</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s7" data-cat="업무자동화">
+    <div class="svc-top">
+      <span class="svc-no">07</span>
+      <span class="chip chip-automation">업무자동화</span>
+      <span class="chip chip-step-mid">중간</span>
+      <span class="svc-price">9.9만원부터</span>
+    </div>
+    <h3>검색 색인 기록 자동화, 사이트 1~5개 색인·노출을 매일 구글시트에 쌓아 드립니다</h3>
+    <p class="svc-hook">사이트 1~5개의 노출·클릭·색인 상태가 매일 03:00 KST 구글시트에 한 줄씩 쌓입니다. DELUXE부터는 월요일 주간요약 탭 한 장에서 전주 대비 증감과 새 미색인 URL 수를 봅니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>블로그·사이트 2~5개를 돌리며 서치콘솔을 사이트마다 로그인해 보다가 결국 안 보게 된 N잡러·담당자</dd></div>
+      <div><dt>무엇을</dt><dd>GitHub Actions 크론(매일 03:00 KST) → Google Search Console API(색인·노출·클릭·평균 순위)와 네이버 검색광고 API(월 검색량) → 구글시트 사이트별 탭 + 주간 요약 탭(전주 대비 증감, 미색인 신규 URL). 구매자 본인 자격증명 사용, 발급 안내 영상 포함, 스크래핑 없음. 기산점은 자격증명 수령일, 작업 3영업일, 7일 오류 무상. 부대비용은 GitHub 무료 범위 안내.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">9.9만원</td><td class="num">3일</td><td class="num">1회</td><td>사이트 1개. 일별 탭(노출·클릭·CTR·평균 순위·색인 수 등 12열), 미색인 탭, 매일 03:00 KST 예약 실행, 자격증명 발급 안내 영상·문서, 인수 후 7일 오류 무상 수정. 작업일은 자격증명 수령일부터</td></tr><tr><th>DELUXE</th><td class="num">19.9만원</td><td class="num">5일</td><td class="num">2회</td><td>사이트 5개. STANDARD 구성 + 주간요약 탭(전주 대비 증감, 노출 줄어든 검색어 3개, 새 미색인 수), 새 미색인 URL GitHub 이슈 알림 메일, 인수 후 7일 오류 무상 수정</td></tr><tr><th>PREMIUM</th><td class="num">39만원</td><td class="num">7일</td><td class="num">3회</td><td>사이트 5개. DELUXE 구성 + 키워드 100개 월간 검색량 탭(네이버 검색광고 API, 매월 1일), 새 URL IndexNow·서치콘솔 사이트맵 제출, 인수 후 30일 유지(실패 원인 확인·수정)</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> rankcheck·autoindex 에이전트와 12개 사이트 롤업 상태판(fleet-report)을 실제 운영, 사이트별 크론 시간 분산 경험.</p>
+      <p class="svc-next">다음 단계 · 08 감시 자동화, 12 색인 점검, 월 유지보수</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s8" data-cat="업무자동화">
+    <div class="svc-top">
+      <span class="svc-no">08</span>
+      <span class="chip chip-automation">업무자동화</span>
+      <span class="chip chip-step-high">고가</span>
+      <span class="svc-price">19만원부터</span>
+    </div>
+    <h3>홈페이지 다운 감시 자동화, 사이트 1~12개 서버 없이 매일 점검</h3>
+    <p class="svc-hook">매일 06:40 KST부터 사이트를 점검해 결과를 GitHub 이슈 한 장에 갱신합니다. 어제와 달라진 것이 있는 날만 텔레그램으로 알려 드립니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>홈페이지·블로그를 1개 이상 운영하며 다운·깨진 링크를 고객 전화로 아는 소상공인·1인 운영자, 사이트 여러 개를 맡은 소규모 웹 에이전시</dd></div>
+      <div><dt>무엇을</dt><dd>구매자 GitHub 저장소에 Actions 크론(매일 1회) 납품: 홈 200 응답+본문 확인, 최근 글 URL, sitemap.xml·robots.txt·IndexNow 키파일 응답, 깨진 링크 점검(HEAD 1회로 판정하지 않고 403·429·401은 '확인 실패'로 구분), 결과를 이슈 1장에 갱신, 변화 있을 때만 텔레그램 알림, 킬스위치 변수, 휴대폰 수동 실행법 문서. 색인 제출은 IndexNow·사이트맵만(구글 Indexing API 미사용). 설치 문서 PDF, 30일 오류 무상. 자료 수령일 기준 5영업일(STANDARD).</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">19만원</td><td class="num">5일</td><td class="num">1회</td><td>사이트 1개. 홈 응답·본문 글자 수·지정 문구, robots.txt 응답·전체 차단 감지, sitemap 응답·URL 수, 최근 글 3개 응답, '사이트 점검 상태' 이슈 매일 갱신, 변화 있는 날만 텔레그램 알림, 킬스위치 변수, 휴대폰 수동 실행 문서, 설치 문서 PDF, 인수 후 7일 오류 무상 수정. 작업일은 저장소 초대 수락과 사이트 목록을 받은 날부터 셈</td></tr><tr><th>DELUXE</th><td class="num">45만원</td><td class="num">10일</td><td class="num">2회</td><td>사이트 5개. STANDARD 구성 + 깨진 링크 점검(사이트당 홈과 최근 글 20페이지, 하루 300개, 넘는 몫은 다음 날 이어서, '깨짐'과 '확인 실패' 구분), IndexNow 키파일 응답 점검, 새 URL IndexNow 제출, 인수 후 7일 오류 무상 수정</td></tr><tr><th>PREMIUM</th><td class="num">89만원</td><td class="num">14일</td><td class="num">3회</td><td>사이트 12개까지. DELUXE 구성 + 매월 1일 월 리포트 이슈(사이트별 홈 정상·이상 일수, 평균 응답 시간, 문제 있던 날 수, 깨진 링크 최대치), 인수 후 30일 유지보수(실패 원인 확인·수정)</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> sitemgr·verify-live·linkfix가 함대 12개를 매일 점검하고 이슈 한 장을 갱신하는 방식을 그대로 이식. 배포 38회 연속 성공.</p>
+      <p class="svc-next">다음 단계 · 12 홈페이지 색인 점검, 07 색인 기록, 월 유지보수</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s9" data-cat="전자책">
+    <div class="svc-top">
+      <span class="svc-no">09</span>
+      <span class="chip chip-ebook">전자책</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1.5만원부터</span>
+    </div>
+    <h3>지역 키워드 사이트 설계 전자책, 1,479장 중 본문 6장이던 재설계 기록</h3>
+    <p class="svc-hook">지역 페이지 1,479건 중 본문이 있던 건 6건이었습니다. 비었던 이유와 다시 세운 2단 구조를 운영 기록 그대로 PDF로 드립니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>집수리·인테리어·이사·청소 같은 지역 서비스업 홈페이지를 만들거나 분양하려는 1인 제작자, 지역 페이지를 손으로 만들다 지친 소상공인</dd></div>
+      <div><dt>무엇을</dt><dd>PDF 50~60p. 키워드 그룹 한 줄이 페이지가 되는 2단 구조(키워드 자산은 지역명 금지, 지역 프로필은 공개 주거 사실만), URL 규칙, 같은 입력이면 같은 결과 원칙, 재료 없는 조합은 HOLD로 색인 제외, CT1~CT6·M01~M28 검증 요약, 옛 주소 301 양식, 실사 사진 원칙. 2026-09-03 기준 LANDING 1,479건 중 본문 6건이던 원인과 재설계 과정. 순위 보장 없음.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1.5만원</td><td class="num">1일</td><td class="num">0회</td><td>PDF 전자책 1권(10개 장+부록, 목표 50~60쪽, 최종 {{전자책_최종_쪽수}}쪽)</td></tr><tr><th>DELUXE</th><td class="num">2.5만원</td><td class="num">1일</td><td class="num">0회</td><td>PDF + 키워드 그룹 md 양식 + 지역 프로필 구글시트 양식(10열) + 공개 전 검증 체크리스트 xlsx(20문항)</td></tr><tr><th>PREMIUM</th><td class="num">4.5만원</td><td class="num">3일</td><td class="num">1회</td><td>DELUXE 전부 + 키워드 10개 × 지역 5곳, 50개 조합 구조표(주소안·별칭·주거 유형·공개/HOLD 의견)를 판매자가 작성해 1회 전달. 기간은 자료 수령일부터 3일, 수정 1회는 보충 질문 답변</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 수리위키 실제 운영 기록. 키워드 그룹 원본 766줄(원본 키워드 586개·대분류 58개), 콘텐츠 모델 검증 스크립트, 배포 38회 연속 성공, 옛 URL 301 자동 처리, 집수리 키워드 선점 홈페이지 분양 경험.</p>
+      <p class="svc-next">다음 단계 · 11 집수리 키워드 조사, 14 지역 업체 홈페이지 제작</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s10" data-cat="노션템플릿">
+    <div class="svc-top">
+      <span class="svc-no">10</span>
+      <span class="chip chip-notion">노션템플릿</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1.9만원부터</span>
+    </div>
+    <h3>집수리 업체 노션 템플릿, 견적·현장 사진·AS를 한 보드에</h3>
+    <p class="svc-hook">작년 그 집 문틀 사진, 주소 대신 지역과 공종으로 찾습니다. 견적 미응답·이번 주 현장·AS 예정을 월요일 보드 한 장에서 봅니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>누수·설비·방수·도배 등 1~3인 집수리 업체 사장으로 견적은 카톡, 현장 일정은 머릿속, AS 재방문을 자주 놓치는 사람</dd></div>
+      <div><dt>무엇을</dt><dd>노션 복제 링크 + 가이드 PDF 8p + 샘플 데이터. DB 4개(고객·견적·현장 사진 전/후 갤러리·AS) 연결, 공종 DB는 수리위키 대분류 58개로 채움, 지역별 시공 건수 보기, 휴대폰 입력용 간단 보기, 월요일 보기(이번 주 현장·견적 미응답·AS 예정). 고객 주소·사진 보관 시 개인정보 안내, 은행·카드 연동 없음 명시, 무료 플랜 호환 범위 명시.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1.9만원</td><td class="num">1일</td><td class="num">0회</td><td>노션 복제 링크(DB 5개, 보기 18개, 버튼 4개, 빠른 접수 템플릿), 월요일 업무 보드 1쪽, 공종 53행(수리위키 50 + 예시 3), 샘플 데이터(고객 10·견적 13·사진 12·AS 8), 가이드 PDF {{가이드_PDF_최종_쪽수}}쪽, CSV 5개·대시보드 md·설계서. 작업일은 결제일부터</td></tr><tr><th>DELUXE</th><td class="num">2.9만원</td><td class="num">1일</td><td class="num">0회</td><td>STANDARD + 출력용 견적서 템플릿, 공종별 체크리스트 10종(공통 3 + 계열 7). 작업일은 결제일부터</td></tr><tr><th>PREMIUM</th><td class="num">4.9만원</td><td class="num">3일</td><td class="num">1회</td><td>DELUXE + 구매자 공종 30개·현장 지역 20개까지 입력, 우리 업체 공종 표시, 기본 AS 개월 입력(빠른 접수·견적 추가 버튼), 샘플 데이터 삭제, 견적서 상호 입력. 작업일은 공종·지역 목록 수령일부터, 수정 1회는 입력한 공종·지역 범위</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 수리위키 키워드 그룹(대분류 58개)이 공종 체계의 원본이고, 집수리 업체 홈페이지 제작·분양 경험으로 사장들이 받는 문의를 앎.</p>
+      <p class="svc-next">다음 단계 · 11 집수리 키워드 조사, 14 지역 업체 홈페이지 제작</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s11" data-cat="리서치대행">
+    <div class="svc-top">
+      <span class="svc-no">11</span>
+      <span class="chip chip-research">리서치대행</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">4.9만원부터</span>
+    </div>
+    <h3>집수리 키워드 조사, 시군 1곳×공종 20개 월 검색량 표를 3일에 드립니다</h3>
+    <p class="svc-hook">우리 시군에서 '방수공사'를 한 달에 몇 명이 찾는지, 공종 20개를 100행 표로 드립니다. 행마다 검색량, 지역 업체 페이지 수, 등급, 조회일을 적습니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>시·군 1곳을 권역으로 하는 집수리·설비·방수·인테리어 업체 사장, 또는 그 업체 홈페이지를 만드는 제작자</dd></div>
+      <div><dt>무엇을</dt><dd>xlsx 1장(공종 20개×지역 표기 변형 포함 키워드 100행 이상: 월 검색량 PC/모바일, 경쟁 정도, 상위 10 결과 중 지역 업체 글 수와 결과 유형, 5등급 판정, 권장 행동) + PDF 6~8p(우선 공종 5개, 페이지를 만들 순서 10개, 제목 예시, 출처 링크 전수). 네이버 검색광고 키워드도구·자동완성 공개 수치만, 업체 전화번호 등 개인정보 수집 없음. 자료 수령일 기준 3영업일, 수정 1회(지역 1곳 교체 범위). 순위·방문자 보장 없음, AI 초안+사람 검수 명시.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">4.9만원</td><td class="num">3일</td><td class="num">1회</td><td>시군 1곳 × 공종 20개 판정표 100행 이상(엑셀+CSV, 25열), 만들 순서와 제목 예시 10개, 요약 보고서 PDF 6~8쪽, 조회 화면 캡처 11장. 작업일은 시군·공종·홈페이지 유무 답을 받은 날부터 영업일로 셉니다</td></tr><tr><th>DELUXE</th><td class="num">9.9만원</td><td class="num">5일</td><td class="num">1회</td><td>시군 3곳(300행) 또는 기준 1곳 + 인접 4곳(180행) 판정표, 만들 순서와 제목 예시 20개, 보고서 PDF 10~12쪽, 지역 비교 매트릭스(공종 20 × 지역 3~5), 경쟁 업체 제목 패턴 표 20행, 캡처 21장</td></tr><tr><th>PREMIUM</th><td class="num">19만원</td><td class="num">7일</td><td class="num">2회</td><td>DELUXE 전체, 만들 순서와 제목 예시 30개, 페이지 구조 제안서 PDF 10쪽(허브·지역 페이지 목록, 주소 slug 초안, 합칠 키워드), 캡처 31장</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> goldkey 판정 절차와 수리위키 keyword-map(지역 표기→slug 매핑)이 조사 틀. 약한 주제어 실측(커튼 83건 중 72건 쇼핑 질의)으로 오탐을 거름. 천안 동남구 지역 사이트 운영.</p>
+      <p class="svc-next">다음 단계 · 13 경쟁 사이트 분석, 14 지역 업체 홈페이지 제작, 10 집수리 업체 노션</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s12" data-cat="리서치대행">
+    <div class="svc-top">
+      <span class="svc-no">12</span>
+      <span class="chip chip-research">리서치대행</span>
+      <span class="chip chip-step-mid">중간</span>
+      <span class="svc-price">5.9만원부터</span>
+    </div>
+    <h3>홈페이지 색인 점검, 200페이지 깨진 링크·미색인·중복 제목 표</h3>
+    <p class="svc-hook">200페이지까지 상태 코드·색인·제목 중복·깨진 링크를 페이지별 31열 표로 정리해 드립니다. 403·429는 깨진 링크로 세지 않고 '확인 실패'로 따로 적습니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>2~3년 전에 만든 홈페이지가 검색에 안 나오는 학원·공방·지역 업체 사장, 또는 사이트를 넘겨받은 담당 직원, 글 100편 이상 쌓인 블로그 운영자</dd></div>
+      <div><dt>무엇을</dt><dd>xlsx 1장(URL별 HTTP 상태, 판정[정상/깨짐/확인 실패(403·429·401·무응답)], 색인 여부, 제목·설명 길이·중복, 내부 링크 수, 깨진 링크 목적지, canonical, 고립 글) + PDF 5p(수정 우선순위 10건, 301 매핑 초안, 점검 일시·출처). 색인 판정은 site: 검색 또는 구매자가 준 서치콘솔 읽기 권한 기준(등록·승인 대행 아님). 구매자 소유 사이트만, robots 준수. 자료 수령일 기준 3영업일, 재점검 1회. 순위 보장 없음.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">5.9만원</td><td class="num">3일</td><td class="num">1회</td><td>200페이지 이하. 점검표 31열(상태 코드·리다이렉트·canonical·제목/설명 길이와 중복·h1·본문 글자 수·내부 링크 수·고립·깨진 링크·색인), 깨진 링크 시트(출발 페이지·링크 문구), 중복 제목·설명 묶음, 301 매핑 초안, PDF 5쪽(수정 우선순위 최대 10건), 납품 후 14일 안 지정 URL 20개 재확인 1회</td></tr><tr><th>DELUXE</th><td class="num">11.9만원</td><td class="num">5일</td><td class="num">2회</td><td>500페이지 이하. STANDARD 구성 + robots.txt·sitemap.xml·IndexNow 키파일 응답 점검, 옛 주소 목록을 넣은 301 매핑표 완성본, PDF 6쪽</td></tr><tr><th>PREMIUM</th><td class="num">24.9만원</td><td class="num">7일</td><td class="num">3회</td><td>1,000페이지 이하. DELUXE 구성 + 구매자가 수정을 적용한 뒤 전 범위 재점검 1회와 전후 비교 시트(납품 후 30일 안 요청), PDF 7쪽</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> linkfix(크롤→결함 분류→수정, 403·429는 확인 실패)·rankcheck·autoindex가 12개 사이트에서 매일 돌고, 수리위키 옛 URL 301 자동 처리(build-redirects.mjs) 경험.</p>
+      <p class="svc-next">다음 단계 · 07 색인 기록 자동화, 08 감시 자동화, 14 지역 업체 홈페이지 리뉴얼, 20 랜딩페이지</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s13" data-cat="리서치대행">
+    <div class="svc-top">
+      <span class="svc-no">13</span>
+      <span class="chip chip-research">리서치대행</span>
+      <span class="chip chip-step-mid">중간</span>
+      <span class="svc-price">9.9만원부터</span>
+    </div>
+    <h3>경쟁 사이트 분석, 상위 5곳 구조를 20항목 표와 출처 링크로 드립니다</h3>
+    <p class="svc-hook">검색 상위 5곳의 메뉴, 페이지 수, 글당 링크, 사진, 광고를 20항목 표로 셉니다. 모든 칸에 출처 주소와 조회 시각을 적고, 확인 못 한 칸은 '미확인'으로 둡니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>홈페이지 리뉴얼이나 새 사이트 기획 전에 경쟁사 구조를 알고 싶은 소상공인·1인 운영자·콘텐츠 담당자</dd></div>
+      <div><dt>무엇을</dt><dd>PDF 10p + 구글시트(사이트 5곳×20항목: URL 구조, 메뉴·허브 구성, 카테고리 수, sitemap 기준 페이지 수, 최근 30일 발행 수, 샘플 20편 글당 내부 링크·외부 출처 수, 제목 길이·패턴, 광고·제휴 배치, 허브/지역/시리즈 구조, 실사 사진 여부, sitemap 유무) + 출처 링크 50개 이상과 원문 캡처. 공개 정보만, 자료가 없는 칸은 '미확인', 임의 수치를 만들지 않음. 자료 수령일 기준 5영업일, 수정 1회(항목 해석 범위, 사이트 추가는 별도).</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">9.9만원</td><td class="num">5일</td><td class="num">1회</td><td>사이트 5곳, 20항목표 100행, 글 측정표 사이트당 20편(최대 100행), 출처 링크 50개 이상, 화면 캡처 10장, PDF 보고서 10쪽</td></tr><tr><th>DELUXE</th><td class="num">19만원</td><td class="num">7일</td><td class="num">2회</td><td>사이트 10곳, 20항목표 200행, 글 측정표 최대 200행, 출처 링크 100개 이상, 캡처 20장, PDF 14쪽, 내 사이트 격차표(20항목 × 1곳)</td></tr><tr><th>PREMIUM</th><td class="num">29만원</td><td class="num">9일</td><td class="num">2회</td><td>DELUXE 전부 + 구조 개선안(메뉴·허브·URL 초안, 지울 주소의 301 대상) + 90일 발행 순서 초안(주차별 30행 안팎), PDF 20쪽</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> rankcheck가 상위 10개 제목 분석을 매일 수행하고, linkmgr·linkfix·sitemgr로 12개 사이트 구조를 관리하며 수리위키 URL 구조를 설계·보존한 경험.</p>
+      <p class="svc-next">다음 단계 · 14 지역 업체 홈페이지 제작, 20 랜딩페이지, 05 키워드 조사</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s14" data-cat="소개페이지·웹">
+    <div class="svc-top">
+      <span class="svc-no">14</span>
+      <span class="chip chip-web">소개페이지·웹</span>
+      <span class="chip chip-step-high">고가</span>
+      <span class="svc-price">49만원부터</span>
+    </div>
+    <h3>지역 업체 홈페이지 제작, 서비스×지역 페이지를 검사 통과분만 15~200장 만듭니다</h3>
+    <p class="svc-hook">'OO동 욕실 누수 수리'로 찾는 손님이 닿을 서비스×지역 페이지를 만들어 드립니다. 재료(지역 문장·현장 실사)가 있는 조합만 발행하고, 없는 조합은 색인에서 뺍니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>집수리·설비·이사·청소 등 여러 동네에서 검색되길 원하지만 지역 페이지를 손으로 만들 수 없는 지역 서비스 업체 사장</dd></div>
+      <div><dt>무엇을</dt><dd>Next.js 정적 사이트 + Cloudflare 배포 + GitHub Actions 자동 빌드. 서비스 허브 + 서비스×지역 조합 페이지, 재료(지역 문장·업체 실사)가 있는 조합만 발행하고 없는 조합은 HOLD로 색인 제외, 콘텐츠 검사 스크립트로 빈 페이지 배포 차단, 지역 프로필은 공개 주거 사실만, 사진은 그 작업의 실사만(위치정보 제거, 스톡 금지, 없으면 비움), sitemap·robots·301, 문의 폼, 운영 문서(키워드 파일 한 줄 추가로 페이지 추가). 최소 발행 수 명시: STANDARD 15장 중 최소 10장, 미달분은 사전 협의 후 조합 교체. 자료 수령일 기준 작업일, 순위·방문자 보장 없음.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">49만원</td><td class="num">14일</td><td class="num">1회</td><td>서비스 허브 5개, 출장 지역 3곳, 서비스×지역 페이지 최대 15장·최소 10장 발행, 홈·업체 소개, 발행 전 검사 스크립트·HOLD 규칙, 실사 40장 위치 정보 제거, sitemap·robots, 휴대폰 전화 버튼, GitHub Actions 매일 빌드, Cloudflare 배포, 운영 문서</td></tr><tr><th>DELUXE</th><td class="num">90만원</td><td class="num">21일</td><td class="num">2회</td><td>서비스 허브 10개, 출장 지역 5곳, 서비스×지역 페이지 최대 50장·최소 30장 발행, STANDARD 전 항목, 실사 100장 정리, 문의 폼(구매자 이메일 접수), 기존 주소 301 연결 100개</td></tr><tr><th>PREMIUM</th><td class="num">150만원</td><td class="num">30일</td><td class="num">4회</td><td>서비스 허브 20개, 출장 지역 10곳, 서비스×지역 페이지 최대 200장·최소 100장 발행(자료 수령 후 7일 안에 목록 확정, 확정일부터 30일), DELUXE 전 항목, 실사 300장 정리, 301 연결 300개, 납품 후 3개월 유지(월 키워드 10줄)</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 수리위키(키워드×지역 자동 생성, CT1~CT6·M01~M28 검증, HOLD 규칙, 실사만, Cloudflare·GitHub Actions 배포 38회 연속 성공, 옛 URL 301)와 집수리 키워드 선점 홈페이지 제작·분양 경험.</p>
+      <p class="svc-next">다음 단계 · 18 문의 알림 자동화, 07 색인 기록, 월 유지보수 50,000</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s15" data-cat="전자책">
+    <div class="svc-top">
+      <span class="svc-no">15</span>
+      <span class="chip chip-ebook">전자책</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1.5만원부터</span>
+    </div>
+    <h3>스레드 예약 발행 전자책, 구글시트 검수 11열과 하루 운영 순서</h3>
+    <p class="svc-hook">스레드 매일 올리기가 3일째에 끊긴다면 시트 한 장과 예약 간격부터 정하십시오. 초안 → 승인 → 예약 → 게시 → 기록 순서를 운영 설정 그대로 PDF로 드립니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>스레드로 블로그·스토어·상담 유입을 만들려는 1인 마케터·소상공인 중 3일 이상 연속 발행이 안 되는 사람</dd></div>
+      <div><dt>무엇을</dt><dd>PDF 50~60p. 초안→검수 시트→승인→예약→게시→결과 기록 흐름, 시트 11열 양식, 하루 상한(일반 8·유입 4, 링크는 3편 중 1편), 게시 시간대 07:00~24:00와 간격 설정, 7일 내 주제·첫 문장 중복 금지, 이미지 원칙(전체 40%, 실사, 얼굴 정면 금지, 글자 없음), 60일 토큰 갱신, 하지 않는 것(댓글 자동응답·팔로우·좋아요 자동화), 수동 게시로 시작하는 축소판. 공식 API·플랫폼 약관 준수 전제. AI 초안+사람 검수 사실 명시.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1.5만원</td><td class="num">1일</td><td class="num">0회</td><td>PDF 전자책 1권(본문 0~10장·부록, 목표 50~60쪽, 최종 {{전자책_최종_쪽수}}쪽)</td></tr><tr><th>DELUXE</th><td class="num">2.5만원</td><td class="num">1일</td><td class="num">0회</td><td>PDF + 검수 시트 양식(구글시트, A~K 11열·상태 드롭다운 6개·L열 미리보기 수식) + 30일 글감 계획표 xlsx(30행)</td></tr><tr><th>PREMIUM</th><td class="num">4.5만원</td><td class="num">3일</td><td class="num">1회</td><td>DELUXE 전부 + 구매자 검수 시트 7일분(최대 84행 xlsx) 점검 의견 메시지 1회, 시트 수령일부터 3일, 제출 기한 결제일로부터 30일</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 에이전트 초안→구글시트 검수→Cloudflare Worker 예약 게시(33→72→69분)→결과 기록 파이프라인과 인스타 3패턴 봇을 실제 운영(config/threads-1.yml, worker/).</p>
+      <p class="svc-next">다음 단계 · 16 SNS 검수 노션, 19 스레드 예약 발행 세팅, 01 자동 발행 설계 전자책</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s16" data-cat="노션템플릿">
+    <div class="svc-top">
+      <span class="svc-no">16</span>
+      <span class="chip chip-notion">노션템플릿</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1만원부터</span>
+    </div>
+    <h3>SNS 게시 검수 노션 템플릿, 스레드·인스타 초안을 승인·보류 4단계로 관리합니다</h3>
+    <p class="svc-hook">초안을 승인·보류하면 그날 글 수와 링크 수가 수식으로 세어집니다. 7일 안 같은 주제, 걸러야 할 표현은 올리기 전에 경고로 뜹니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>스레드·인스타·당근 비즈프로필을 직접 올리는 카페·미용실·학원 사장과 1인 마케터로, 직원이나 AI가 쓴 초안을 올리기 전에 한 번 봐야 하는 사람</dd></div>
+      <div><dt>무엇을</dt><dd>노션 복제 링크 + 가이드 PDF 8p + 샘플 12편. 칸반(초안→검수→승인→예약→게시/실패), 속성(채널·주제·후킹·본문·링크·이미지·예약시각·결과·메모), 링크 비율·이미지 비율·하루 상한 카운터 수식, 7일 내 주제·첫 줄 중복 경고, 금지 표현 체크박스(진단·치료 표현, 특정인 비난, 불안 조장, 의료·투자 조언, 단정 예언), 이미지 규격 메모. 자동 게시 기능 없음 명시.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1만원</td><td class="num">1일</td><td class="num">0회</td><td>노션 복제 링크(DB 3개, 원본 DB 보기 12개, 버튼 5개, 초안 양식 1개), 스레드 채널 1행, 대시보드 1쪽, 샘플 스레드 12편, 표현 사전 16행, 가이드 PDF, CSV 3개·대시보드 md·설계서</td></tr><tr><th>DELUXE</th><td class="num">2만원</td><td class="num">1일</td><td class="num">0회</td><td>STANDARD + 인스타 피드·릴스·스토리 채널 3행, 인스타 보드·규격표 보기(원본 DB 보기 14개, 버튼 6개), 인스타 샘플 3편, 화면 녹화 영상 가이드 {{영상_가이드_분량}}분</td></tr><tr><th>PREMIUM</th><td class="num">3.5만원</td><td class="num">3일</td><td class="num">1회</td><td>DELUXE + 업종 표현 30개까지 작성(분류·왜 걸리나·바꿔 쓸 말, 법률 검토 아님), 채널 하루 상한·게시 시간대를 보내 주신 값으로 입력. 작업일은 업종 자료 수령일부터</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 스레드 검수 시트 11칸과 하루 상한·링크 3편 중 1편·이미지 40% 원칙, 금지 목록이 실제 운영 규칙. 인스타 3패턴 예약 운영.</p>
+      <p class="svc-next">다음 단계 · 19 스레드 예약 발행 세팅, 15 스레드 전자책</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s17" data-cat="노션템플릿">
+    <div class="svc-top">
+      <span class="svc-no">17</span>
+      <span class="chip chip-notion">노션템플릿</span>
+      <span class="chip chip-step-entry">진입</span>
+      <span class="svc-price">1.2만원부터</span>
+    </div>
+    <h3>크몽 판매자 노션 템플릿, 문의·작업일·수정 횟수를 4단계 보드로 관리합니다</h3>
+    <p class="svc-hook">답하지 않은 문의는 몇 시간째인지 표에 남고, 마감일은 자료 수령일부터 센 날짜로 뜹니다. 남은 수정 횟수와 크몽 주문 화면 마감일과의 차이도 같은 보드에서 봅니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>크몽에서 디자인·웹·문서 용역을 1~3개 파는 1인 판매자 중 월 문의 5건 이상이고 작업일 기산점과 수정 횟수를 머리로 세는 사람</dd></div>
+      <div><dt>무엇을</dt><dd>노션 복제 링크 + 가이드 PDF 8p + 샘플 데이터. DB 3개(문의: 문의→견적→작업→리뷰요청 4단계·패키지·옵션·첫 응답 시각 / 작업: 기산점=자료 수령일 자동 계산·마감 D-day·수정 잔여 카운터·구매확정 대기 일수 / 응대 문구: 가격·기간·수정·환불·자료 요청 답변 12개, 크몽 안에서만 소통한다는 문구 포함). 월요일 보기(이번 주 마감·미응답). 외부 연락처 칸 없음. 크몽 등급 조건(응답률 90%·작업일 준수 85%)은 2026-10 확인 기준으로 표기.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">1.2만원</td><td class="num">1일</td><td class="num">0회</td><td>노션 복제 링크(DB 3개, 보기 16개, 버튼 11개, 템플릿 페이지 2개, 대시보드 1쪽), 응대 문구 12개, 샘플 문의 13건·작업 8건, 가이드 PDF, CSV 3개·대시보드 md·설계서</td></tr><tr><th>DELUXE</th><td class="num">2.2만원</td><td class="num">1일</td><td class="num">0회</td><td>STANDARD + 응대 문구 12개 txt 파일(크몽 메시지에 붙여 넣는 형식), 화면 녹화 영상 가이드 {{영상_가이드_분량}}분</td></tr><tr><th>PREMIUM</th><td class="num">3.5만원</td><td class="num">3일</td><td class="num">1회</td><td>DELUXE + 구매자 서비스 3개 기준으로 응대 문구 12개의 빈칸을 채워 고쳐 넣기, 서비스·옵션 선택지와 대시보드 패키지 표 입력. 작업일은 서비스 자료 수령일부터, 수정은 전달 후 7일 안에 1회</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 크몽에서 랜딩페이지 제작을 판매 중이고 문의응대 플레이북·FAQ·가격패키지 문서 보유.</p>
+      <p class="svc-next">다음 단계 · 20 랜딩페이지(판매자 소개 페이지), 18 문의 알림 자동화</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s18" data-cat="업무자동화">
+    <div class="svc-top">
+      <span class="svc-no">18</span>
+      <span class="chip chip-automation">업무자동화</span>
+      <span class="chip chip-step-mid">중간</span>
+      <span class="svc-price">9.9만원부터</span>
+    </div>
+    <h3>홈페이지 문의 알림 자동화, 폼 접수를 구글시트·휴대폰으로 3일에 연결</h3>
+    <p class="svc-hook">홈페이지 문의가 들어오면 구글시트에 한 줄이 적히고 휴대폰이 바로 울립니다. 스팸은 Turnstile로 거르고, 월요일에는 지난주 건수와 첫 응답 시간이 집계돼 있습니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>홈페이지에 문의 폼은 있지만 접수 알림·기록이 없는 인테리어·이사·학원·물류 등 소상공인 1인 운영자</dd></div>
+      <div><dt>무엇을</dt><dd>기존 홈페이지 폼(또는 제공 HTML 폼) → Cloudflare Worker 수신(Turnstile 스팸 차단) → 구글시트 기록(접수시각·이름·연락처·내용·상태) → 텔레그램 또는 이메일 즉시 알림 → 매주 월요일 GitHub Actions가 건수·첫 응답 소요를 집계. 설치 문서 PDF + 영상, 30일 오류 무상. 자료 수령일 기준 3영업일. 개인정보는 구매자 시트에만 저장, 판매자 미보관, 폼 하단 처리방침 문구 초안 제공. 카카오 알림톡은 비즈니스 채널 선행 필요로 범위 외.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">9.9만원</td><td class="num">3일</td><td class="num">1회</td><td>사이트 1개·폼 1개. 기존 폼 연결 또는 HTML 폼 제공, Worker 수신(출처 확인·허니팟·길이 제한), Turnstile 스팸 차단, 구글시트 10열 기록, 텔레그램 또는 이메일 즉시 알림 1채널, 완료·실패 페이지 이동, 동의 문구 초안, 설치 문서 PDF·사용법 영상, 인수 후 7일 오류 무상 수정</td></tr><tr><th>DELUXE</th><td class="num">19만원</td><td class="num">5일</td><td class="num">2회</td><td>STANDARD 구성 + 상태 드롭다운 6단계와 첫응답시각 자동 기록, 매주 월요일 주간 집계(시트 탭·텔레그램 요약), 첫 응답 문구 3종 초안, 인수 후 7일 오류 무상 수정</td></tr><tr><th>PREMIUM</th><td class="num">29만원</td><td class="num">7일</td><td class="num">3회</td><td>사이트 2개(한 시트). DELUXE 구성 + 매월 1일 월 리포트 PDF 자동 생성·전송, 인수 후 30일 유지보수(실패 원인 확인·수정)</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> Cloudflare Worker·구글시트·GitHub Actions 조합을 이미 운영하고, 크몽 랜딩페이지 제작의 월 유지보수 옵션과 이어짐.</p>
+      <p class="svc-next">다음 단계 · 20 랜딩페이지, 14 지역 업체 홈페이지, 월 유지보수 50,000</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s19" data-cat="업무자동화">
+    <div class="svc-top">
+      <span class="svc-no">19</span>
+      <span class="chip chip-automation">업무자동화</span>
+      <span class="chip chip-step-high">고가</span>
+      <span class="svc-price">19만원부터</span>
+    </div>
+    <h3>스레드 예약 발행 세팅, 시트 승인 글만 33·72·69분 간격 게시</h3>
+    <p class="svc-hook">구글시트에서 승인만 누르면 정해 둔 간격으로 올라가고, 보류로 바꾸면 예약이 취소됩니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>스레드를 매일 손으로 올리는 1인 서비스업자·소상공인·마케터 중 예약 도구에 승인 단계가 없어 불안하거나 PC 없이 휴대폰으로만 관리하고 싶은 사람</dd></div>
+      <div><dt>무엇을</dt><dd>구매자 Cloudflare 계정에 Worker 배포(소스 포함), 구글시트 검수 양식 11열, 승인한 글만 게시·보류로 바꾸면 예약 취소, 게시 시간대·간격 설정표, 실행당 1개 게시, Threads 토큰 자동 갱신, 결과 시트 기록, Threads API 앱 연결 안내(토큰은 구매자 발급·보관, 계정 비밀번호 받지 않음). 설치 문서 PDF + 영상, 납품 후 30일 오류 무상. 기산점은 토큰 수령일. 부대비용: Cloudflare 무료 플랜 범위, LLM API는 PREMIUM부터 구매자 부담. 하지 않는 것: 댓글 자동응답, 팔로우·좋아요 자동화, 계정 대행.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">19만원</td><td class="num">7일</td><td class="num">1회</td><td>계정 1개 텍스트 글, 구글시트 검수 탭 11열(상태 6개), 승인 글만 예약·게시, 보류 시 예약 취소, 33·72·69분·07:00~24:00 설정표, 실행당 1개 게시, 토큰 매일 갱신, 결과 시트 기록, 중복 게시 방지, 킬스위치, 배포 워크플로, Threads 앱 연결 안내, 설치 문서 PDF+영상, 인수 후 30일 오류 무상 수정</td></tr><tr><th>DELUXE</th><td class="num">49만원</td><td class="num">10일</td><td class="num">2회</td><td>STANDARD 구성 + 이미지 게시(R2, 보류 시 이미지 삭제), 실패 시 텔레그램 알림, 하루 게시 상한, 링크 비율 규칙, 인수 후 30일 오류 무상 수정</td></tr><tr><th>PREMIUM</th><td class="num">89만원</td><td class="num">14일</td><td class="num">3회</td><td>DELUXE 구성 + 계정 2개 또는 초안 생성 연결(GitHub Actions, 택1), 금지 표현 규칙, 인수 후 30일 오류 무상 수정과 30일 유지보수(설정 변경 5건)</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 현재 운영 중인 Cloudflare Worker 스레드 예약 게시(5분 폴링, 33→72→69분 순환, 07:00~24:00 KST, 결과 시트 기록)와 구글시트 검수를 구매자 계정에 이식. 토큰 갱신·R2 이미지·보류 취소까지 구현돼 있음.</p>
+      <p class="svc-next">다음 단계 · 20 랜딩페이지, 18 문의 알림, 월 유지보수 50,000</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article>
+  <article class="svc" id="s20" data-cat="소개페이지·웹">
+    <div class="svc-top">
+      <span class="svc-no">20</span>
+      <span class="chip chip-web">소개페이지·웹</span>
+      <span class="chip chip-step-high">고가</span>
+      <span class="svc-price">15만원부터</span>
+    </div>
+    <h3>랜딩페이지 제작, 문의 폼·지도·FAQ가 든 반응형 1페이지를 3일에 만듭니다</h3>
+    <p class="svc-hook">문구가 정해지지 않았어도 됩니다. 질문지 한 장부터 시작합니다. 문의 폼·지도·FAQ가 든 휴대폰 우선 1페이지를 구매자 명의 Cloudflare에 올려 드립니다.</p>
+    <dl class="svc-meta">
+      <div><dt>누구에게</dt><dd>명함·블로그·인스타만 있는 소상공인과 1인 전문가 중 이번 주 안에 홈페이지 주소가 필요해진 사람, 새 서비스를 알릴 한 장짜리 페이지가 필요한 1인 사업자</dd></div>
+      <div><dt>무엇을</dt><dd>기존 서비스 그대로. 반응형 1페이지(소개·서비스·사진·문의 폼·지도·FAQ·하단 고지), Cloudflare 배포, 카피 준비 질문지 선제공(자료 수령일이 기산점), 기본 SEO 메타·사이트맵, 모바일 검증. 옵션: 초고속(표시가 30%·기간 절반), 섹션 3개 추가 80,000, 서브페이지 1개 120,000, 월 유지보수 50,000, 도메인 대행 30,000. 상세페이지에 질문지 선제공 문구 보강, 성과로 읽히는 부제는 쓰지 않음.</dd></div>
+    </dl>
+    <details>
+      <summary>구성과 가격 보기</summary>
+      <div class="tbl-wrap"><table class="tiers">
+    <thead><tr><th>구성</th><th>가격</th><th>작업일</th><th>수정</th><th>포함</th></tr></thead>
+    <tbody><tr><th>STANDARD</th><td class="num">15만원</td><td class="num">3일</td><td class="num">1회</td><td>섹션 9개, 질문지 답변 배치·문장 다듬기, 문의 폼 5칸(구매자 이메일 접수), 지도·오시는 길, FAQ 5문항, 사진 10장, 기본 검색 항목, Cloudflare 배포·도메인 연결, 휴대폰 3종 폭·PC 확인표, 납품 후 오류 수정 7일</td></tr><tr><th>DELUXE</th><td class="num">45만원</td><td class="num">7일</td><td class="num">2회</td><td>섹션 12개, 질문지로 문구 새로 작성·첫 화면 2안, 문의 폼 8칸까지, FAQ 8문항, 사진 20장, 업체 정보 구조화 데이터, 구매자 GA4 전화·폼 이벤트, Cloudflare 배포·도메인 연결, 확인표, 오류 수정 14일</td></tr><tr><th>PREMIUM</th><td class="num">90만원</td><td class="num">14일</td><td class="num">4회</td><td>섹션 15개, DELUXE 문구 방식 + 참고 페이지 3곳 섹션 순서 비교표로 구성 설계, 서브페이지 2장, 문의 폼 8칸까지, FAQ 12문항, 사진 40장, 구조화 데이터·GA4 이벤트, 배포·도메인 연결, 확인표, 오류 수정 30일(문구·사진 교체 2회 포함)</td></tr></tbody>
+  </table></div>
+      <p class="svc-why"><strong>이 가게가 하는 이유</strong> 크몽에서 이미 같은 구성으로 판매 중(DELUXE가 매출의 70% 목표). 문의응대 플레이북·FAQ·가격패키지 문서 보유.</p>
+      <p class="svc-next">다음 단계 · 18 문의 알림 자동화, 서브페이지 120,000, 월 유지보수 50,000, 14 지역 업체 홈페이지</p>
+    </details>
+    <a class="btn btn-sm" href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽에서 문의</a>
+  </article></div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="eyebrow">진행</div>
+      <h2>주문 뒤에 일어나는 일</h2>
+      <ol class="steps">
+  <li>
+    <div class="step-n">1</div>
+    <div><h3>크몽에서 문의</h3><p>원하는 서비스 페이지에서 메시지를 보내주세요. 업종과 지금 쓰는 도구 두 가지만 알려주시면 맞는 구성을 말씀드립니다.</p></div>
+  </li>
+  <li>
+    <div class="step-n">2</div>
+    <div><h3>자료 수령</h3><p>리스팅의 '구매 전 준비 자료'를 받으면 그날부터 작업일을 셉니다. 자료가 빠지면 시작하지 않고 바로 알려드립니다.</p></div>
+  </li>
+  <li>
+    <div class="step-n">3</div>
+    <div><h3>중간 확인</h3><p>조사는 표 첫 10행, 자동화는 테스트 실행 화면, 제작은 시안을 먼저 보여드립니다. 방향이 다르면 이 단계에서 고칩니다.</p></div>
+  </li>
+  <li>
+    <div class="step-n">4</div>
+    <div><h3>납품과 인수</h3><p>인수 기준을 같이 확인합니다. 자동화는 7일 동안 오류를 무상으로 고치고, 이후 유지보수는 옵션입니다.</p></div>
+  </li></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="eyebrow">질문</div>
+      <h2>자주 받는 질문</h2>
+      
+  <details class="faq">
+    <summary>수익이나 순위가 오르나요?</summary>
+    <p>보장하지 않습니다. 검색 순위와 수익은 플랫폼 정책, 경쟁, 운영 기간에 따라 달라집니다. 이 가게는 판단 기준, 조사 결과, 돌아가는 시스템을 드립니다.</p>
+  </details>
+  <details class="faq">
+    <summary>작업 기간은 언제부터 세나요?</summary>
+    <p>준비 자료를 모두 받은 날부터 셉니다. 리스팅마다 준비 자료 목록이 있습니다.</p>
+  </details>
+  <details class="faq">
+    <summary>자동화에 서버 비용이 드나요?</summary>
+    <p>GitHub Actions와 Cloudflare 무료 범위 안에서 설계합니다. 무료 범위를 넘을 수 있는 경우는 견적 단계에서 먼저 말씀드립니다. API 키와 계정은 구매자 본인 명의로 만듭니다.</p>
+  </details>
+  <details class="faq">
+    <summary>노션 무료 요금제에서도 되나요?</summary>
+    <p>템플릿마다 무료 플랜 호환 범위를 적어 두었습니다. 차트 보기처럼 유료 기능이 필요한 부분은 따로 표시했습니다.</p>
+  </details>
+  <details class="faq">
+    <summary>건강·금융 주제도 조사해 주시나요?</summary>
+    <p>개인회생·대출·건강·의료 주제는 받지 않습니다. 광고 심의와 플랫폼 정책 위험이 커서입니다.</p>
+  </details>
+  <details class="faq">
+    <summary>외부 메신저로 상담할 수 있나요?</summary>
+    <p>크몽 정책에 따라 상담·결제는 크몽 메시지에서만 합니다. 포트폴리오는 크몽 프로필의 포트폴리오 탭에 있습니다.</p>
+  </details>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div>애드블스 작업실 · 문의와 결제는 <a href="{{KMONG_PROFILE_URL}}" target="_blank" rel="noopener">크몽 프로필</a>에서만 받습니다.</div>
+    <div class="notice">수익이나 검색 순위를 보장하는 상품은 없습니다. 방법과 시스템, 조사 결과를 팝니다.</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.svc');
+  function pick(cat){
+    tabs.forEach(function(t){t.classList.toggle('on',t.dataset.cat===cat)});
+    cards.forEach(function(c){c.hidden=!(cat==='전체'||c.dataset.cat===cat)});
+    try{localStorage.setItem('kmong-tab',cat)}catch(e){}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){pick(t.dataset.cat)})});
+  var saved=null;try{saved=localStorage.getItem('kmong-tab')}catch(e){}
+  if(saved&&[].some.call(tabs,function(t){return t.dataset.cat===saved}))pick(saved);
+  // 해시로 들어오면 해당 카드가 보이도록 전체 탭으로
+  if(location.hash&&/^#s\d+$/.test(location.hash)){pick('전체');var el=document.querySelector(location.hash);if(el){el.querySelector('details').open=true}}
+})();
+</script>

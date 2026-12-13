@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{업체명}} 가구 수리 예시</title>
+<meta name="description" content="랜딩페이지 제작 서비스의 결과물 예시입니다. 가상 업체를 쓰며, 업체명·전화·주소는 납품 때 채우는 자리입니다.">
+<meta property="og:title" content="{{업체명}} | 원목 가구 수리·리폼">
+<meta property="og:description" content="흔들리는 의자, 긁힌 식탁, 오래된 서랍장을 고쳐 다시 씁니다.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#f7f5f1;--surface:#ffffff;--text:#1f1d1a;--muted:#5f5a53;--line:#e4dfd7;
+  --accent:#7a4a1f;--accent-text:#ffffff;--soft:#f3ebe1;--note:#7a5a00;--note-bg:#fff4d6;
+  --radius:12px;--gutter:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161412;--surface:#201d1a;--text:#ece8e2;--muted:#aaa39a;--line:#36312c;
+    --accent:#e0a872;--accent-text:#21160b;--soft:#2b241d;--note:#f0c96a;--note-bg:#33290f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161412;--surface:#201d1a;--text:#ece8e2;--muted:#aaa39a;--line:#36312c;
+  --accent:#e0a872;--accent-text:#21160b;--soft:#2b241d;--note:#f0c96a;--note-bg:#33290f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;padding-bottom:76px}
+a{color:var(--accent)}
+img{max-width:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 var(--gutter)}
+.notice{background:var(--note-bg);color:var(--note);font-size:13px;padding:8px var(--gutter);text-align:center}
+header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{font-weight:700;text-decoration:none;color:var(--text);font-size:17px}
+nav.top{display:none}
+nav.top a{font-size:14px;margin-left:16px;text-decoration:none;color:var(--muted)}
+.hero{padding:40px 0 32px}
+.eyebrow{font-size:14px;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-size:28px;line-height:1.35;margin:0 0 12px}
+h2{font-size:22px;line-height:1.4;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{font-size:17px;color:var(--muted);margin:0 0 20px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);text-decoration:none;font-weight:700;border-radius:10px;padding:13px 20px;border:0;font-size:16px;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.cta{display:flex;gap:8px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:20px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+section.block{padding:32px 0;border-top:1px solid var(--line)}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .price{margin-top:10px;font-size:14px;color:var(--text);font-weight:600}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo{aspect-ratio:4/3;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--muted);padding:8px;background:var(--surface)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps li p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:0 0 8px}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;position:relative;padding-right:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:20px;color:var(--muted)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 14px;color:var(--muted)}
+.map{aspect-ratio:16/10;border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:16px}
+dl.info{display:grid;grid-template-columns:88px 1fr;gap:6px 12px;margin:16px 0}
+dl.info dt{color:var(--muted);font-size:14px}
+dl.info dd{margin:0}
+form.inquiry{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+form label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+form label:first-of-type{margin-top:0}
+form input,form select,form textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px}
+form textarea{min-height:110px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted);margin:16px 0}
+.agree input{width:auto;margin-top:5px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.formmsg{font-size:14px;margin-top:10px;color:var(--note);min-height:1.4em}
+.small{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;font-size:13px;color:var(--muted)}
+footer p{margin:0 0 4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px var(--gutter);display:flex;gap:8px;z-index:10}
+.bar .btn{flex:1;padding:12px 8px}
+@media (min-width:768px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  nav.top{display:block}
+  h1{font-size:38px}
+  .hero{padding:72px 0 56px}
+  section.block{padding:56px 0}
+  .grid.cols{grid-template-columns:repeat(2,1fr)}
+  .photos{grid-template-columns:repeat(3,1fr)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">결과물 예시 페이지입니다. 가상 업체이며 {{ }} 칸은 납품 때 실제 정보로 채웁니다. 문의 폼은 전송되지 않습니다.</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top">{{업체명}}</a>
+    <nav class="top" aria-label="페이지 안 이동">
+      <a href="#service">서비스</a>
+      <a href="#steps">진행 순서</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#map">오시는 길</a>
+      <a href="#inquiry">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. 첫 화면 -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">원목 가구 수리·리폼 공방</p>
+      <h1>버리기 아까운 가구,<br>고쳐서 다시 씁니다</h1>
+      <p class="lead">흔들리는 의자 다리, 긁힌 식탁 상판, 서랍이 걸리는 장을 사진으로 먼저 보고 수리 방법과 견적 기준을 알려 드립니다.</p>
+      <div class="cta">
+        <a class="btn" href="#inquiry">견적 문의</a>
+        <a class="btn ghost" href="tel:{{업체_전화}}">전화 {{업체_전화}}</a>
+      </div>
+      <ul class="facts">
+        <li>영업 {{영업_시간}}</li>
+        <li>방문 수거 {{수거_가능_지역}}</li>
+        <li>공방 {{주소}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 소개 -->
+  <section class="block" id="about">
+    <div class="wrap split">
+      <div>
+        <h2>공방 소개</h2>
+        <p class="sub">{{대표자}} 대표가 직접 보고 직접 고칩니다.</p>
+      </div>
+      <div>
+        <p>{{업체명}}은 원목 가구의 구조 수리와 표면 보수를 하는 공방입니다. 새로 사는 것보다 고치는 쪽이 나은지부터 말씀드리고, 고칠 이유가 없으면 그렇게 말씀드립니다.</p>
+        <p class="small">이 칸에는 구매자가 질문지 11번(증빙 가능한 자격·경력·장비)에 답한 내용만 들어갑니다. 증빙이 없는 경력이나 고객 수는 넣지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 서비스 -->
+  <section class="block" id="service">
+    <div class="wrap">
+      <h2>하는 일</h2>
+      <p class="sub">사진을 보내 주시면 아래 중 어느 작업인지 먼저 알려 드립니다.</p>
+      <div class="grid cols">
+        <div class="card">
+          <h3>의자·식탁 흔들림 수리</h3>
+          <p>풀린 접합부를 분해해 다시 맞추고 접착합니다. 다리 길이가 다르면 함께 맞춥니다.</p>
+          <p class="price">{{가격_기준_1}}</p>
+        </div>
+        <div class="card">
+          <h3>상판 긁힘·얼룩 보수</h3>
+          <p>표면을 갈아내고 오일 또는 도장으로 마감합니다. 깊은 파임은 메움 처리합니다.</p>
+          <p class="price">{{가격_기준_2}}</p>
+        </div>
+        <div class="card">
+          <h3>서랍·문짝 수리</h3>
+          <p>걸리는 서랍 레일, 처진 문짝 경첩을 교체하거나 조정합니다.</p>
+          <p class="price">{{가격_기준_3}}</p>
+        </div>
+        <div class="card">
+          <h3>색 바꾸기 리폼</h3>
+          <p>기존 마감을 벗기고 원하는 색으로 다시 칠합니다. 손잡이 교체도 함께 합니다.</p>
+          <p class="price">{{가격_기준_4}}</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:12px">소파·매트리스 천갈이, 철제 가구 용접은 하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- 4. 사진 -->
+  <section class="block" id="photos">
+    <div class="wrap">
+      <h2>작업 사진</h2>
+      <p class="sub">이 공방에서 고친 가구 사진만 올립니다.</p>
+      <div class="photos">
+        <div class="photo">구매자 작업 사진 1<br>(수리 전)</div>
+        <div class="photo">구매자 작업 사진 2<br>(수리 후)</div>
+        <div class="photo">구매자 작업 사진 3<br>(작업 중)</div>
+        <div class="photo">구매자 작업 사진 4<br>(공방 내부)</div>
+        <div class="photo">구매자 작업 사진 5</div>
+        <div class="photo">구매자 작업 사진 6</div>
+      </div>
+      <p class="small" style="margin-top:10px">맞는 사진이 없으면 칸을 비워 둡니다. 스톡 사진으로 채우지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- 5. 진행 순서 -->
+  <section class="block" id="steps">
+    <div class="wrap split">
+      <div>
+        <h2>진행 순서</h2>
+        <p class="sub">문의부터 받아 가시기까지 다섯 단계입니다.</p>
+      </div>
+      <ol class="steps">
+        <li><strong>문의 남기기</strong><p>문의 폼에 가구 종류와 고장 난 곳을 적어 주시면, 연락드릴 때 사진 2~3장 받을 방법을 알려 드립니다.</p></li>
+        <li><strong>수리 방법·견적 기준 안내</strong><p>사진을 보고 가능한 작업과 견적 기준을 알려 드립니다.</p></li>
+        <li><strong>방문 수거 또는 공방 입고</strong><p>수거 가능 지역이면 날짜를 정해 가지러 갑니다.</p></li>
+        <li><strong>수리</strong><p>작업 중 추가로 손볼 곳이 보이면 진행 전에 먼저 여쭙니다.</p></li>
+        <li><strong>배송 또는 찾아가기</strong><p>수리 전후 사진을 함께 보내 드립니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. 자주 묻는 질문 -->
+  <section class="block faq" id="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <p class="sub">눌러서 답을 펼쳐 보세요.</p>
+      <details>
+        <summary>사진만 보고 견적이 나오나요?</summary>
+        <p>사진으로 작업 종류와 견적 기준을 먼저 알려 드리고, 실물을 본 뒤 확정합니다. 확정 금액이 처음 안내와 다르면 작업 전에 말씀드립니다.</p>
+      </details>
+      <details>
+        <summary>수리 기간은 얼마나 걸리나요?</summary>
+        <p>{{수리_기간_기준}}. 도장 작업은 건조 시간이 있어 더 걸릴 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>방문 수거가 되나요?</summary>
+        <p>{{수거_가능_지역}}은 방문 수거를 합니다. 그 밖의 지역은 공방으로 가져오시거나 택배로 보내 주세요.</p>
+      </details>
+      <details>
+        <summary>고치는 것보다 새로 사는 게 나은 경우도 있나요?</summary>
+        <p>있습니다. 합판·MDF 가구의 파손이나 수리비가 새 가구 값에 가까운 경우에는 그렇게 말씀드립니다.</p>
+      </details>
+      <details>
+        <summary>수리 후 다시 문제가 생기면요?</summary>
+        <p>{{수리_후_보증_기준}}. 보증 범위는 견적 안내 때 함께 적어 드립니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7. 오시는 길 -->
+  <section class="block" id="map">
+    <div class="wrap split">
+      <div class="map" role="img" aria-label="지도 자리">지도 자리<br>납품 때 구매자가 고른 지도 서비스의 공유 코드를 넣습니다</div>
+      <div>
+        <h2>오시는 길</h2>
+        <dl class="info">
+          <dt>주소</dt><dd>{{주소}}</dd>
+          <dt>영업 시간</dt><dd>{{영업_시간}}</dd>
+          <dt>쉬는 날</dt><dd>{{쉬는_날}}</dd>
+          <dt>주차</dt><dd>{{주차_안내}}</dd>
+        </dl>
+        <div class="cta">
+          <a class="btn ghost" href="#map" data-demo="link">네이버 지도</a>
+          <a class="btn ghost" href="#map" data-demo="link">카카오맵</a>
+        </div>
+        <p class="small">예시에서는 지도 앱 버튼이 움직이지 않습니다. 납품 때 업체 위치 링크로 바꿉니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 문의 폼 -->
+  <section class="block" id="inquiry">
+    <div class="wrap split">
+      <div>
+        <h2>견적 문의</h2>
+        <p class="sub">남겨 주시면 {{답변_시간_기준}} 안에 연락드립니다.</p>
+        <p class="small">문의 내용은 {{업체명}}의 이메일로만 전달됩니다.</p>
+      </div>
+      <form class="inquiry" id="inquiryForm" novalidate>
+        <label for="f-name">이름</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="40" required>
+
+        <label for="f-phone">연락처</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required>
+
+        <label for="f-type">문의 종류</label>
+        <select id="f-type" name="type">
+          <option>흔들림 수리</option>
+          <option>상판 보수</option>
+          <option>서랍·문짝 수리</option>
+          <option>리폼</option>
+          <option>기타</option>
+        </select>
+
+        <label for="f-msg">내용</label>
+        <textarea id="f-msg" name="message" maxlength="1000" placeholder="가구 종류, 고장 난 곳, 원하는 날짜를 적어 주세요." required></textarea>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-web">비워 두세요</label>
+          <input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="agree"><input type="checkbox" id="f-agree" required> <span>문의 응대를 위해 이름·연락처·내용을 수집하며 {{보유_기간}} 보관 후 지웁니다. 동의합니다.</span></label>
+
+        <button class="btn" type="submit" style="width:100%">문의 보내기</button>
+        <p class="formmsg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- 9. 하단 사업자 정보 -->
+<footer>
+  <div class="wrap">
+    <p><strong>{{업체명}}</strong></p>
+    <p>대표 {{대표자}} · 사업자등록번호 {{사업자등록번호}}</p>
+    <p>{{주소}} · 전화 {{업체_전화}}</p>
+    <p>이 페이지는 랜딩페이지 제작 서비스의 결과물 예시입니다.</p>
+  </div>
+</footer>
+
+<div class="bar" aria-label="빠른 연락">
+  <a class="btn ghost" href="tel:{{업체_전화}}">전화하기</a>
+  <a class="btn" href="#inquiry">견적 문의</a>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('inquiryForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var phone = form.elements.phone.value.trim();
+    var text = form.elements.message.value.trim();
+    if (form.elements.website.value) { return; }
+    if (!name || !phone || !text) { msg.textContent = '이름, 연락처, 내용을 모두 적어 주세요.'; return; }
+    if (!/^[0-9\-\s+]{9,20}$/.test(phone)) { msg.textContent = '연락처는 숫자와 - 로 적어 주세요.'; return; }
+    if (!document.getElementById('f-agree').checked) { msg.textContent = '개인정보 수집에 동의해 주세요.'; return; }
+    msg.textContent = '예시 페이지라 전송하지 않았습니다. 납품 페이지에서는 이 자리에 접수 완료 문구가 나옵니다.';
+  });
+  var demo = document.querySelectorAll('[data-demo="link"]');
+  for (var i = 0; i < demo.length; i++) {
+    demo[i].addEventListener('click', function(e){ e.preventDefault(); });
+  }
+})();
+</script>
+</body>
+</html>
